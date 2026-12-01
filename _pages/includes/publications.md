@@ -245,32 +245,6 @@ Xingjie Gao*, `Pengcheng Huang*`, Zhenghao Liu†, Yukun Yan, Shuo Wang, Zulong 
 </div>
 </div>
 
-<!-- spark_arxiv26 -->
-<div class='paper-box'>
-{% if page.publication_view == 'full' %}
-<div class='paper-box-image'><div><img loading='lazy' src='/images/paper/spark_arxiv26.png' alt="SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation" width="100%"></div></div>
-{% endif %}
-<div class='paper-box-text' markdown="1">
-<div class="badge">ArXiv</div>
-
-## SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation
-
-Ruochang Li\*, `Pengcheng Huang*`, Zhenghao Liu†, Yukun Yan, Huiyuan Xie, Yu Gu, Ge Yu, Maosong Sun
-
-<p class="paper-links"><a href="https://arxiv.org/abs/2606.27786">arXiv</a><a href="https://github.com/OpenBMB/SPARK">Code</a>{% if page.publication_view == 'full' %}<a href="/papers/spark/">Project Page</a>{% endif %}{% if page.publication_view == 'full' %}<a href="/rag-knowledge-conflicts/">Knowledge Conflict Guide</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts">RAG Conflict Examples</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2606.27786">Full text (arXiv HTML)</a><a href="https://arxiv.org/bibtex/2606.27786v3">BibTeX</a>{% endif %}</p>
-
-{% if page.publication_view == 'full' %}
-<details class="paper-abstract" markdown="1">
-<summary>Abstract</summary>
-
-- This work presents SPARK (a.k.a. SHIFT, the title of its arXiv v1), which treats control of parametric knowledge in RAG as learning a latent participation policy: a lightweight policy trained with a faithfulness-oriented reward modulates how much FFN-stored knowledge contributes during generation while the backbone LLM stays frozen, adding only 0.01% trainable parameters and giving more faithful answers on six datasets.
-
-</details>
-{% endif %}
-
-</div>
-</div>
-
 <!-- Forgetting_curve_EMNLP -->
 <div class='paper-box'>
 {% if page.publication_view == 'full' %}

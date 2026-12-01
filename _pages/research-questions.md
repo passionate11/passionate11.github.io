@@ -18,9 +18,9 @@ reading_page: true
 
 *Pengcheng Huang · [中文版](/zh/research-questions/)*
 
-When a system gives a bad answer, the experiment you need depends on where it failed. These notes pair common symptoms with a comparison you can run and papers that support different claims. I coauthored ExpandR, ParamMute, SPARK, LongMab-PO, ToolMaster, EC²-Bench, Translate-and-Revise and UNCODE.
+When a system gives a bad answer, the experiment you need depends on where it failed. These notes pair common symptoms with a comparison you can run and papers that support different claims. I coauthored ExpandR, ParamMute, LongMab-PO, ToolMaster, EC²-Bench, Translate-and-Revise and UNCODE.
 
-[Browse the training data, evaluation tasks and benchmark scores for these eight papers](/research-data/).
+[Browse the training data, evaluation tasks and benchmark scores for these seven papers](/research-data/).
 
 ## Search misses the document that contains the answer
 {: #search }
@@ -42,11 +42,11 @@ Explore the released [query expansion preference pairs](/research-data/query-exp
 
 Keep three items for each error: the answer without retrieval, the passage actually passed to the model, and the answer with retrieval. A museum changing its closing time gives two different tests. Does the model abandon the old time when shown an accurate update? Would it also abandon the correct time for a passage containing a typo? Combining those outcomes into one “follows context” score rewards some mistakes.
 
-CoFaithfulQA, introduced in ParamMute, identifies conflicts where an original, accurate passage disagrees with a model's stable closed-book answer. ClashEval deliberately alters information in a passage. ParamMute studies suppressing knowledge-critical feed-forward networks; SPARK learns to vary their contribution during generation and separately examines reliable and misleading evidence. Cite the benchmark that matches the direction of your conflict. [ParamMute and CoFaithfulQA](https://arxiv.org/html/2502.15543v4#S4) · [ClashEval](https://proceedings.neurips.cc/paper_files/paper/2024/hash/3aa291abc426d7a29fb08418c1244177-Abstract-Datasets_and_Benchmarks_Track.html) · [SPARK, §6.3](https://arxiv.org/html/2606.27786v3#S6.SS3)
+CoFaithfulQA, introduced in ParamMute, identifies conflicts where an original, accurate passage disagrees with a model's stable closed-book answer. ClashEval deliberately alters information in a passage. ParamMute studies suppressing knowledge-critical feed-forward networks. Cite the benchmark that matches the direction of your conflict. [ParamMute and CoFaithfulQA](https://arxiv.org/html/2502.15543v4#S4) · [ClashEval](https://proceedings.neurips.cc/paper_files/paper/2024/hash/3aa291abc426d7a29fb08418c1244177-Abstract-Datasets_and_Benchmarks_Track.html)
 
-The [CoFaithfulQA data record](/research-data/cofaithfulqa/) links each source file and explains how to check conflicts for a different model. For training, see the [ParamMute examples](/research-data/rag-adaptation-training/) and [model-specific SPARK data](/research-data/rag-participation-policy/).
+The [CoFaithfulQA data record](/research-data/cofaithfulqa/) links each source file and explains how to check conflicts for a different model. For training, see the [ParamMute examples](/research-data/rag-adaptation-training/).
 
-[Download 4 references (BibTeX)](/assets/bibliographies/rag-knowledge-conflicts.bib) · [Annotated reading list](https://huggingface.co/collections/chengpingan/query-expansion-and-faithfulness-in-rag-6b01281f23ae3179f1563119)
+[Download 3 references (BibTeX)](/assets/bibliographies/rag-knowledge-conflicts.bib) · [Annotated reading list](https://huggingface.co/collections/chengpingan/query-expansion-and-faithfulness-in-rag-6b01281f23ae3179f1563119)
 
 ## A model accepts a long document but overlooks the decisive paragraph
 {: #long-documents }

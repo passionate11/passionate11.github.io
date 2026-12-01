@@ -245,32 +245,6 @@ Xingjie Gao*, `Pengcheng Huang*`, Zhenghao Liu†, Yukun Yan, Shuo Wang, Zulong 
 </div>
 </div>
 
-<!-- spark_arxiv26 -->
-<div class='paper-box'>
-{% if page.publication_view == 'full' %}
-<div class='paper-box-image'><div><img loading='lazy' src='/images/paper/spark_arxiv26.png' alt="SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation" width="100%"></div></div>
-{% endif %}
-<div class='paper-box-text' markdown="1">
-<div class="badge">ArXiv</div>
-
-## SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation
-
-Ruochang Li\*, `Pengcheng Huang*`, Zhenghao Liu†, Yukun Yan, Huiyuan Xie, Yu Gu, Ge Yu, Maosong Sun
-
-<p class="paper-links"><a href="https://arxiv.org/abs/2606.27786">arXiv</a><a href="https://github.com/OpenBMB/SPARK">代码</a>{% if page.publication_view == 'full' %}<a href="/papers/spark/">项目页</a>{% endif %}{% if page.publication_view == 'full' %}<a href="/rag-knowledge-conflicts/">知识冲突导读（英文）</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts">RAG 知识冲突案例</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2606.27786">预印本全文（HTML）</a><a href="https://arxiv.org/bibtex/2606.27786v3">BibTeX</a>{% endif %}</p>
-
-{% if page.publication_view == 'full' %}
-<details class="paper-abstract" markdown="1">
-<summary>展开摘要</summary>
-
-- 本文提出 SPARK(arXiv 初版名为 SHIFT),把 RAG 中参数知识的调控建模为隐式参与策略学习：一个用忠实度奖励训练的轻量策略，动态调节 FFN 中参数知识在生成时的参与程度，主干模型保持冻结，仅新增 0.01% 可训练参数，在六个数据集上生成更忠实。
-
-</details>
-{% endif %}
-
-</div>
-</div>
-
 <!-- Forgetting_curve_EMNLP -->
 <div class='paper-box'>
 {% if page.publication_view == 'full' %}

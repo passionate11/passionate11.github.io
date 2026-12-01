@@ -18,9 +18,9 @@ reading_page: true
 
 *黄鹏程 · [English](/research-questions/)*
 
-同样是模型答错，文档没召回、证据已进提示但被忽略、证据本身有错，需要三种不同的实验。下面按实际遇到的问题列出对照方法和原始论文。我参与了其中 ExpandR、ParamMute、SPARK、LongMab-PO、ToolMaster、EC²-Bench、Translate-and-Revise 和 UNCODE 的研究。
+同样是模型答错，文档没召回、证据已进提示但被忽略、证据本身有错，需要三种不同的实验。下面按实际遇到的问题列出对照方法和原始论文。我参与了其中 ExpandR、ParamMute、LongMab-PO、ToolMaster、EC²-Bench、Translate-and-Revise 和 UNCODE 的研究。
 
-[查看这八篇论文的训练数据、评测任务和结果表](/research-data/)。
+[查看这七篇论文的训练数据、评测任务和结果表](/research-data/)。
 
 ## 用户只输入几个词，语义检索漏掉了正确文档
 {: #search }
@@ -42,11 +42,11 @@ reading_page: true
 
 保存模型闭卷时的答案、真正放进提示的段落，以及读完段落后的答案。以博物馆调整闭馆时间为例，旧记忆与新公告冲突时，采用新时间是对的。若时间是公告里的一处笔误，同样的行为就会把正确答案改错。把两类样本分开统计，才能解释「更相信检索」究竟改善了什么。
 
-ParamMute 提出的 CoFaithfulQA 从原始问答数据里找出「真实段落正确、模型稳定地答成另一个答案」的样本。ClashEval 则主动改动段落内容，观察模型会不会跟着犯错。比较干预方法时，ParamMute 研究抑制与参数记忆相关的前馈网络，SPARK 研究在生成过程中调节这些网络的参与程度，并单独分析资料可靠或误导时的表现。[ParamMute 与 CoFaithfulQA](https://arxiv.org/html/2502.15543v4#S4) · [ClashEval](https://proceedings.neurips.cc/paper_files/paper/2024/hash/3aa291abc426d7a29fb08418c1244177-Abstract-Datasets_and_Benchmarks_Track.html) · [SPARK 第 6.3 节](https://arxiv.org/html/2606.27786v3#S6.SS3)
+ParamMute 提出的 CoFaithfulQA 从原始问答数据里找出「真实段落正确、模型稳定地答成另一个答案」的样本。ClashEval 则主动改动段落内容，观察模型会不会跟着犯错。ParamMute 研究了抑制与参数记忆相关的前馈网络对回答的影响。[ParamMute 与 CoFaithfulQA](https://arxiv.org/html/2502.15543v4#S4) · [ClashEval](https://proceedings.neurips.cc/paper_files/paper/2024/hash/3aa291abc426d7a29fb08418c1244177-Abstract-Datasets_and_Benchmarks_Track.html)
 
-[CoFaithfulQA 数据页](/research-data/cofaithfulqa/)列出了六份原始文件，以及换模型时如何重新判断知识冲突。训练数据另见 [ParamMute 样本](/research-data/rag-adaptation-training/)和[按模型发布的 SPARK 数据](/research-data/rag-participation-policy/)。
+[CoFaithfulQA 数据页](/research-data/cofaithfulqa/)列出了六份原始文件，以及换模型时如何重新判断知识冲突。训练数据另见 [ParamMute 样本](/research-data/rag-adaptation-training/)。
 
-[下载本节 4 篇参考文献（BibTeX）](/assets/bibliographies/rag-knowledge-conflicts.bib) · [带阅读说明的文献清单](https://huggingface.co/collections/chengpingan/query-expansion-and-faithfulness-in-rag-6b01281f23ae3179f1563119)
+[下载本节 3 篇参考文献（BibTeX）](/assets/bibliographies/rag-knowledge-conflicts.bib) · [带阅读说明的文献清单](https://huggingface.co/collections/chengpingan/query-expansion-and-faithfulness-in-rag-6b01281f23ae3179f1563119)
 
 ## 长文档能放进去，模型却用不上关键段落
 {: #long-documents }
