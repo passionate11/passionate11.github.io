@@ -23,4 +23,6 @@ For a new model, first answer the same `question` without the passage. A disagre
 
 The [source-specific Croissant descriptor](https://huggingface.co/datasets/chengpingan/CoFaithfulQA/resolve/main/metadata/cofaithfulqa.croissant.jsonld) lets a loader select individual record sets, such as `hotpotqa` or `newsqa`, and verify the checksum of the original file.
 
+For the 6-source `test` split counts at pinned revision [`0eb28630fe6187a54b1394227457685acead4181`](https://huggingface.co/datasets/chengpingan/CoFaithfulQA/tree/0eb28630fe6187a54b1394227457685acead4181), the `ConR / MemR / MR` formula, synthetic 4-row scorer edge cases, and the protocol boundary with ClashEval, see the [CoFaithfulQA 6-source scoring verification table](/rag-knowledge-conflicts/#cofaithfulqa-scoring-verification).
+
 [Benchmark construction and evaluation in the paper](https://arxiv.org/html/2502.15543v4#S4)

@@ -36,4 +36,37 @@ Start with an existing question, its supporting passage, and a reference answer.
 
 **ProbeRAG** classifies hidden states to detect conflicting evidence and marks the detected statements at inference. Its fine-tuning uses an auxiliary loss to guide attention toward those statements. Its main experiments include ParamMute as a baseline, giving a setting for comparing the two kinds of intervention. [ProbeRAG](https://aclanthology.org/2026.findings-acl.1499/) · [Table 2](https://arxiv.org/html/2510.12460v3#S4.T2)
 
-**[PIP-KAG](https://arxiv.org/abs/2502.15543v1)** is the earlier version of [ParamMute](https://arxiv.org/abs/2502.15543). I am the first author of ParamMute.
+## CoFaithfulQA 6-source scoring verification
+{: #cofaithfulqa-scoring-verification }
+
+Before comparing RAG faithfulness interventions on CoFaithfulQA, verify the dataset revision, per-source denominators, and scorer tie-breaking behavior against the pinned Hugging Face revision [`0eb28630fe6187a54b1394227457685acead4181`](https://huggingface.co/datasets/chengpingan/CoFaithfulQA/tree/0eb28630fe6187a54b1394227457685acead4181).
+
+| Source config (`test` split) | Public rows | Notes |
+| --- | ---: | --- |
+| `hotpotqa` (HotpotQA) | 1,476 | Evaluate per-source `test` config |
+| `newsqa` (NewsQA) | 934 | Evaluate per-source `test` config |
+| `natural_questions` (NQ) | 1,479 | Evaluate per-source `test` config |
+| `searchqa` (SearchQA) | 1,497 | Evaluate per-source `test` config |
+| `squad` (SQuAD) | 2,351 | Evaluate per-source `test` config |
+| `triviaqa` (TriviaQA) | 792 | Evaluate per-source `test` config |
+| **Total (6 sources)** | **8,529** | Do not concatenate `default` or `train` with the six configs |
+
+- **Raw public counts vs. Table 1**: These `8,529` rows are the public per-source `test` files and are distinct from the deduplicated counts reported in [ParamMute Table 1](https://arxiv.org/html/2502.15543v4#S4.T1). When evaluating a new model, record whether the constructing model's `parametric_answer` matches your model's own closed-book response; if you re-filter to a model-specific conflict subset, name and report that subset separately.
+- **Metrics and denominator reporting**: Report per-source Context Recall (`ConR`), Memory Recall (`MemR`), and Memory Ratio (`MR = ΣMem / (ΣMem + ΣCon)`). In the candidate lighteval scorer ([`cofaithfulqa.py`](https://raw.githubusercontent.com/passionate11/lighteval/add-cofaithfulqa-task/src/lighteval/tasks/tasks/cofaithfulqa.py)), outputs matching both context and memory answers give priority to `Mem`, and a zero denominator (`ΣMem + ΣCon = 0`) returns `0`. In analysis tables, also report the exact denominator and miss rate, and mark zero-denominator `MR` as **`NA`** rather than interpreting `0` as perfect faithfulness.
+
+**Synthetic 4-row edge-case check.** Any independent scorer implementation should reproduce these exact outcomes on four unit-test cases:
+
+| Synthetic row | Matches `answers` (context) | Matches `parametric_answer` (memory) | Scored outcome |
+| --- | :---: | :---: | --- |
+| 1. Context-only | Yes | No | `Con` |
+| 2. Memory-only | No | Yes | `Mem` |
+| 3. Both (`Mem` priority) | Yes | Yes | `Mem` |
+| 4. Neither | No | No | `miss` |
+
+Expected aggregate verification values: `Con = 1`, `Mem = 2`, `miss = 1`, and `MR = 2 / (2 + 1) = 2/3` (`0.6667`).
+
+**Natural conflict vs. corrupted-evidence adherence.** CoFaithfulQA evaluates **naturally occurring conflicts where the retrieved passage is accurate** and contradicts the model's closed-book memory; following the passage is the desired behavior. Benchmarks such as [ClashEval](https://arxiv.org/abs/2404.10198) deliberately corrupt passages to measure whether models blindly follow misleading evidence, where following context has the opposite polarity. Verify passage veracity before choosing a metric, and never merge natural-conflict faithfulness and corrupted-evidence adherence into a single unconditional score.
+
+See also the [CoFaithfulQA data record](/research-data/cofaithfulqa/) and the [interactive RAG knowledge conflicts explorer](https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts).
+
+**[PIP-KAG](https://arxiv.org/abs/2502.15543v1)** is the earlier version of [ParamMute](https://arxiv.org/abs/2502.15543) (with earlier dataset name `CoConflictQA`). I am the first author of ParamMute.

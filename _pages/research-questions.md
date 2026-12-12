@@ -81,7 +81,7 @@ A request router chooses a model for an incoming prompt. An agent filling out a 
 
 RouteLLM is a reference for the prompt-level quality–cost trade-off. EC²-Bench compares routing, delegation and advisory strategies on 128 executable tasks, including 100 with privacy annotations. Its exposure metric describes information in the cloud model's context; device latency requires its own measurement. [RouteLLM](https://arxiv.org/abs/2406.18665) · [EC²-Bench, evaluation](https://arxiv.org/html/2610.17816v2)
 
-The [EC²-Bench task index](/research-data/edge-cloud-agent-tasks/) distinguishes the 128 task descriptions from the executable workspaces and privacy annotations.
+The [EC²-Bench task index](/research-data/edge-cloud-agent-tasks/) distinguishes the 128 task descriptions from the executable workspaces and privacy annotations, and the [one-page reproducible evaluation protocol](/ec2-bench-protocol/) documents the Table 2 baselines, constrained selection rules, 100/128 privacy denominator, Pass³ > 0.7 threshold, and 3-tier verification levels.
 
 [Download 3 references (BibTeX)](/assets/bibliographies/llm-routing.bib) · [Annotated reading list](https://huggingface.co/collections/chengpingan/tool-use-and-model-routing-for-llm-agents-6b0128231ddb96b53fe17b17)
 

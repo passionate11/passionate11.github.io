@@ -81,7 +81,7 @@ ToolAlpaca 用模拟的工具交互生成训练样本。比较两种训练数据
 
 RouteLLM 可以作为整条请求路由的参照。EC²-Bench 在 128 个可执行任务上比较不同路由、委托和咨询策略，其中 100 个任务带隐私标注。这里的暴露指标衡量云端能看到的信息；要比较手机上的实际等待时间，还需要真机测量。[RouteLLM](https://arxiv.org/abs/2406.18665) · [EC²-Bench 实验](https://arxiv.org/html/2610.17816v2)
 
-[EC²-Bench 数据页](/research-data/edge-cloud-agent-tasks/)给出了 128 项任务的索引、可执行工作区和隐私标注的覆盖范围。
+[EC²-Bench 数据页](/research-data/edge-cloud-agent-tasks/)给出了 128 项任务的索引、可执行工作区和隐私标注的覆盖范围，[一页可复现评测协议](/ec2-bench-protocol/)汇总了表 2 基线、约束选型校验题、100/128 隐私分母、Pass³ > 0.7 判据与三档核验口径。
 
 [下载本节 3 篇参考文献（BibTeX）](/assets/bibliographies/llm-routing.bib) · [带阅读说明的文献清单](https://huggingface.co/collections/chengpingan/tool-use-and-model-routing-for-llm-agents-6b0128231ddb96b53fe17b17)
 

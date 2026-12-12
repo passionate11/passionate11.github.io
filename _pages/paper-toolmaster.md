@@ -32,7 +32,7 @@ Xingjie Gao, Pengcheng Huang, Zhenghao Liu, Yukun Yan, Shuo Wang, Zulong Chen, C
 
 **arXiv preprint**
 
-[arXiv](https://arxiv.org/abs/2601.12762) · [Code](https://github.com/NEUIR/ToolMaster) · [Hugging Face](https://huggingface.co/papers/2601.12762) · [ORKG](https://orkg.org/papers/R1994784) · [Full text (arXiv HTML)](https://arxiv.org/html/2601.12762)
+[arXiv](https://arxiv.org/abs/2601.12762) · [Code](https://github.com/NEUIR/ToolMaster) · [Hugging Face](https://huggingface.co/papers/2601.12762) · [Interactive Explorer (HF Space)](https://huggingface.co/spaces/chengpingan/llm-tool-use-generalization) · [ORKG](https://orkg.org/papers/R1994784) · [Full text (arXiv HTML)](https://arxiv.org/html/2601.12762)
 
 ToolMaster studies how language-model agents learn to use unfamiliar tools by interacting with an environment. A trial phase lets the agent probe available tools and use feedback before executing a task.
 
@@ -50,15 +50,23 @@ The supervised stage uses teacher trajectories that include explicit tool trials
 
 The table compares how methods acquire tool experience. Each paper uses its own evaluation setting.
 
-## Evaluating generalization on ToolHop
+## Evaluating generalization on RestBench-TMDB and ToolHop
+{: #evaluating-generalization-on-toolhop }
 
-[ToolHop](https://aclanthology.org/2025.acl-long.150/) pairs multi-hop questions with interdependent, locally executable tools. ToolMaster uses it as an out-of-domain test. Its [Table 2](https://arxiv.org/html/2601.12762v1#S5.T2) reports answer correctness on ToolHop and Solvable Pass Rate on TMDB. The [ToolHop dataset card](https://huggingface.co/datasets/bytedance-research/ToolHop) documents the original benchmark and its evaluation settings.
+[ToolHop](https://aclanthology.org/2025.acl-long.150/) pairs multi-hop questions with interdependent, locally executable tools. ToolMaster uses both RestBench-TMDB and ToolHop as out-of-domain tests in [Table 2](https://arxiv.org/html/2601.12762v1#S5.T2), reporting **separate metrics** for each benchmark on `Qwen2.5-7B-Instruct`:
 
-[Section 5.4 and Figure 4](https://arxiv.org/html/2601.12762v1#S5.SS4) compare ToolMaster with an ablation trained on successful tool-use trajectories. The analysis groups ToolHop tools by how similar their documentation is to that of tools seen during training. A query is treated as unfamiliar if any required tool falls into the low-similarity group, and as familiar if every required tool falls into the high-similarity group.
+| Out-of-domain benchmark | Metric (keep separate) | Qwen2.5-7B-Instruct (zero-shot) | ToolMaster (SFT + GRPO) |
+| --- | --- | ---: | ---: |
+| RestBench-TMDB | Solvable Pass Rate (%) | 69.00 | **86.00** |
+| ToolHop | Answer Correctness (%) | 16.68 | **37.38** |
+
+- **Do not merge metrics or over-attribute**: RestBench-TMDB (`Solvable Pass Rate`) and ToolHop (`Answer Correctness`) measure different task outcomes and must be compared separately. Table 2 reflects the full ToolMaster pipeline (SFT + GRPO), not tool trialing in isolation.
+- **Distinguishing error recovery from redundant retries**: In controlled experiments with fixed tools, call budget, and initial state, record first-attempt failure, whether subsequent arguments change in response to execution feedback, final completion, and redundant calls—extra tool calls alone do not prove self-correction.
+- **Familiar vs. unfamiliar tools**: [Section 5.4 and Figure 4](https://arxiv.org/html/2601.12762v1#S5.SS4) compare ToolMaster with an ablation trained on successful tool-use trajectories. The analysis groups ToolHop tools by how similar their documentation is to that of tools seen during training. A query is treated as unfamiliar if any required tool falls into the low-similarity group, and as familiar if every required tool falls into the high-similarity group. See also the [ToolHop dataset card](https://huggingface.co/datasets/bytedance-research/ToolHop) and the [`toolmaster-ood`](https://huggingface.co/datasets/evaleval/EEE_datastore/viewer/toolmaster-ood/sample) summary table.
 
 ## Released trajectories and checkpoint
 
-The [released SFT file](https://github.com/NEUIR/ToolMaster/blob/3bd49c8290a1a139b1a12371826f2911afa422e0/data/for_sft/G123_sft_train_data.json) contains 1,444 query records, each with one conversation. [Section 4](https://arxiv.org/html/2601.12762v1#S4) reports selecting 1,500 ToolBench queries to construct the SFT dataset. The two counts refer to the released file and the paper's query selection, respectively. The [ToolMaster-7B checkpoint](https://huggingface.co/Kfkcome/ToolMaster-7B) is linked from the official repository.
+The [released SFT file](https://github.com/NEUIR/ToolMaster/blob/3bd49c8290a1a139b1a12371826f2911afa422e0/data/for_sft/G123_sft_train_data.json) (also indexed at [ToolMaster supervised trajectories](/research-data/tool-trialing-trajectories/)) contains 1,444 query records, each with one conversation. [Section 4](https://arxiv.org/html/2601.12762v1#S4) reports selecting 1,500 ToolBench queries to construct the SFT dataset. The two counts refer to the released file and the paper's query selection, respectively. The [ToolMaster-7B checkpoint](https://huggingface.co/Kfkcome/ToolMaster-7B) is linked from the official repository.
 
 DOI [10.48550/arXiv.2601.12762](https://doi.org/10.48550/arXiv.2601.12762) · [BibTeX]({{ page.citation_bibtex }})
 
