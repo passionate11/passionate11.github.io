@@ -12,6 +12,7 @@
 > You can also find my articles on my [Google Scholar profile](https://scholar.google.com/citations?user=VA9mUOsAAAAJ). Note: \* indicates equal contribution; † indicates the corresponding author.
 {% else %}
 <p class="publication-note">All papers on <a href="https://scholar.google.com/citations?user=VA9mUOsAAAAJ">Google Scholar</a>. &nbsp; * Equal contribution; † corresponding author.</p>
+<p class="publication-note">Guides &amp; data: <a href="/research-questions/">Research Questions</a> · <a href="/research-data/">Research Data</a> · <a href="/ec2-bench-protocol/">EC²-Bench Protocol</a> · <a href="/unmasking-order/">Unmasking Order</a> · <a href="/rag-knowledge-conflicts/">RAG Conflicts</a> · <a href="/papers/expandr/">ExpandR</a> · <a href="/papers/longmab-po/">LongMab-PO</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
 {% endif %}
 
 <!-- Uncode_acl -->

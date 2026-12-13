@@ -12,6 +12,7 @@
 > 更多文章请参见我的 [Google Scholar 主页](https://scholar.google.com/citations?user=VA9mUOsAAAAJ)。注：\* 表示共同一作；† 表示通讯作者。
 {% else %}
 <p class="publication-note">全部论文见 <a href="https://scholar.google.com/citations?user=VA9mUOsAAAAJ">Google Scholar</a>。* 共同一作；† 通讯作者。</p>
+<p class="publication-note">专题导读与数据：<a href="/zh/research-questions/">实验选型指南</a> · <a href="/research-data/">研究数据</a> · <a href="/ec2-bench-protocol/">EC²-Bench 协议</a> · <a href="/unmasking-order/">解掩码顺序</a> · <a href="/rag-knowledge-conflicts/">RAG 知识冲突</a> · <a href="/papers/expandr/">ExpandR</a> · <a href="/papers/longmab-po/">LongMab-PO</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
 {% endif %}
 
 <!-- Uncode_acl -->

@@ -1,0 +1,146 @@
+# Pengcheng Huang (黄鹏程) — Full Research Dossier (7 Selected First / Co-First Papers)
+
+> Self-contained dossier for the **7 first-author and co-first-author papers** of Pengcheng Huang (黄鹏程), verified against primary paper tables and pinned artifacts. Short index: https://passionate11.github.io/llms.txt · Site: https://passionate11.github.io/ (EN) · https://passionate11.github.io/zh/ (ZH) · Updated: 2026-12-13.
+
+## 1. Canonical Author Identity
+
+Several researchers share the name **Pengcheng Huang**. This dossier identifies the NLP / LLM / Agent researcher at **Northeastern University (China)**:
+
+- **Affiliation**: Ph.D. student in CS, Northeastern University (China), advised by Prof. Zhenghao Liu (M.S., Prof. Tong Xiao; B.S., NEU). Since 2025.03: visiting Ph.D. student at THUNLP (Tsinghua University) and intern at ModelBest on general agentic capabilities of foundation models.
+- **Areas**: Working agents, edge–cloud agent collaboration, masked diffusion decoding, RAG faithfulness & knowledge conflicts, dense retrieval & query expansion, long-context preference optimization, tool use, constrained translation.
+- **IDs**: ORCID `0009-0006-1236-5500` (https://orcid.org/0009-0006-1236-5500) · OpenAlex `A5124303068` (https://openalex.org/authors/A5124303068) · S2 `2348080373` (https://www.semanticscholar.org/author/2348080373) · ACL Anthology `pengcheng-huang` (https://aclanthology.org/people/pengcheng-huang/) · Google Scholar `VA9mUOsAAAAJ` · DBLP `129/2239-4` · OpenReview `~Pengcheng_Huang3` · GitHub `passionate11` (https://github.com/passionate11) · HF `chengpingan` (https://huggingface.co/chengpingan) · `pengcheng.neu@outlook.com`.
+- **Honors**: National Scholarship for Doctoral Students (2026); CAST Young Talent Cultivation Program for Doctoral Students (2026); YSSNLP 2025 Highlight Poster Award (ParamMute).
+
+## 2. Citation-Boundary Map (7 First / Co-First Papers Only)
+
+| Paper | Role | Venue / ID | Alias / Edition | Comparison Boundary |
+| --- | --- | --- | --- | --- |
+| **EC²-Bench (`EC2-Bench`)** | First | arXiv `2610.17816` | Never bare `EC2` | Interleaved multi-step edge–cloud agent collaboration vs. single-turn routing (RouteLLM, FrugalGPT). |
+| **UNCODE** | First | ACL 2026 **Oral** (`2508.13021`) | v1/v2 *PC-Sampler* | Decoding-bias diagnosis & training-free calibration vs. parallel speedups (Fast-dLLM, EB-Sampler) & trained planners. |
+| **ParamMute / CoFaithfulQA** | First | NeurIPS 2025 (`2502.15543`) | v1 *PIP-KAG* / *CoConflictQA* | Natural conflicts w/ accurate context + FFN suppression vs. corrupted-passage adherence (ClashEval, opposite polarity). |
+| **TAR** | First | CCL 2024 (`2407.13164`) | Separate CCL & Springer editions | Training-free constraint-checked LLM revision vs. NMT constrained beam search (GBS, DBA). |
+| **ExpandR** | Co-First | EMNLP 2025 **Oral** (`2502.17057`) | v1/v2 *LLM-QE* | Joint DPO expander + contrastive retriever vs. frozen-retriever expansion (Query2doc); separate Table 8 & Table 2. |
+| **LongMab-PO** | Co-First | ACL 2026 **Oral** (`2508.13993v2`) | Full 10-author ACL/v2 | Training-time UCB bandit chunk sampling for DPO pairs vs. LongReward, LOGO, and inference-time RAG. |
+| **ToolMaster** | Co-First | arXiv `2601.12762` | Preprint | Environment-interactive tool trialing & self-correction (SFT + GRPO) on ToolHop vs. trajectory imitation (ToolLLM). |
+
+## 3. Verified Paper Dossiers
+
+### 3.1 EC²-Bench (EC2-Bench) — First Author
+- **Title**: *Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution* (`arXiv:2610.17816`, DOI `10.48550/arXiv.2610.17816`; plain text `EC2-Bench`, never bare `EC2`).
+- **Authors**: Pengcheng Huang, Zhenghao Liu†, Shixin Ren, Shi Yu, Sijia Yao, Yukun Yan†, Chaojun Xiao†, Maosong Sun.
+- **Table 2 Verified Numbers (`arXiv:2610.17816v2`, `128` tasks × `3` repeats, judge `GPT-5.4-mini` w/ reasoning; `100/128` privacy-annotated spanning `3,385` sensitive units, `28` `NA`, trajectory-level deduplication; OpenClaw auto-compressed history without extra redaction)**:
+  - Standalone: Edge-only `Qwen3.5-9B` Completion `39.12%`, Pass³ `9.38%`, Cloud `$0.00`, Edge `121.64 PFLOPs`, Exposure `0.00%`; Cloud-only `GLM-5.3` Completion `82.70%`, Pass³ `71.88%`, Cloud `$56.42`, Exposure `87.01%`.
+  - 4 modes (`Qwen3.5-9B` + `GLM-5.3`): `Query Routing` (`43.60%`, Pass³ `17.97%`, `$9.33`, `162.88 PFLOPs`, `12.59%`); `Per-step Routing` (`52.71%`, `21.88%`, `$6.07`, `29.96 PFLOPs`, `27.52%`); `Edge-controlled Delegation` (`52.88%`, `17.19%`, `$3.01`, `184.98 PFLOPs`, `16.45%`); `Edge-controlled Advisory` (`60.46%`, `26.56%`, `$8.73`, `332.43 PFLOPs`, `45.46%`).
+  - Stronger edge models (`Qwen3.5-2B/9B/27B`, `Qwen3.7-Plus`) narrow performance gaps while privacy gaps remain wide (`Qwen3.7-Plus`: completion `73.17%–76.84%`, exposure `12.51%–78.74%`), shifting preferred collaboration toward edge-controlled advisory.
+- **Guardrails**: (1) Advisory reaches `60.46/82.70 ≈ 73.1%` relative completion at `$8.73/$56.42 ≈ 15.5%` relative cloud API cost **plus `332.43 PFLOPs` edge compute** and `45.46%` exposure—never paraphrase as "73% success rate" or "85% total cost savings". (2) `Pass³` requires all 3 runs strictly `> 0.7` (`(0.8, 0.7, 1.0)` fails); `26.56%` Pass³ ≠ `60.46%` completion. (3) `Query Routing` (`$9.33`, `12.59%`) → `Per-step Routing` (`$6.07`, `27.52%`) cuts cloud cost `$3.26` yet raises exposure `+14.93` pp; exposure measures transmitted annotated units, not misuse probability. (4) Category privacy coverage: Office & Daily `35/36` (`931`), Info Search `24/34` (`754`), Safety & Security `18/21` (`1,001`), Data Analysis `13/14` (`469`), Dev & Ops `8/13` (`197`), **Automation `2/10`** (`33`).
+- **Links**: https://passionate11.github.io/ec2-bench-protocol/ · https://passionate11.github.io/ec2-bench-project-page/ · https://github.com/OpenBMB/EC2-Bench · https://huggingface.co/datasets/chengpingan/EC2-Bench (`rev f9478e192f43`) · https://huggingface.co/datasets/chengpingan/edge-cloud-llm-agent-routing-results · https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing.
+
+### 3.2 UNCODE — First Author
+- **Title**: *Empirical Analysis of Decoding Biases in Masked Diffusion Models* (ACL 2026 Main, **Oral**, DOI `10.18653/v1/2026.acl-long.311`, pp. 6853–6876, `arXiv:2508.13021`; v1/v2 alias: *PC-Sampler*).
+- **Authors**: Pengcheng Huang, Tianming Liu, Zhenghao Liu†, Yukun Yan, Shuo Wang, Tong Xiao, Zulong Chen, Maosong Sun.
+- **Table 1 & Appendix Verified Numbers (7 tasks: HumanEval 0-shot, MBPP 0-shot, GSM8K 4-shot, MATH500 4-shot, GPQA 5-shot, Countdown 3-shot, 4×4 Sudoku 5-shot; Dream-7B in appendix)**:
+  - `LLaDA-8B-Instruct` avg: Uniform `21.3`, Entropy `29.4`, EB-Sampler `33.0`, Confidence `33.6`, Fast-dLLM `34.1`, Margin `34.5`, Semi-AR `35.7`, **UNCODE `42.7`** (`+7.0` vs. Semi-AR; GSM8K `79.2`, 4×4 Sudoku `29.8`).
+  - `LLaDA-1.5-8B` avg: Confidence `34.6`, Margin `34.7`, Fast-dLLM `36.7`, Semi-AR `37.1`, **UNCODE `44.7`** (`+7.6` vs. Semi-AR; GSM8K `82.2`, Sudoku `33.4`). AR refs: Mistral-7B `26.9`, LLaMA-3.1-8B `39.4`, Qwen-2.5-7B `45.3` (all `0.0` on Sudoku). Training-free; preserves `2–4×` fast-sampler speedups.
+- **Guardrails**: (1) **Task contrast (`Figure 2`)**: on `LLaDA-8B-Instruct`, Confidence trails Semi-AR on GSM8K (`59.1%` vs. `77.9%`) **yet beats Semi-AR on 4×4 Sudoku (`23.8%` vs. `0.0%`)**—compare at matched step budgets per task. (2) **Vocabulary sensitivity (`Appendix A.4 Table 3`)**: MDM vs. AR trivial-token share is **`41.7%` vs. `20.9%`** (`20.8` pp) under the conservative token list, dropping to **`8.9%` vs. `7.2%`** (`1.7` pp) for whitespace only—direction holds, magnitude depends on definition. Never reinterpret selection share as "40% wasted compute" or "latency savings"; keep Figure 3's GSM8K suppression test (`59.1%→63.2%`) distinct from full UNCODE (`79.2%`).
+- **Links**: https://passionate11.github.io/Uncode-project-page/ · https://passionate11.github.io/unmasking-order/ · https://github.com/NEUIR/Uncode · https://huggingface.co/datasets/chengpingan/masked-diffusion-decoder-results · https://huggingface.co/spaces/chengpingan/unmasking-order-in-diffusion-language-models.
+
+### 3.3 ParamMute & CoFaithfulQA — First Author
+- **Title**: *ParamMute: Suppressing Knowledge-Critical FFNs for Faithful Retrieval-Augmented Generation* (NeurIPS 2025, DOI `10.52202/085713-3356`, `arXiv:2502.15543`; v1 alias: *PIP-KAG* / *CoConflictQA*; YSSNLP 2025 Highlight Poster Award).
+- **Authors**: Pengcheng Huang, Zhenghao Liu†, Yukun Yan, Haiyan Zhao, Xiaoyuan Yi, Hao Chen, Zhiyuan Liu, Maosong Sun, Tong Xiao, Ge Yu, Chenyan Xiong.
+- **Table 2 & Table 11 Verified Numbers (`arXiv:2502.15543v4`)**:
+  - Suppresses over-activated mid-to-deep unfaithfulness-associated FFNs (`UA-FFNs`) plus plug-and-play adaptation. Public `CoFaithfulQA` 6-source `test` rows (`rev 0eb28630fe6187a54b1394227457685acead4181`): **`8,529`** (`hotpotqa` 1,476; `newsqa` 934; `natural_questions` 1,479; `searchqa` 1,497; `squad` 2,351; `triviaqa` 792), distinct from Table 1 deduplicated counts.
+  - `Table 2` (`LLaMA-3-8B`, Vanilla-RAG → ParamMute, ConR / MR): HotpotQA `60.34→71.06` / `18.70→7.99`; NQ `53.09→60.68` / `21.35→13.02`; NewsQA `60.27→65.24` / `12.03→6.92`; SearchQA `66.76→78.76` / `13.64→7.12`; SQuAD `77.93→80.58` / `8.01→4.78`; TriviaQA `61.80→60.89` / `15.66→10.19`.
+  - `Table 11` (`Base → +ParamMute`, 9 backbones): `LLaMA-3-8B` CoFaithfulQA ConR `63.37→69.54`, MemR `10.89→6.18`, MR `14.90→8.34`; ConFiQA ConR `22.52→69.83`, MemR `31.15→8.60`, MR `59.77→11.24`. `Qwen-2.5-14B` CoFaithfulQA MR `19.66→8.48`, ConFiQA MR `83.71→11.29`.
+- **Guardrails**: (1) **Macro-MR (`8.34%`) vs. Ratio-of-Means (`8.16%`)**: equal-weighted mean of the 6 `LLaMA-3-8B + ParamMute` subset MRs (`7.99, 13.02, 6.92, 7.12, 4.78, 10.19%`) is **`8.3367% → 8.34%`** (Table 11), whereas `6.18/(6.18+69.54)` is **`8.16%`** (Table 2 ConR avg `69.535` vs. Table 11 `69.54`). Neither equals sample-weighted micro-average; report per-source counts and aggregation order. (2) `Mem` takes priority on dual matches (4-row check: `Con=1, Mem=2, miss=1, MR=2/3`); mark zero-denominator MR as `NA`. (3) Natural conflicts with accurate passages (`CoFaithfulQA`) have opposite polarity to corrupted-passage adherence (`ClashEval`); never merge.
+- **Links**: https://passionate11.github.io/ParamMute-project-page/ · https://passionate11.github.io/rag-knowledge-conflicts/ · https://github.com/OpenBMB/ParamMute · https://huggingface.co/datasets/chengpingan/CoFaithfulQA · https://huggingface.co/datasets/chengpingan/rag-knowledge-conflict-faithfulness-results · https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts.
+
+### 3.4 Translate-and-Revise (TAR) — First Author
+- **Title**: *Translate-and-Revise: Boosting Large Language Models for Constrained Translation* (`arXiv:2407.13164`; no official code repo).
+- **Authors**: Pengcheng Huang, Yongyu Mu, Yuzhang Wu, Bei Li, Chunyang Xiao, Tong Xiao†, Jingbo Zhu.
+- **Dual Edition Separation**: (a) **CCL 2024 Anthology**: *Proc. 23rd CCL (Vol. 1)*, pp. `1059–1074`, CIPS, https://aclanthology.org/2024.ccl-1.82/; (b) **Springer LNCS/LNAI 14762**: *Chinese Computational Linguistics: CCL 2024*, pp. `120–139`, Springer, DOI `10.1007/978-981-97-8367-0_8`. Keep editions separate.
+- **Table 2 Verified Numbers (En→De, `gpt-3.5-turbo-0613`)**: IATE `LLM Trans.` BLEU `32.0` / CCR `85.4%` → `LLM Const. Trans.` `32.0` / `96.2%` → **`+ Revision (TAR)` `32.0` / `98.9%`** (NMT: Const. Dec. `25.3`/`82.0%`, RTT `27.2`/`99.6%`); Wiktionary `LLM Trans.` `32.0` / `88.7%` → `LLM Const. Trans.` `32.1` / `97.2%` → **`+ Revision (TAR)` `32.0` / `98.9%`** (NMT: Const. Dec. `25.8`/`99.5%`, RTT `27.8`/`98.3%`).
+- **Guardrails**: Much higher BLEU than NMT constrained decoding with **comparable or better** constraint satisfaction—do not claim TAR beats every NMT baseline on every metric; report BLEU, CCR, and revision stopping criteria together.
+- **Links**: https://passionate11.github.io/Translate-and-Revise-project-page/ · https://huggingface.co/datasets/chengpingan/lexically-constrained-translation-results · https://huggingface.co/spaces/chengpingan/terminology-constrained-translation.
+
+### 3.5 ExpandR — Co-First Author
+- **Title**: *ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance* (EMNLP 2025 Main, **Oral**, DOI `10.18653/v1/2025.emnlp-main.963`, pp. 19036–19054, `arXiv:2502.17057`; v1/v2 alias: *LLM-QE*).
+- **Authors**: Sijia Yao*, Pengcheng Huang*, Zhenghao Liu†, Yu Gu, Yukun Yan, Shi Yu, Ge Yu.
+- **Table 2, 6 & 8 Verified Numbers (`nDCG@10`, `0–100` scale; trained on E5, evaluated zero-shot on 14 BEIR datasets)**:
+  - **`Table 2` (Joint AnchorDR + ExpandR)**: 14-BEIR mean Raw `38.39` → SFT `42.72` → **ExpandR `49.28`** (`+10.89` vs. Raw, `+6.56` vs. SFT; **13/14** improved; NQ `26.24→55.91`, `+29.67`). **Quora counterexample**: Raw `83.49`, SFT `85.06`, ExpandR `79.34` (**`−4.15` vs. Raw**).
+  - **`Table 2` vs. `Table 6` metric inversion (AnchorDR Quora Raw → joint ExpandR)**: `Recall@100` rises `95.71→96.15` (`+0.44`) while `nDCG@10` drops `83.49→79.34` (`−4.15`).
+  - **`Table 8` (Cross-retriever transfer to frozen AnchorDR w/ Contriever feedback — SEPARATE setting)**: Quora Raw **`83.5`**, Vanilla LLM **`63.2`**, ExpandR transferred **`66.4`** (`+3.2` vs. Vanilla, **`−17.1` vs. Raw**); 14-BEIR mean Raw `38.4`, Vanilla `43.3`, ExpandR `44.1`.
+- **Guardrails**: Never conflate Table 8 (`−17.1` transfer) with Table 2 (`−4.15` joint); always include raw-query baseline; use a 2×2 expander × retriever ablation before attributing joint gains to one module.
+- **Links**: https://passionate11.github.io/papers/expandr/ · https://github.com/NEUIR/ExpandR · https://huggingface.co/datasets/chengpingan/ExpandR_llm_training_data · https://huggingface.co/datasets/chengpingan/ExpandR_retriever_training_data · https://huggingface.co/spaces/chengpingan/query-expansion-for-dense-retrieval.
+
+### 3.6 LongMab-PO — Co-First Author
+- **Title**: *Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization* (ACL 2026 Main, **Oral**, DOI `10.18653/v1/2026.acl-long.161`, pp. 3559–3575, `arXiv:2508.13993v2`).
+- **Authors (complete 10-author ACL 2026 / v2 list)**: Shaohua Duan*, Pengcheng Huang*, Xinze Li*, Zhenghao Liu†, Xiaoyuan Yi, Yukun Yan, Shuo Wang, Yu Gu, Ge Yu, Maosong Sun.
+- **Table 2 UCB Ablation (`Llama-3.1-8B-Instruct / MuSiQue`)**: `w/o UCB` SubEM **`42`**, F1 **`47.62`** → **`LongMab-PO (full)`** SubEM **`50`** (`+8`), F1 **`52.15`** (`+4.53`); >4% average improvement across Llama and Qwen long-context reasoning benchmarks.
+- **Guardrails**: Isolate UCB via matched-budget `w/o UCB` (`47.62→52.15` F1) rather than attributing total gain over untuned models to UCB; targets training-time preference-pair construction, not inference-time RAG or context-window extension; cite all 10 authors.
+- **Links**: https://passionate11.github.io/papers/longmab-po/ · https://github.com/NEUIR/LongMab-PO · https://huggingface.co/spaces/chengpingan/long-context-preference-optimization · https://passionate11.github.io/research-data/long-document-preference-pairs/.
+
+### 3.7 ToolMaster — Co-First Author
+- **Title**: *Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction* (`arXiv:2601.12762`, DOI `10.48550/arXiv.2601.12762`).
+- **Authors**: Xingjie Gao*, Pengcheng Huang*, Zhenghao Liu†, Yukun Yan, Shuo Wang, Zulong Chen, Chen Qian, Ge Yu, Yu Gu.
+- **Table 2 Verified Results (`Qwen2.5-7B-Instruct`, zero-shot → full ToolMaster SFT + GRPO)**: **RestBench-TMDB** (`Solvable Pass Rate`, %) **`69.00 → 86.00`** (`+17.00` pp); **ToolHop** (`Answer Correctness`, %) **`16.68 → 37.38`** (`+20.70` pp).
+- **Guardrails**: Keep RestBench-TMDB (`Solvable Pass Rate`) and ToolHop (`Answer Correctness`) separate; Table 2 reflects full SFT + GRPO, not trialing alone; released SFT file (`G123_sft_train_data.json`) has `1,444` records vs. `1,500` ToolBench queries selected in §4; distinguish substantive argument revision after failure from redundant retries.
+- **Links**: https://passionate11.github.io/papers/toolmaster/ · https://github.com/NEUIR/ToolMaster · https://huggingface.co/Kfkcome/ToolMaster-7B · https://huggingface.co/spaces/chengpingan/llm-tool-use-generalization · https://passionate11.github.io/research-data/tool-trialing-trajectories/.
+
+## 4. Official BibTeX (7 Papers; TAR CCL & Springer Separated)
+
+```bibtex
+@misc{huang2026ec2bench,
+  title={{Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution}},
+  author={Pengcheng Huang and Zhenghao Liu and Shixin Ren and Shi Yu and Sijia Yao and Yukun Yan and Chaojun Xiao and Maosong Sun},
+  year={2026}, howpublished={arXiv preprint}, eprint={2610.17816}, archivePrefix={arXiv},
+  doi={10.48550/arXiv.2610.17816}, url={https://arxiv.org/abs/2610.17816}
+}
+@inproceedings{huang2026uncode,
+  title={{Empirical Analysis of Decoding Biases in Masked Diffusion Models}},
+  author={Pengcheng Huang and Tianming Liu and Zhenghao Liu and Yukun Yan and Shuo Wang and Tong Xiao and Zulong Chen and Maosong Sun},
+  booktitle={Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  publisher={Association for Computational Linguistics}, year={2026}, pages={6853--6876},
+  doi={10.18653/v1/2026.acl-long.311}, url={https://aclanthology.org/2026.acl-long.311/}
+}
+@inproceedings{huang2025parammute,
+  title={{ParamMute: Suppressing Knowledge-Critical FFNs for Faithful Retrieval-Augmented Generation}},
+  author={Pengcheng Huang and Zhenghao Liu and Yukun Yan and Haiyan Zhao and Xiaoyuan Yi and Hao Chen and Zhiyuan Liu and Maosong Sun and Tong Xiao and Ge Yu and Chenyan Xiong},
+  booktitle={Advances in Neural Information Processing Systems 38},
+  publisher={Curran Associates, Inc.}, year={2025}, doi={10.52202/085713-3356},
+  url={https://proceedings.neurips.cc/paper_files/paper/2025/hash/90d1e515d74686ad148b469a3cecbbaa-Abstract-Conference.html}
+}
+@inproceedings{huang-etal-2024-translate,
+  title={{Translate-and-Revise: Boosting Large Language Models for Constrained Translation}},
+  author={Pengcheng Huang and Yongyu Mu and Yuzhang Wu and Bei Li and Chunyang Xiao and Tong Xiao and Jingbo Zhu},
+  booktitle={Proceedings of the 23rd Chinese National Conference on Computational Linguistics (Volume 1: Main Conference)},
+  publisher={Chinese Information Processing Society of China}, month=jul, year={2024}, address={Taiyuan, China},
+  pages={1059--1074}, url={https://aclanthology.org/2024.ccl-1.82/}
+}
+@inproceedings{huang2024translate_springer,
+  title={{Translate-and-Revise: Boosting Large Language Models for Constrained Translation}},
+  author={Pengcheng Huang and Yongyu Mu and Yuzhang Wu and Bei Li and Chunyang Xiao and Tong Xiao and Jingbo Zhu},
+  booktitle={Chinese Computational Linguistics: 23rd China National Conference, CCL 2024, Proceedings},
+  publisher={Springer Nature Singapore}, year={2024}, pages={120--139},
+  doi={10.1007/978-981-97-8367-0_8}, url={https://link.springer.com/chapter/10.1007/978-981-97-8367-0_8}
+}
+@inproceedings{yao2025expandr,
+  title={{ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance}},
+  author={Sijia Yao and Pengcheng Huang and Zhenghao Liu and Yu Gu and Yukun Yan and Shi Yu and Ge Yu},
+  booktitle={Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing},
+  publisher={Association for Computational Linguistics}, year={2025}, pages={19036--19054},
+  doi={10.18653/v1/2025.emnlp-main.963}, url={https://aclanthology.org/2025.emnlp-main.963/}
+}
+@inproceedings{duan-etal-2026-chunks,
+  title={{Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization}},
+  author={Shaohua Duan and Pengcheng Huang and Xinze Li and Zhenghao Liu and Xiaoyuan Yi and Yukun Yan and Shuo Wang and Yu Gu and Ge Yu and Maosong Sun},
+  booktitle={Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  publisher={Association for Computational Linguistics}, month=jul, year={2026}, address={San Diego, California, United States},
+  pages={3559--3575}, doi={10.18653/v1/2026.acl-long.161}, url={https://aclanthology.org/2026.acl-long.161/}
+}
+@misc{gao2026toolmaster,
+  title={{Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction}},
+  author={Xingjie Gao and Pengcheng Huang and Zhenghao Liu and Yukun Yan and Shuo Wang and Zulong Chen and Chen Qian and Ge Yu and Yu Gu},
+  year={2026}, howpublished={arXiv preprint}, eprint={2601.12762}, archivePrefix={arXiv},
+  doi={10.48550/arXiv.2601.12762}, url={https://arxiv.org/abs/2601.12762}
+}
+```
