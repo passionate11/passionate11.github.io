@@ -106,3 +106,70 @@ LLaDA provides a masked diffusion language model and sampling baseline. UNCODE s
 Download the [seven-benchmark decoder comparison](/research-data/masked-diffusion-decoder-scores/) to compare samplers within a backbone.
 
 [Download 3 references (BibTeX)](/assets/bibliographies/diffusion-language-model-decoding.bib) · [Annotated reading list](https://huggingface.co/collections/chengpingan/decoding-strategies-for-diffusion-language-models-6b01282deef963f2d0bb3c58)
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://passionate11.github.io/research-questions/",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What should I compare when search misses the document that contains the answer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inspect the retrieved passages before judging the generator, and compare the original query with an expanded query against the same corpus, relevance labels, and top-k cutoff. Use Query2doc as a baseline for adding a generated pseudo-document with a fixed retriever, CSQE when first-pass documents are available to steer expansion, and ExpandR when both the dense retriever and the query expansion generator can be trained with ranking feedback (with ablations in ExpandR §5.2 and cross-backbone comparisons on Qwen3 and LLaMA-3.2 in DEPT)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I diagnose RAG failures when the evidence is in the prompt but the answer is wrong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Record three items per error: the closed-book answer without retrieval, the exact passage supplied to the model, and the answer with retrieval. Separate tests where an accurate passage updates outdated memory from tests where a passage contains an error. CoFaithfulQA (introduced in ParamMute, across six QA sources) targets naturally occurring conflicts where an accurate passage disagrees with a model's stable closed-book answer, whereas ClashEval deliberately alters passages; ParamMute evaluates suppressing knowledge-critical feed-forward networks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I evaluate and construct training data when a model accepts a long document but overlooks the decisive paragraph?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keep the question fixed while moving the answer-bearing passage across the beginning, middle, and end of the document to measure position dependence. For preference training at matched candidate budgets, compare LongReward (AI feedback on candidate answers) with LongMab-PO (sampling document chunks as bandit arms, updating chunk scores from rollout rewards, and constructing preference pairs), alongside LongAlign for supervised long-instruction tuning and LongPO for short- versus long-context preference pairs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I test and train an LLM agent that calls familiar tools well but fails on a new API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hold out unseen tools, check their similarity to training tools, score end-to-end task success, and compare fixed call budgets with and without probing an unfamiliar tool. Contrast instruction and API-solution training (ToolLLM) and simulated tool interactions (ToolAlpaca) against ToolMaster, which learns to trial tools and self-correct from environment execution feedback (1,444 SFT query records, evaluated separately on familiar and unfamiliar subsets in Table 2, alongside multi-hop evaluation on ToolHop)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I evaluate a local assistant that occasionally needs a cloud model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare full agent trajectories at matched task difficulty and report task completion, cloud cost, and which annotated sensitive items enter the cloud context rather than counting calls alone. RouteLLM provides a reference for prompt-level quality-cost trade-offs, while EC²-Bench compares query routing, per-step routing, edge-controlled delegation, and edge-controlled advisory across 128 executable tasks (100 with privacy annotations), with a reproducible protocol documenting Table 2 baselines, the 100/128 privacy denominator, Pass³ > 0.7 threshold, and 3-tier verification levels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I check when a translation reads well but misses a required glossary term?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Verify that the required source-target glossary pair reached the model and inspect the draft for acceptable inflected forms, then report term compliance alongside translation quality. Compare constrained decoding and terminology prompting (WMT terminology study) with Translate-and-Revise, which feeds unmet constraints back to the LLM for targeted revision; compare BLEU and constraint completion across eight settings on the same two English-German test sets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I compare two masked diffusion decoders that give different reasoning results on the same model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hold the model checkpoint, generation length, and forward-pass budget fixed, and log both which positions each decoder unmasks first and whether the final answer is correct to separate token-order effects from compute differences. Use LLaDA as a masked diffusion language model and sampling baseline, and consult UNCODE's decoding-bias analysis and training-free corrections across seven reasoning and planning benchmarks."
+      }
+    }
+  ]
+}
+</script>

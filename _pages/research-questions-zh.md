@@ -106,3 +106,70 @@ LLaDA 提供掩码扩散语言模型及其采样基线。UNCODE 分析基于置�
 [七个基准上的解码器对比表](/research-data/masked-diffusion-decoder-scores/)可按骨干模型筛选，再逐项比较各采样器。
 
 [下载本节 3 篇参考文献（BibTeX）](/assets/bibliographies/diffusion-language-model-decoding.bib) · [带阅读说明的文献清单](https://huggingface.co/collections/chengpingan/decoding-strategies-for-diffusion-language-models-6b01282deef963f2d0bb3c58)
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://passionate11.github.io/zh/research-questions/",
+  "inLanguage": "zh-CN",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "用户只输入几个词，语义检索漏掉了正确文档时怎么设计对照实验？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "先检查原始检索结果里是否包含目标段落，再固定语料、相关性标注和返回条数，对比直接检索与扩写后检索。检索器固定时可用 Query2doc 作对照；已有首轮召回文档时可用 CSQE 引导扩写；允许联合训练稠密检索器与扩写模型时可对照 ExpandR（第 5.2 节消融分别检验两边训练作用，DEPT 亦在 Qwen3 和 LLaMA-3.2 上评测了 ExpandR）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "RAG 已经检索到证据，模型为什么还答错？应该如何评测？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "同时保存模型闭卷答案、实际放入提示的段落以及读完段落后的答案，并将「准确证据更新旧记忆」与「段落含错误导致改错」分开统计。ParamMute 提出的 CoFaithfulQA（六份公开问答数据源）筛出真实段落正确但模型稳定闭卷答错的自然知识冲突，ClashEval 则主动改动段落内容；ParamMute 进一步研究了抑制知识关键前馈网络对上下文忠实度的影响。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "长文档能放进去，模型却用不上关键段落时如何评测并构造偏好数据？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "固定同一问题，将含答案段落移至文档开头、中间和结尾分别记录准确率。在相同候选生成预算下，可将 LongReward（模型反馈打分）与 LongMab-PO（将文档片段作为多臂老虎机臂采样、按奖励更新采样并构造偏好对）对照，并结合 LongAlign（长指令监督微调）和 LongPO（短/长上下文回答偏好）考察训练信号来源。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "工具调用格式对了，换一个 API 就不会用时如何评测与训练？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "留出训练未见工具，检查说明相似度并按任务是否完成计分；固定交互步数，对比允许先试用一次与直接执行。对照 ToolLLM（指令与成功调用轨迹）和 ToolAlpaca（模拟工具交互）时，应标明反馈来自模拟还是真实执行环境；ToolMaster 研究通过环境反馈试用工具与纠错（公开 1,444 条监督微调查询记录，表 2 区分熟悉与陌生工具子集，并结合 ToolHop 多步评测）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "端侧小模型什么时候该求助云端大模型？如何评测端云协作策略？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在同等任务难度下记录完整轨迹的完成度、云端开销和进入云端上下文的敏感信息，而非仅统计调用次数。RouteLLM 可作整条请求路由参照；EC²-Bench 在 128 个可执行任务（其中 100 个带隐私标注）上系统比较查询路由、单步路由、端侧委托与端侧咨询策略，并在一页可复现评测协议中汇总表 2 基线、100/128 隐私分母、Pass³ > 0.7 判据与三档核验口径。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "给了术语表，译文还是把专业词换成近义词时如何处理与评测？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "先确认术语对匹配原文并进入提示，再核查合乎语法的词形变化，并同时报告术语满足率与译文质量。除 WMT 术语研究中的约束解码与术语提示外，Translate-and-Revise 在初稿后识别未满足约束并反馈修订，可在两个英德测试集上对照八种设置的 BLEU 与约束完成率。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "同一个扩散语言模型，换个解码器推理正确率就变了，怎么设计对照实验？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "固定模型检查点、生成长度和前向计算预算，记录每步最先解除掩码的位置与最终答案正误，从而区分生成顺序与计算量差异。可以 LLaDA 为掩码扩散基线，结合 UNCODE 对置信度解码偏差的分析及无需重训的校准方法，在七个基准上按同一骨干模型对比各采样器。"
+      }
+    }
+  ]
+}
+</script>

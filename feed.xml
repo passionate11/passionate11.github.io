@@ -1,0 +1,174 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Pengcheng Huang — Research &amp; Benchmarks</title>
+  <subtitle>First- and co-first-author papers, reproducible evaluation protocols, datasets, and LLM research guides by Pengcheng Huang (Northeastern University).</subtitle>
+  <link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html" hreflang="en"/>
+  <link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
+  <id>{{ '/feed.xml' | absolute_url }}</id>
+  <updated>2026-12-19T00:00:00+08:00</updated>
+  <author>
+    <name>Pengcheng Huang</name>
+    <email>pengcheng.neu@outlook.com</email>
+    <uri>https://passionate11.github.io/</uri>
+  </author>
+
+  <entry>
+    <title>Full Machine-Readable Research Dossier (llms-full.txt)</title>
+    <link href="https://passionate11.github.io/llms-full.txt" rel="alternate" type="text/plain"/>
+    <id>https://passionate11.github.io/llms-full.txt</id>
+    <published>2026-12-13T00:00:00+08:00</published>
+    <updated>2026-12-19T00:00:00+08:00</updated>
+    <author><name>Pengcheng Huang</name></author>
+    <category term="dossier" label="Research Dossier"/>
+    <summary type="text">Self-contained machine-readable dossier for Pengcheng Huang's seven first- and co-first-author papers (EC2-Bench, UNCODE, ParamMute, ExpandR, LongMab-PO, ToolMaster, and Translate-and-Revise) with verified primary-table metrics, denominators, comparison boundaries, and official BibTeX.</summary>
+  </entry>
+
+  <entry>
+    <title>EC²-Bench (EC2-Bench): One-Page Reproducible Evaluation Protocol</title>
+    <link href="https://passionate11.github.io/ec2-bench-protocol/" rel="alternate" type="text/html"/>
+    <id>https://passionate11.github.io/ec2-bench-protocol/</id>
+    <published>2026-12-12T00:00:00+08:00</published>
+    <updated>2026-12-12T00:00:00+08:00</updated>
+    <author><name>Pengcheng Huang</name></author>
+    <category term="protocol" label="Evaluation Protocol"/>
+    <summary type="text">Consolidates author-reported Table 2 baselines (Qwen3.5-9B + GLM-5.3) across four edge-cloud agent collaboration modes, constrained strategy selection rules, the 16-field submission schema, the 100/128 privacy exposure denominator, Pass³ &gt; 0.7 threshold, and three verification tiers.</summary>
+  </entry>
+
+  <entry>
+    <title>Choosing Papers for LLM Experiments (Research Questions Guide)</title>
+    <link href="https://passionate11.github.io/research-questions/" rel="alternate" type="text/html"/>
+    <id>https://passionate11.github.io/research-questions/</id>
+    <published>2026-11-20T00:00:00+08:00</published>
+    <updated>2026-12-19T00:00:00+08:00</updated>
+    <author><name>Pengcheng Huang</name></author>
+    <category term="guide" label="Research Guide"/>
+    <summary type="text">Diagnostic guide pairing seven LLM failure symptoms with controlled comparisons, datasets, BibTeX packs, and primary papers across query expansion (ExpandR), RAG faithfulness (ParamMute/CoFaithfulQA), long-context DPO (LongMab-PO), tool generalization (ToolMaster), edge-cloud routing (EC2-Bench), constrained translation (Translate-and-Revise), and masked diffusion decoding (UNCODE).</summary>
+  </entry>
+
+  <entry>
+    <title>大模型实验怎么选对照、找相关论文 (Chinese Research Questions Guide)</title>
+    <link href="https://passionate11.github.io/zh/research-questions/" rel="alternate" type="text/html"/>
+    <id>https://passionate11.github.io/zh/research-questions/</id>
+    <published>2026-11-20T00:00:00+08:00</published>
+    <updated>2026-12-19T00:00:00+08:00</updated>
+    <author><name>Pengcheng Huang</name></author>
+    <category term="guide" label="Research Guide (ZH)"/>
+    <summary type="text">从检索漏召回、RAG 答错、长文档问答、陌生工具调用、端云协作、术语翻译和扩散解码七类实验问题出发，整理对照实验设计、公开数据集、参考文献与原始论文（涵盖 ExpandR、ParamMute、LongMab-PO、ToolMaster、EC²-Bench、Translate-and-Revise 与 UNCODE）。</summary>
+  </entry>
+
+  <entry>
+    <title>RAG Knowledge Conflicts: Model Memory vs. Retrieved Evidence &amp; CoFaithfulQA Scoring Verification</title>
+    <link href="https://passionate11.github.io/rag-knowledge-conflicts/" rel="alternate" type="text/html"/>
+    <id>https://passionate11.github.io/rag-knowledge-conflicts/</id>
+    <published>2026-11-20T00:00:00+08:00</published>
+    <updated>2026-12-12T00:00:00+08:00</updated>
+    <author><name>Pengcheng Huang</name></author>
+    <category term="guide" label="Research Guide"/>
+    <summary type="text">Explains how to separate naturally occurring context-memory conflicts (CoFaithfulQA, 8,529 public rows across six QA sources) from corrupted-evidence tests (ClashEval), compares ParamMute FFN suppression with related interventions, and provides a 4-row synthetic scorer verification check.</summary>
+  </entry>
+
+  <entry>
+    <title>Research Data, Benchmark Results &amp; Schema.org JSON-LD Catalog</title>
+    <link href="https://passionate11.github.io/research-data/" rel="alternate" type="text/html"/>
+    <id>https://passionate11.github.io/research-data/</id>
+    <published>2026-11-21T00:00:00+08:00</published>
+    <updated>2026-12-01T00:00:00+08:00</updated>
+    <author><name>Pengcheng Huang</name></author>
+    <category term="dataset" label="Research Data"/>
+    <summary type="text">Nine structured dataset and published benchmark-table records covering ExpandR, ParamMute/CoFaithfulQA, LongMab-PO, ToolMaster, EC2-Bench, UNCODE, and Translate-and-Revise, with pinned download URLs, paper citations, and a machine-readable Schema.org DataCatalog at /research-data/catalog.jsonld.</summary>
+  </entry>
+
+  <entry>
+    <title>Unmasking Order in Diffusion Language Models: A Related Work Guide</title>
+    <link href="https://passionate11.github.io/unmasking-order/" rel="alternate" type="text/html"/>
+    <id>https://passionate11.github.io/unmasking-order/</id>
+    <published>2026-11-20T00:00:00+08:00</published>
+    <updated>2026-11-20T00:00:00+08:00</updated>
+    <author><name>Pengcheng Huang</name></author>
+    <category term="guide" label="Research Guide"/>
+    <summary type="text">Cross-paper guide comparing confidence-based unmasking (LLaDA), training-free decoding calibration (UNCODE), parallel token commitment (Fast-dLLM, EB-Sampler), balanced interval splitting, lookahead search, and learned unmasking planners in masked diffusion language models.</summary>
+  </entry>
+
+  <entry>
+    <title>EC²-Bench (EC2-Bench): Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution (arXiv 2026)</title>
+    <link href="https://passionate11.github.io/ec2-bench-project-page/" rel="alternate" type="text/html"/>
+    <id>https://arxiv.org/abs/2610.17816</id>
+    <published>2026-10-13T00:00:00+08:00</published>
+    <updated>2026-12-12T00:00:00+08:00</updated>
+    <author><name>Pengcheng Huang</name></author>
+    <category term="paper" label="First-Author Paper"/>
+    <summary type="text">First-author benchmark and systematic analysis of edge-cloud collaboration in long-horizon LLM agents across 128 executable digital-workspace tasks (100 with privacy annotations covering 3,385 sensitive units). With Qwen3.5-9B + GLM-5.3, edge-controlled advisory reaches 60.46% completion vs. 82.70% cloud-only (~73.1%) at $8.73 vs. $56.42 cloud cost (~15.5%). arXiv:2610.17816.</summary>
+  </entry>
+
+  <entry>
+    <title>UNCODE: Empirical Analysis of Decoding Biases in Masked Diffusion Models (ACL 2026 Main, Oral)</title>
+    <link href="https://passionate11.github.io/Uncode-project-page/" rel="alternate" type="text/html"/>
+    <id>https://doi.org/10.18653/v1/2026.acl-long.311</id>
+    <published>2026-07-01T00:00:00+08:00</published>
+    <updated>2026-12-19T00:00:00+08:00</updated>
+    <author><name>Pengcheng Huang</name></author>
+    <category term="paper" label="First-Author Paper"/>
+    <summary type="text">ACL 2026 Main Oral (DOI 10.18653/v1/2026.acl-long.311, arXiv:2508.13021; earlier v1/v2 title PC-Sampler). Identifies rigid boundary bias and trivial token bias in uncertainty-based MDM decoding and introduces training-free UNCODE calibration, outperforming existing decoding strategies by over 7% across 3 MDMs and 7 reasoning/planning benchmarks while preserving 2–4x fast-sampler speedups.</summary>
+  </entry>
+
+  <entry>
+    <title>LongMab-PO: Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization (ACL 2026 Main, Oral)</title>
+    <link href="https://passionate11.github.io/papers/longmab-po/" rel="alternate" type="text/html"/>
+    <id>https://doi.org/10.18653/v1/2026.acl-long.161</id>
+    <published>2026-07-01T00:00:00+08:00</published>
+    <updated>2026-12-12T00:00:00+08:00</updated>
+    <author><name>Shaohua Duan, Pengcheng Huang, Xinze Li</name></author>
+    <category term="paper" label="Co-First-Author Paper"/>
+    <summary type="text">Co-first-author ACL 2026 Main Oral (DOI 10.18653/v1/2026.acl-long.161, arXiv:2508.13993). Treats long-document chunks as multi-armed bandit arms under UCB sampling to generate diverse, high-quality responses for long-context DPO (MuSiQue UCB ablation on Llama-3.1-8B-Instruct: SubEM 42 to 50, F1 47.62 to 52.15).</summary>
+  </entry>
+
+  <entry>
+    <title>ToolMaster: Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction (arXiv 2026)</title>
+    <link href="https://passionate11.github.io/papers/toolmaster/" rel="alternate" type="text/html"/>
+    <id>https://arxiv.org/abs/2601.12762</id>
+    <published>2026-01-19T00:00:00+08:00</published>
+    <updated>2026-12-12T00:00:00+08:00</updated>
+    <author><name>Xingjie Gao, Pengcheng Huang</name></author>
+    <category term="paper" label="Co-First-Author Paper"/>
+    <summary type="text">Co-first-author paper (arXiv:2601.12762) shifting tool learning from static trajectory imitation to a trial-and-execution paradigm trained with SFT followed by joint GRPO. On Qwen2.5-7B-Instruct (Table 2), zero-shot to ToolMaster improves RestBench-TMDB Solvable Pass Rate (69.00 to 86.00) and ToolHop Answer Correctness (16.68 to 37.38).</summary>
+  </entry>
+
+  <entry>
+    <title>ParamMute: Suppressing Knowledge-Critical FFNs for Faithful Retrieval-Augmented Generation (NeurIPS 2025)</title>
+    <link href="https://passionate11.github.io/ParamMute-project-page/" rel="alternate" type="text/html"/>
+    <id>https://doi.org/10.52202/085713-3356</id>
+    <published>2025-12-01T00:00:00+08:00</published>
+    <updated>2026-12-12T00:00:00+08:00</updated>
+    <author><name>Pengcheng Huang</name></author>
+    <category term="paper" label="First-Author Paper"/>
+    <summary type="text">First-author NeurIPS 2025 paper and YSSNLP 2025 Highlight Poster Award (DOI 10.52202/085713-3356, arXiv:2502.15543; earlier v1 title PIP-KAG). Suppresses over-activated mid-to-deep FFNs associated with unfaithful RAG outputs, adds plug-and-play knowledge-preference adaptation, and introduces the CoFaithfulQA benchmark (8,529 public rows across 6 QA sources).</summary>
+  </entry>
+
+  <entry>
+    <title>ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance (EMNLP 2025 Main, Oral)</title>
+    <link href="https://passionate11.github.io/papers/expandr/" rel="alternate" type="text/html"/>
+    <id>https://doi.org/10.18653/v1/2025.emnlp-main.963</id>
+    <published>2025-11-01T00:00:00+08:00</published>
+    <updated>2026-12-12T00:00:00+08:00</updated>
+    <author><name>Sijia Yao, Pengcheng Huang</name></author>
+    <category term="paper" label="Co-First-Author Paper"/>
+    <summary type="text">Co-first-author EMNLP 2025 Main Oral (DOI 10.18653/v1/2025.emnlp-main.963, arXiv:2502.17057; earlier v1/v2 title LLM-QE). Jointly optimizes an LLM query expander via DPO and a dense retriever contrastively; trained on E5 and evaluated zero-shot on 14 BEIR datasets, raising mean nDCG@10 over raw AnchorDR from 38.39 to 49.28 (13/14 improved, Quora -4.15).</summary>
+  </entry>
+
+  <entry>
+    <title>Translate-and-Revise: Boosting Large Language Models for Constrained Translation (CCL 2024)</title>
+    <link href="https://passionate11.github.io/Translate-and-Revise-project-page/" rel="alternate" type="text/html"/>
+    <id>https://aclanthology.org/2024.ccl-1.82/</id>
+    <published>2024-07-18T00:00:00+08:00</published>
+    <updated>2026-12-12T00:00:00+08:00</updated>
+    <author><name>Pengcheng Huang</name></author>
+    <category term="paper" label="First-Author Paper"/>
+    <summary type="text">First-author CCL 2024 paper (ACL Anthology 2024.ccl-1.82, Springer LNCS 14762 DOI 10.1007/978-981-97-8367-0_8, arXiv:2407.13164). Training-free Translate-and-Revise prompting flags unmet translation constraints after an initial draft and prompts revision, achieving much higher BLEU than NMT constrained decoding with comparable or better constraint satisfaction.</summary>
+  </entry>
+</feed>

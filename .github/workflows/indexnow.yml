@@ -1,0 +1,143 @@
+name: Notify IndexNow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Wait for GitHub Pages deployment on push
+        if: github.event_name == 'push'
+        run: sleep 45
+
+      - name: Submit canonical URLs to IndexNow
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          HOST = "passionate11.github.io"
+          BASE = f"https://{HOST}"
+          KEY_FILE = "ed60e9331027144c4a6b1acb2c1fbaf9.txt"
+          key = pathlib.Path(KEY_FILE).read_text(encoding="utf-8").strip()
+          if not key:
+              print("IndexNow key file is empty; aborting.", file=sys.stderr)
+              sys.exit(1)
+
+          key_location = f"{BASE}/{KEY_FILE}"
+
+          # Wait briefly until live feed and key file return HTTP 200.
+          for attempt in range(6):
+              try:
+                  req = urllib.request.Request(key_location, headers={"User-Agent": "IndexNow-CI/1.0"})
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      if resp.status == 200 and resp.read().decode("utf-8", "replace").strip() == key:
+                          break
+              except Exception:
+                  pass
+              time.sleep(10)
+
+          core_urls = [
+              f"{BASE}/",
+              f"{BASE}/zh/",
+              f"{BASE}/publications/",
+              f"{BASE}/zh/publications/",
+              f"{BASE}/ec2-bench-protocol/",
+              f"{BASE}/unmasking-order/",
+              f"{BASE}/rag-knowledge-conflicts/",
+              f"{BASE}/research-questions/",
+              f"{BASE}/zh/research-questions/",
+              f"{BASE}/research-data/",
+              f"{BASE}/research-data/catalog.jsonld",
+              f"{BASE}/research-data/cofaithfulqa/",
+              f"{BASE}/research-data/dense-retriever-training/",
+              f"{BASE}/research-data/edge-cloud-agent-tasks/",
+              f"{BASE}/research-data/lexically-constrained-translation-scores/",
+              f"{BASE}/research-data/long-document-preference-pairs/",
+              f"{BASE}/research-data/masked-diffusion-decoder-scores/",
+              f"{BASE}/research-data/query-expansion-preferences/",
+              f"{BASE}/research-data/rag-adaptation-training/",
+              f"{BASE}/research-data/tool-trialing-trajectories/",
+              f"{BASE}/papers/expandr/",
+              f"{BASE}/papers/longmab-po/",
+              f"{BASE}/papers/toolmaster/",
+              f"{BASE}/ec2-bench-project-page/",
+              f"{BASE}/Uncode-project-page/",
+              f"{BASE}/ParamMute-project-page/",
+              f"{BASE}/Translate-and-Revise-project-page/",
+              f"{BASE}/llms.txt",
+              f"{BASE}/llms-full.txt",
+              f"{BASE}/selected-papers.bib",
+              f"{BASE}/feed.xml",
+          ]
+
+          seen = set()
+          url_list = []
+
+          def add_url(u):
+              u = (u or "").strip()
+              if not u.startswith(f"{BASE}/"):
+                  return
+              if "google54034e7ab2ec28ea.html" in u:
+                  return
+              if u not in seen:
+                  seen.add(u)
+                  url_list.append(u)
+
+          for u in core_urls:
+              add_url(u)
+
+          for sm_url in [f"{BASE}/sitemap.xml", f"{BASE}/sitemap-projects.xml"]:
+              try:
+                  req = urllib.request.Request(sm_url, headers={"User-Agent": "IndexNow-CI/1.0"})
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      root = ET.fromstring(resp.read())
+                  for loc in root.iter():
+                      if loc.tag.endswith("loc") and loc.text:
+                          add_url(loc.text)
+              except Exception as exc:
+                  print(f"Warning: could not read {sm_url}: {exc}")
+
+          payload = {
+              "host": HOST,
+              "key": key,
+              "keyLocation": key_location,
+              "urlList": url_list,
+          }
+          body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=body,
+              headers={
+                  "Content-Type": "application/json; charset=utf-8",
+                  "User-Agent": "IndexNow-CI/1.0",
+              },
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  print(f"IndexNow HTTP {resp.status} for {len(url_list)} URLs")
+                  if resp.status not in (200, 202):
+                      sys.exit(1)
+          except urllib.error.HTTPError as err:
+              err_body = err.read().decode("utf-8", "replace")
+              print(f"IndexNow HTTP error {err.code}: {err_body}", file=sys.stderr)
+              sys.exit(1)
+          PY

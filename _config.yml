@@ -173,6 +173,10 @@ defaults:
     published: false
     sitemap: false
     robots: "noindex, nofollow"
+- scope:
+    path: "google54034e7ab2ec28ea.html"
+  values:
+    sitemap: false
 
 # Sass/SCSS
 sass:
@@ -188,14 +192,12 @@ plugins:
 - jekyll-paginate
 - jekyll-sitemap
 - jekyll-gist
-- jekyll-feed
 - jekyll-redirect-from
 # mimic GitHub Pages with --safe
 whitelist:
 - jekyll-paginate
 - jekyll-sitemap
 - jekyll-gist
-- jekyll-feed
 - jemoji
 
 # HTML Compression
