@@ -7,12 +7,12 @@
 {% endif %}
 
 {% if page.publication_view == 'full' %}
-[Find papers by research question](/research-questions/)
+[Find papers by research question](/research-questions/) · [⚡ 30-Second Reproduction Quickstart](#quickstart)
 
 > You can also find my articles on my [Google Scholar profile](https://scholar.google.com/citations?user=VA9mUOsAAAAJ). Note: \* indicates equal contribution; † indicates the corresponding author.
 {% else %}
 <p class="publication-note">All papers on <a href="https://scholar.google.com/citations?user=VA9mUOsAAAAJ">Google Scholar</a>. &nbsp; * Equal contribution; † corresponding author.</p>
-<p class="publication-note">Guides &amp; data: <a href="/research-questions/">Research Questions</a> · <a href="/research-data/">Research Data</a> · <a href="/ec2-bench-protocol/">EC²-Bench Protocol</a> · <a href="/unmasking-order/">Unmasking Order</a> · <a href="/rag-knowledge-conflicts/">RAG Conflicts</a> · <a href="/papers/expandr/">ExpandR</a> · <a href="/papers/longmab-po/">LongMab-PO</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+<p class="publication-note">Guides &amp; data: <a href="#quickstart">30s Quickstart</a> · <a href="/research-questions/">Research Questions</a> · <a href="/research-data/">Research Data</a> · <a href="/ec2-bench-protocol/">EC²-Bench Protocol</a> · <a href="/unmasking-order/">Unmasking Order</a> · <a href="/rag-knowledge-conflicts/">RAG Conflicts</a> · <a href="https://passionate11.github.io/ExpandR-project-page/">ExpandR Page</a> · <a href="/papers/expandr/">ExpandR Note</a> · <a href="/papers/longmab-po/">LongMab-PO</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
 {% endif %}
 
 <!-- Uncode_acl -->
@@ -31,10 +31,10 @@
 `Pengcheng Huang`, Tianming Liu, Zhenghao Liu†, et&nbsp;al.
 {% endif %}
 
-<p class="paper-links"><a href="https://aclanthology.org/2026.acl-long.311/">{% if page.publication_view == 'full' %}ACL Anthology{% else %}Paper{% endif %}</a><a href="https://arxiv.org/abs/2508.13021">arXiv</a><a href="https://github.com/NEUIR/Uncode">Code</a><a href="https://passionate11.github.io/Uncode-project-page/">{% if page.publication_view == 'full' %}Project Page{% else %}Project{% endif %}</a>{% if page.publication_view == 'full' %}<a href="/unmasking-order/">Unmasking Order Guide</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/unmasking-order-in-diffusion-language-models">Decoding Order Explorer</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2508.13021">Full text (arXiv HTML)</a><a href="https://aclanthology.org/2026.acl-long.311.bib">BibTeX</a>{% endif %}</p>
+<p class="paper-links"><a href="https://aclanthology.org/2026.acl-long.311/">{% if page.publication_view == 'full' %}ACL Anthology{% else %}Paper{% endif %}</a><a href="https://arxiv.org/abs/2508.13021">arXiv</a><a href="https://github.com/NEUIR/Uncode">Code</a><a href="https://passionate11.github.io/Uncode-project-page/">{% if page.publication_view == 'full' %}Project Page{% else %}Project{% endif %}</a><a href="https://colab.research.google.com/github/NEUIR/Uncode/blob/master/notebooks/uncode_quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/unmasking-order/">Unmasking Order Guide</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/unmasking-order-in-diffusion-language-models">Decoding Order Explorer</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2508.13021">Full text (arXiv HTML)</a><a href="https://aclanthology.org/2026.acl-long.311.bib">BibTeX</a>{% endif %}</p>
 
 {% if page.publication_view == 'full' %}
-<p class="paper-takeaway">Training-free decoding calibration for masked diffusion language models.</p>
+<p class="paper-takeaway">Training-free decoding calibration for masked diffusion language models. 30-second CPU demo via <code>pip install -e . &amp;&amp; uncode-demo</code>.</p>
 {% endif %}
 
 {% if page.publication_view == 'full' %}
@@ -65,10 +65,10 @@
 `Pengcheng Huang`, Zhenghao Liu†, Yukun Yan, et&nbsp;al.
 {% endif %}
 
-<p class="paper-links"><a href="https://doi.org/10.52202/085713-3356">{% if page.publication_view == 'full' %}NeurIPS{% else %}Paper{% endif %}</a><a href="https://arxiv.org/abs/2502.15543">arXiv</a><a href="https://github.com/OpenBMB/ParamMute">Code</a><a href="https://passionate11.github.io/ParamMute-project-page/">{% if page.publication_view == 'full' %}Project Page{% else %}Project{% endif %}</a>{% if page.publication_view == 'full' %}<a href="/rag-knowledge-conflicts/">Knowledge Conflict Guide</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts">RAG Conflict Examples</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2502.15543">Full text (arXiv HTML)</a><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/90d1e515d74686ad148b469a3cecbbaa-Bibtex-Conference.bib">BibTeX</a>{% endif %}</p>
+<p class="paper-links"><a href="https://doi.org/10.52202/085713-3356">{% if page.publication_view == 'full' %}NeurIPS{% else %}Paper{% endif %}</a><a href="https://arxiv.org/abs/2502.15543">arXiv</a><a href="https://github.com/OpenBMB/ParamMute">Code</a><a href="https://passionate11.github.io/ParamMute-project-page/">{% if page.publication_view == 'full' %}Project Page{% else %}Project{% endif %}</a><a href="https://colab.research.google.com/github/OpenBMB/ParamMute/blob/main/notebooks/ParamMute_CoFaithfulQA_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/rag-knowledge-conflicts/">Knowledge Conflict Guide</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts">RAG Conflict Examples</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2502.15543">Full text (arXiv HTML)</a><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/90d1e515d74686ad148b469a3cecbbaa-Bibtex-Conference.bib">BibTeX</a>{% endif %}</p>
 
 {% if page.publication_view == 'full' %}
-<p class="paper-takeaway">Suppressing knowledge-critical FFNs for more faithful retrieval-augmented generation.</p>
+<p class="paper-takeaway">Suppressing knowledge-critical FFNs for more faithful retrieval-augmented generation. Zero-GPU <code>parammute-eval</code> + zero-vendor stock-<code>transformers</code> FFN hook.</p>
 {% endif %}
 
 {% if page.publication_view == 'full' %}
@@ -99,10 +99,10 @@
 `Pengcheng Huang`, Zhenghao Liu†, Shixin Ren, et&nbsp;al.
 {% endif %}
 
-<p class="paper-links"><a href="https://arxiv.org/abs/2610.17816">arXiv</a><a href="https://github.com/OpenBMB/EC2-Bench">Code</a><a href="https://passionate11.github.io/ec2-bench-project-page/">{% if page.publication_view == 'full' %}Project Page{% else %}Project{% endif %}</a><a href="https://huggingface.co/datasets/chengpingan/EC2-Bench">Dataset</a>{% if page.publication_view == 'full' %}<a href="/ec2-bench-protocol/">Evaluation Protocol</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing">Edge-Cloud Routing Explorer</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2610.17816">Full text (arXiv HTML)</a><a href="https://arxiv.org/bibtex/2610.17816">BibTeX</a>{% endif %}</p>
+<p class="paper-links"><a href="https://arxiv.org/abs/2610.17816">arXiv</a><a href="https://github.com/OpenBMB/EC2-Bench">Code</a><a href="https://passionate11.github.io/ec2-bench-project-page/">{% if page.publication_view == 'full' %}Project Page{% else %}Project{% endif %}</a><a href="https://huggingface.co/datasets/chengpingan/EC2-Bench">Dataset</a><a href="https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/ec2-bench-protocol/">Evaluation Protocol</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing">Edge-Cloud Routing Explorer</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2610.17816">Full text (arXiv HTML)</a><a href="https://arxiv.org/bibtex/2610.17816">BibTeX</a>{% endif %}</p>
 
 {% if page.publication_view == 'full' %}
-<p class="paper-takeaway">A systematic study of when and how edge agents should collaborate with the cloud.</p>
+<p class="paper-takeaway">A systematic study of when and how edge agents should collaborate with the cloud. Ships an OpenClaw-free pure-stdlib <code>simple_agent/</code> backend (<code>ec2-simple-agent --mock</code>) and slim <code>Dockerfile.simple</code>.</p>
 {% endif %}
 
 {% if page.publication_view == 'full' %}
@@ -134,10 +134,10 @@ Sijia Yao*, `Pengcheng Huang*`, Zhenghao Liu†, et&nbsp;al.
 {% endif %}
 
 
-<p class="paper-links"><a href="https://aclanthology.org/2025.emnlp-main.963/">ACL Anthology</a><a href="https://arxiv.org/abs/2502.17057">arXiv</a><a href="https://github.com/NEUIR/ExpandR">Code</a>{% if page.publication_view == 'full' %}<a href="/papers/expandr/">Project Page</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/query-expansion-for-dense-retrieval">Query Expansion Explorer</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2502.17057">Full text (arXiv HTML)</a><a href="https://aclanthology.org/2025.emnlp-main.963.bib">BibTeX</a>{% endif %}</p>
+<p class="paper-links"><a href="https://aclanthology.org/2025.emnlp-main.963/">{% if page.publication_view == 'full' %}ACL Anthology{% else %}Paper{% endif %}</a><a href="https://arxiv.org/abs/2502.17057">arXiv</a><a href="https://github.com/NEUIR/ExpandR">Code</a><a href="https://passionate11.github.io/ExpandR-project-page/">{% if page.publication_view == 'full' %}Project Page{% else %}Project{% endif %}</a><a href="https://colab.research.google.com/github/NEUIR/ExpandR/blob/main/notebooks/ExpandR_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/papers/expandr/">14-BEIR Verification</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/query-expansion-for-dense-retrieval">Query Expansion Explorer</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2502.17057">Full text (arXiv HTML)</a><a href="https://aclanthology.org/2025.emnlp-main.963.bib">BibTeX</a>{% endif %}</p>
 
 {% if page.publication_view == 'full' %}
-<p class="paper-takeaway">Jointly learning query expansion and dense retrieval with LLM guidance.</p>
+<p class="paper-takeaway">Jointly learning query expansion and dense retrieval with LLM guidance. MIT-licensed with 30-second CPU FAISS demo and 14-BEIR Quora audit.</p>
 {% endif %}
 
 {% if page.publication_view == 'full' %}

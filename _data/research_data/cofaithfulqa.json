@@ -15,11 +15,18 @@
     "https://modelscope.cn/datasets/pingan1112321/rag-knowledge-conflict-faithfulness-results",
     "https://www.kaggle.com/datasets/burkina/cofaithfulqa-natural-rag-conflicts"
   ],
-  "subjectOf": {
-    "@type": "SoftwareSourceCode",
-    "name": "Kaggle Starter Notebook: CoFaithfulQA Scoring & Macro-MR Check",
-    "url": "https://www.kaggle.com/code/burkina/starter-cofaithfulqa-scoring-macro-mr-check"
-  },
+  "subjectOf": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Kaggle Starter Notebook: CoFaithfulQA Scoring & Macro-MR Check",
+      "url": "https://www.kaggle.com/code/burkina/starter-cofaithfulqa-scoring-macro-mr-check"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Google Colab Quickstart: ParamMute & CoFaithfulQA Zero-GPU Eval",
+      "url": "https://colab.research.google.com/github/OpenBMB/ParamMute/blob/main/notebooks/ParamMute_CoFaithfulQA_Quickstart.ipynb"
+    }
+  ],
   "version": "ee0f08be4dda757ea871dc822c12f573cf454f90",
   "citation": "https://doi.org/10.52202/085713-3356",
   "isAccessibleForFree": true,

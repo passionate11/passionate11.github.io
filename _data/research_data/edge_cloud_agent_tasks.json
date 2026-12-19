@@ -15,11 +15,18 @@
     "https://modelscope.cn/datasets/pingan1112321/edge-cloud-llm-agent-routing-results",
     "https://www.kaggle.com/datasets/burkina/ec2-bench-edge-cloud-agents"
   ],
-  "subjectOf": {
-    "@type": "SoftwareSourceCode",
-    "name": "Kaggle Starter Notebook: EC2-Bench Pareto & Constrained Policy",
-    "url": "https://www.kaggle.com/code/burkina/starter-ec2bench-pareto-constrained-policy"
-  },
+  "subjectOf": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Kaggle Starter Notebook: EC2-Bench Pareto & Constrained Policy",
+      "url": "https://www.kaggle.com/code/burkina/starter-ec2bench-pareto-constrained-policy"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Google Colab Quickstart: EC2-Bench Pareto & OpenClaw-Free simple_agent",
+      "url": "https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb"
+    }
+  ],
   "version": "f9478e192f43d4a7ddf31794694c70f67fe86dc9",
   "citation": "https://doi.org/10.48550/arXiv.2610.17816",
   "isAccessibleForFree": true,

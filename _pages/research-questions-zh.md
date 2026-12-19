@@ -31,7 +31,7 @@ reading_page: true
 
 如果系统已经返回一批文档，CSQE 会利用这些文档引导查询扩写。把它和只看原始查询的扩写作对照，可以检验第一轮检索到底提供了多少有用信息。[CSQE 论文](https://aclanthology.org/2024.eacl-short.34/)
 
-如果想比较排序信号怎样传给查询扩写模型，DEPT 在 Qwen3 和 LLaMA-3.2 上都评测了 ExpandR，并交代了生成器与编码器的配置。[训练目标与对照实验](/papers/expandr/#retrieval-feedback)
+如果想比较排序信号怎样传给查询扩写模型，DEPT 在 Qwen3 和 LLaMA-3.2 上都评测了 ExpandR，并交代了生成器与编码器的配置。[ExpandR 项目主页](https://passionate11.github.io/ExpandR-project-page/) · [训练目标与对照实验](/papers/expandr/#retrieval-feedback)
 
 公开数据分为[训练查询扩写的偏好对](/research-data/query-expansion-preferences/)和[训练检索器的正负样本](/research-data/dense-retriever-training/)。
 

@@ -6,6 +6,18 @@
   "description": "This dataset contains 708,740 contrastive training examples for dense passage retrieval. Each row pairs a search query and its generated pseudo-document with positive and negative retrieval examples used by ExpandR.",
   "url": "https://passionate11.github.io/research-data/dense-retriever-training/",
   "sameAs": "https://huggingface.co/datasets/chengpingan/ExpandR_retriever_training_data",
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "name": "ExpandR Project Page",
+      "url": "https://passionate11.github.io/ExpandR-project-page/"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "ExpandR Quickstart Colab Notebook",
+      "url": "https://colab.research.google.com/github/NEUIR/ExpandR/blob/main/notebooks/ExpandR_Quickstart.ipynb"
+    }
+  ],
   "version": "5740945bd1a3733d3eb0280aa4f3123a7385ab00",
   "citation": "https://doi.org/10.18653/v1/2025.emnlp-main.963",
   "isAccessibleForFree": true,

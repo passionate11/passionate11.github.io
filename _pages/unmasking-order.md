@@ -48,6 +48,16 @@ Local token dependence is a related question. [CoDiLA](https://arxiv.org/abs/260
 
 The methods differ in where their extra work happens. [LookUM](https://arxiv.org/abs/2511.05563) uses additional forward passes at inference to evaluate candidate unmasking paths. [Where-to-Unmask](https://arxiv.org/abs/2602.09501) uses oracle scores during training to supervise a planner and then ranks positions with that planner during inference. [TIPS](https://arxiv.org/abs/2610.22099) learns a visibility controller that can reveal or remask tokens. These distinctions matter when a manuscript says a method is training-free, keeps the backbone frozen, or allows previously revealed positions to change.
 
+## 30-second CPU quickstart (UNCODE)
+{: #quickstart }
+
+To inspect boundary and trivial-token unmasking calibration locally on CPU in under 30 seconds—or interactively in the browser—use [`NEUIR/Uncode`](https://github.com/NEUIR/Uncode) ([Project Page](https://passionate11.github.io/Uncode-project-page/) · [Open in Colab](https://colab.research.google.com/github/NEUIR/Uncode/blob/master/notebooks/uncode_quickstart.ipynb)):
+
+```bash
+git clone https://github.com/NEUIR/Uncode.git && cd Uncode
+pip install -e . && uncode-demo
+```
+
 ## Citing and comparing results
 
 - **For the rationale for a position policy**, cite the work that identifies the relevant behavior. For example, use [UNCODE §3](https://arxiv.org/html/2508.13021v4#S3) for observed decoding bias and [Where-to-Unmask §3](https://arxiv.org/html/2602.09501#S3) for evidence from controlled oracle orderings.

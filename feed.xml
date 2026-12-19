@@ -11,7 +11,7 @@ sitemap: false
   <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html" hreflang="en"/>
   <link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
   <id>{{ '/feed.xml' | absolute_url }}</id>
-  <updated>2026-12-19T00:00:00+08:00</updated>
+  <updated>2026-12-19T08:30:00+08:00</updated>
   <author>
     <name>Pengcheng Huang</name>
     <email>pengcheng.neu@outlook.com</email>
@@ -23,7 +23,7 @@ sitemap: false
     <link href="https://passionate11.github.io/llms-full.txt" rel="alternate" type="text/plain"/>
     <id>https://passionate11.github.io/llms-full.txt</id>
     <published>2026-12-13T00:00:00+08:00</published>
-    <updated>2026-12-19T00:00:00+08:00</updated>
+    <updated>2026-12-19T08:30:00+08:00</updated>
     <author><name>Pengcheng Huang</name></author>
     <category term="dossier" label="Research Dossier"/>
     <summary type="text">Self-contained machine-readable dossier for Pengcheng Huang's seven first- and co-first-author papers (EC2-Bench, UNCODE, ParamMute, ExpandR, LongMab-PO, ToolMaster, and Translate-and-Revise) with verified primary-table metrics, denominators, comparison boundaries, and official BibTeX.</summary>
@@ -34,10 +34,10 @@ sitemap: false
     <link href="https://passionate11.github.io/ec2-bench-protocol/" rel="alternate" type="text/html"/>
     <id>https://passionate11.github.io/ec2-bench-protocol/</id>
     <published>2026-12-12T00:00:00+08:00</published>
-    <updated>2026-12-12T00:00:00+08:00</updated>
+    <updated>2026-12-19T08:30:00+08:00</updated>
     <author><name>Pengcheng Huang</name></author>
     <category term="protocol" label="Evaluation Protocol"/>
-    <summary type="text">Consolidates author-reported Table 2 baselines (Qwen3.5-9B + GLM-5.3) across four edge-cloud agent collaboration modes, constrained strategy selection rules, the 16-field submission schema, the 100/128 privacy exposure denominator, Pass³ &gt; 0.7 threshold, and three verification tiers.</summary>
+    <summary type="text">Consolidates author-reported Table 2 baselines (Qwen3.5-9B + GLM-5.3) across four edge-cloud agent collaboration modes, constrained strategy selection rules, the 16-field submission schema, the 100/128 privacy exposure denominator, Pass³ &gt; 0.7 threshold, three verification tiers, and the OpenClaw-free pure-stdlib simple_agent quickstart.</summary>
   </entry>
 
   <entry>
@@ -45,7 +45,7 @@ sitemap: false
     <link href="https://passionate11.github.io/research-questions/" rel="alternate" type="text/html"/>
     <id>https://passionate11.github.io/research-questions/</id>
     <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-12-19T00:00:00+08:00</updated>
+    <updated>2026-12-19T08:30:00+08:00</updated>
     <author><name>Pengcheng Huang</name></author>
     <category term="guide" label="Research Guide"/>
     <summary type="text">Diagnostic guide pairing seven LLM failure symptoms with controlled comparisons, datasets, BibTeX packs, and primary papers across query expansion (ExpandR), RAG faithfulness (ParamMute/CoFaithfulQA), long-context DPO (LongMab-PO), tool generalization (ToolMaster), edge-cloud routing (EC2-Bench), constrained translation (Translate-and-Revise), and masked diffusion decoding (UNCODE).</summary>
@@ -56,7 +56,7 @@ sitemap: false
     <link href="https://passionate11.github.io/zh/research-questions/" rel="alternate" type="text/html"/>
     <id>https://passionate11.github.io/zh/research-questions/</id>
     <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-12-19T00:00:00+08:00</updated>
+    <updated>2026-12-19T08:30:00+08:00</updated>
     <author><name>Pengcheng Huang</name></author>
     <category term="guide" label="Research Guide (ZH)"/>
     <summary type="text">从检索漏召回、RAG 答错、长文档问答、陌生工具调用、端云协作、术语翻译和扩散解码七类实验问题出发，整理对照实验设计、公开数据集、参考文献与原始论文（涵盖 ExpandR、ParamMute、LongMab-PO、ToolMaster、EC²-Bench、Translate-and-Revise 与 UNCODE）。</summary>
@@ -111,7 +111,7 @@ sitemap: false
     <link href="https://passionate11.github.io/Uncode-project-page/" rel="alternate" type="text/html"/>
     <id>https://doi.org/10.18653/v1/2026.acl-long.311</id>
     <published>2026-07-01T00:00:00+08:00</published>
-    <updated>2026-12-19T00:00:00+08:00</updated>
+    <updated>2026-12-19T08:30:00+08:00</updated>
     <author><name>Pengcheng Huang</name></author>
     <category term="paper" label="First-Author Paper"/>
     <summary type="text">ACL 2026 Main Oral (DOI 10.18653/v1/2026.acl-long.311, arXiv:2508.13021; earlier v1/v2 title PC-Sampler). Identifies rigid boundary bias and trivial token bias in uncertainty-based MDM decoding and introduces training-free UNCODE calibration, outperforming existing decoding strategies by over 7% across 3 MDMs and 7 reasoning/planning benchmarks while preserving 2–4x fast-sampler speedups.</summary>
@@ -152,13 +152,13 @@ sitemap: false
 
   <entry>
     <title>ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance (EMNLP 2025 Main, Oral)</title>
-    <link href="https://passionate11.github.io/papers/expandr/" rel="alternate" type="text/html"/>
+    <link href="https://passionate11.github.io/ExpandR-project-page/" rel="alternate" type="text/html"/>
     <id>https://doi.org/10.18653/v1/2025.emnlp-main.963</id>
     <published>2025-11-01T00:00:00+08:00</published>
-    <updated>2026-12-12T00:00:00+08:00</updated>
+    <updated>2026-12-19T08:30:00+08:00</updated>
     <author><name>Sijia Yao, Pengcheng Huang</name></author>
     <category term="paper" label="Co-First-Author Paper"/>
-    <summary type="text">Co-first-author EMNLP 2025 Main Oral (DOI 10.18653/v1/2025.emnlp-main.963, arXiv:2502.17057; earlier v1/v2 title LLM-QE). Jointly optimizes an LLM query expander via DPO and a dense retriever contrastively; trained on E5 and evaluated zero-shot on 14 BEIR datasets, raising mean nDCG@10 over raw AnchorDR from 38.39 to 49.28 (13/14 improved, Quora -4.15).</summary>
+    <summary type="text">Co-first-author EMNLP 2025 Main Oral (DOI 10.18653/v1/2025.emnlp-main.963, arXiv:2502.17057; earlier v1/v2 title LLM-QE). Jointly optimizes an LLM query expander via DPO and a dense retriever contrastively; trained on E5 and evaluated zero-shot on 14 BEIR datasets, raising mean nDCG@10 over raw AnchorDR from 38.39 to 49.28 (13/14 improved, Quora -4.15). Now includes a standalone Project Page, MIT-licensed code, 1-click Colab notebook, and 30-second CPU FAISS quickstart.</summary>
   </entry>
 
   <entry>

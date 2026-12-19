@@ -20,7 +20,7 @@ reading_page: true
 
 This page consolidates the reference numbers, metric denominators, submission metadata fields, and verification tiers for comparing edge–cloud collaboration strategies on **EC²-Bench (EC2-Bench)** (*Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution*, [arXiv:2610.17816v2](https://arxiv.org/html/2610.17816v2)).
 
-[Paper (arXiv HTML)](https://arxiv.org/html/2610.17816v2) · [Table 2](https://arxiv.org/html/2610.17816v2#S5.T2) · [Project Page](https://passionate11.github.io/ec2-bench-project-page/) · [Public Runner (GitHub)](https://github.com/OpenBMB/EC2-Bench) · [Dataset (Hugging Face)](https://huggingface.co/datasets/chengpingan/EC2-Bench) · [Interactive Explorer (HF Space)](https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing) · [Task Index](/research-data/edge-cloud-agent-tasks/)
+[Paper (arXiv HTML)](https://arxiv.org/html/2610.17816v2) · [Table 2](https://arxiv.org/html/2610.17816v2#S5.T2) · [Project Page](https://passionate11.github.io/ec2-bench-project-page/) · [Public Runner (GitHub)](https://github.com/OpenBMB/EC2-Bench) · [Open in Colab](https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb) · [Dataset (Hugging Face)](https://huggingface.co/datasets/chengpingan/EC2-Bench) · [Interactive Explorer (HF Space)](https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing) · [Task Index](/research-data/edge-cloud-agent-tasks/)
 
 ## 1. Author-reported Table 2 baselines (4 collaboration modes)
 {: #table-2-baselines }
@@ -86,6 +86,25 @@ edge_PFLOPs | annotated_n | exposure | failures
 
 For browsable edge-only baseline records audited in the Every Eval Ever datastore, see [`ec2-bench-edge-only`](https://huggingface.co/datasets/evaleval/EEE_datastore/viewer/ec2-bench-edge-only/sample) (3 edge-only models, 6 rows; collaborative modes are reported in Table 2 above). See also [Choosing papers for edge–cloud collaboration](/research-questions/#edge-cloud).
 
+## 6. 30-second local quickstart (OpenClaw-free `simple_agent/`)
+{: #quickstart }
+
+To inspect trajectories, Pareto constraints, and the harness locally without installing OpenClaw or spending cloud API credits, use the **[Google Colab Pareto Quickstart](https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb)** or the pure-stdlib **`simple_agent/`** backend in [`OpenBMB/EC2-Bench`](https://github.com/OpenBMB/EC2-Bench):
+
+```bash
+git clone https://github.com/OpenBMB/EC2-Bench.git && cd EC2-Bench
+
+# Pure-stdlib zero-cost standalone demo (or: python -m simple_agent.cli --mock ...)
+pip install -e .
+ec2-simple-agent --mock --mode delegation --prompt "Inspect workspace"
+
+# Batch runner 30-second local mock (no Docker / OpenClaw required)
+pip install -e ".[eval]"
+python scripts/run.py delegation --backend simple --runtime local --mock --task-filter '^EC2Bench_task_28_' --repeat 1
+```
+
+For containerized runs without OpenClaw, build the slim **`Dockerfile.simple`** image and pass `DOCKER_IMAGE=ec2-bench-simple:latest` to `scripts/run.py`. As noted in Section 5, `--mock` verifies harness plumbing and output schemas locally and should never be reported as a Tier 2 or Tier 3 live benchmark run.
+
 ---
 
 ## 中文导读与复现核对要点
@@ -96,4 +115,5 @@ For browsable edge-only baseline records audited in the Every Eval Ever datastor
 - **表 2 基线与比例口径（Qwen3.5-9B + GLM-5.3）**：四种协作模式中，Edge-controlled advisory 的任务完成度为 `60.46%`、云费用 `$8.73`、隐私暴露 `45.46%`；对照纯端锚点 `39.12%` 与纯云锚点 `82.70%`（云费 `$56.42`），其相对纯云完成度为 `60.46 / 82.70 ≈ 73.1%`，相对纯云费用为 `8.73 / 56.42 ≈ 15.5%`。**不得简写为“73% 成功率”或“总成本节约 85%”**，且更低云费并不自动意味着更低隐私暴露（Per-step routing 云费 `$6.07` 低于 Query routing `$9.33`，但暴露率 `27.52%` 高于 `12.59%`）。
 - **约束选型校验题**：在四种协作模式中最大化 Completion（含等号约束）：云费 `≤ $10` 且暴露 `≤ 20%` 选 **Edge-controlled delegation**；再加端侧计算 `≤ 170 PFLOPs` 选 **Query routing**；将云费收紧到 `≤ $5` 同时保留后两条约束则**无可行解（`None`）**。
 - **分母、去重与 Pass³ 规则**：共 **128** 个可执行数字工作区任务，其中 **100** 个含隐私标注（共 **3,385** 个敏感信息单元），未标注的 28 题记为 `NA`；同一敏感单元在轨迹多步中被披露只计一次；每配置每题运行 3 次，`Pass³` 要求三次完成分**每一次均严格大于 `0.7`**（恰好 `0.7` 不通过）；主表评审模型为开启推理的 `GPT-5.4-mini`。
-- **三档核验互不冒充**：① 仅离线重算原表；② 固定含/不含隐私标注任务 ID 的 Docker 实测（覆盖成功、失败与 `NA` 样例，且仅 `dry-run` 不能冒充实跑）；③ 全量 128 题 × 3 次复跑并明确说明论文 E2B 环境与公开 Docker runner 的差异。
+- **三档核验互不冒充**：① 仅离线重算原表；② 固定含/不含隐私标注任务 ID 的 Docker 实测（覆盖成功、失败与 `NA` 样例，且仅 `dry-run` 或 `--mock` 不能冒充实跑）；③ 全量 128 题 × 3 次复跑并明确说明论文 E2B 环境与公开 Docker runner 的差异。
+- **30 秒免 OpenClaw 极简体验**：仓库内置纯标准库 `simple_agent/` 后端（`pip install -e . && ec2-simple-agent --mock --mode delegation --prompt "Inspect workspace"`）、本地 30 秒批跑 mock（`python scripts/run.py delegation --backend simple --runtime local --mock --task-filter '^EC2Bench_task_28_' --repeat 1`）、轻量镜像 `Dockerfile.simple`（通过环境变量 `DOCKER_IMAGE=ec2-bench-simple:latest` 指定）以及 [Google Colab 一键 Notebook](https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb)。

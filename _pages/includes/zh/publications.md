@@ -7,12 +7,12 @@
 {% endif %}
 
 {% if page.publication_view == 'full' %}
-[按研究问题查找相关论文](/zh/research-questions/)
+[按研究问题查找相关论文](/zh/research-questions/) · [⚡ 30 秒一键复现](#quickstart)
 
 > 更多文章请参见我的 [Google Scholar 主页](https://scholar.google.com/citations?user=VA9mUOsAAAAJ)。注：\* 表示共同一作；† 表示通讯作者。
 {% else %}
 <p class="publication-note">全部论文见 <a href="https://scholar.google.com/citations?user=VA9mUOsAAAAJ">Google Scholar</a>。* 共同一作；† 通讯作者。</p>
-<p class="publication-note">专题导读与数据：<a href="/zh/research-questions/">实验选型指南</a> · <a href="/research-data/">研究数据</a> · <a href="/ec2-bench-protocol/">EC²-Bench 协议</a> · <a href="/unmasking-order/">解掩码顺序</a> · <a href="/rag-knowledge-conflicts/">RAG 知识冲突</a> · <a href="/papers/expandr/">ExpandR</a> · <a href="/papers/longmab-po/">LongMab-PO</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+<p class="publication-note">专题导读与数据：<a href="#quickstart">30 秒一键复现</a> · <a href="/zh/research-questions/">实验选型指南</a> · <a href="/research-data/">研究数据</a> · <a href="/ec2-bench-protocol/">EC²-Bench 协议</a> · <a href="/unmasking-order/">解掩码顺序</a> · <a href="/rag-knowledge-conflicts/">RAG 知识冲突</a> · <a href="https://passionate11.github.io/ExpandR-project-page/">ExpandR 项目主页</a> · <a href="/papers/expandr/">ExpandR 导读</a> · <a href="/papers/longmab-po/">LongMab-PO</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
 {% endif %}
 
 <!-- Uncode_acl -->
@@ -31,10 +31,10 @@
 `Pengcheng Huang`, Tianming Liu, Zhenghao Liu†, et&nbsp;al.
 {% endif %}
 
-<p class="paper-links"><a href="https://aclanthology.org/2026.acl-long.311/">{% if page.publication_view == 'full' %}ACL Anthology{% else %}论文{% endif %}</a><a href="https://arxiv.org/abs/2508.13021">arXiv</a><a href="https://github.com/NEUIR/Uncode">代码</a><a href="https://passionate11.github.io/Uncode-project-page/">{% if page.publication_view == 'full' %}项目主页{% else %}项目{% endif %}</a>{% if page.publication_view == 'full' %}<a href="/unmasking-order/">解掩码顺序导读（英文）</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/unmasking-order-in-diffusion-language-models">解码顺序对照</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2508.13021">预印本全文（HTML）</a><a href="https://aclanthology.org/2026.acl-long.311.bib">BibTeX</a>{% endif %}</p>
+<p class="paper-links"><a href="https://aclanthology.org/2026.acl-long.311/">{% if page.publication_view == 'full' %}ACL Anthology{% else %}论文{% endif %}</a><a href="https://arxiv.org/abs/2508.13021">arXiv</a><a href="https://github.com/NEUIR/Uncode">代码</a><a href="https://passionate11.github.io/Uncode-project-page/">{% if page.publication_view == 'full' %}项目主页{% else %}项目{% endif %}</a><a href="https://colab.research.google.com/github/NEUIR/Uncode/blob/master/notebooks/uncode_quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/unmasking-order/">解掩码顺序导读（英文）</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/unmasking-order-in-diffusion-language-models">解码顺序对照</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2508.13021">预印本全文（HTML）</a><a href="https://aclanthology.org/2026.acl-long.311.bib">BibTeX</a>{% endif %}</p>
 
 {% if page.publication_view == 'full' %}
-<p class="paper-takeaway">无需训练的解码校准，改善掩码扩散语言模型的系统性解码偏差。</p>
+<p class="paper-takeaway">无需训练的解码校准，改善掩码扩散语言模型的系统性解码偏差。支持 30 秒 CPU 一键演示（<code>pip install -e . &amp;&amp; uncode-demo</code>）。</p>
 {% endif %}
 
 {% if page.publication_view == 'full' %}
@@ -65,10 +65,10 @@
 `Pengcheng Huang`, Zhenghao Liu†, Yukun Yan, et&nbsp;al.
 {% endif %}
 
-<p class="paper-links"><a href="https://doi.org/10.52202/085713-3356">{% if page.publication_view == 'full' %}NeurIPS{% else %}论文{% endif %}</a><a href="https://arxiv.org/abs/2502.15543">arXiv</a><a href="https://github.com/OpenBMB/ParamMute">代码</a><a href="https://passionate11.github.io/ParamMute-project-page/">{% if page.publication_view == 'full' %}项目主页{% else %}项目{% endif %}</a>{% if page.publication_view == 'full' %}<a href="/rag-knowledge-conflicts/">知识冲突导读（英文）</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts">RAG 知识冲突案例</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2502.15543">预印本全文（HTML）</a><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/90d1e515d74686ad148b469a3cecbbaa-Bibtex-Conference.bib">BibTeX</a>{% endif %}</p>
+<p class="paper-links"><a href="https://doi.org/10.52202/085713-3356">{% if page.publication_view == 'full' %}NeurIPS{% else %}论文{% endif %}</a><a href="https://arxiv.org/abs/2502.15543">arXiv</a><a href="https://github.com/OpenBMB/ParamMute">代码</a><a href="https://passionate11.github.io/ParamMute-project-page/">{% if page.publication_view == 'full' %}项目主页{% else %}项目{% endif %}</a><a href="https://colab.research.google.com/github/OpenBMB/ParamMute/blob/main/notebooks/ParamMute_CoFaithfulQA_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/rag-knowledge-conflicts/">知识冲突导读（英文）</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts">RAG 知识冲突案例</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2502.15543">预印本全文（HTML）</a><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/90d1e515d74686ad148b469a3cecbbaa-Bibtex-Conference.bib">BibTeX</a>{% endif %}</p>
 
 {% if page.publication_view == 'full' %}
-<p class="paper-takeaway">抑制知识关键前馈网络，提升检索增强生成的忠实性。</p>
+<p class="paper-takeaway">抑制知识关键前馈网络，提升检索增强生成的忠实性。支持零 GPU <code>parammute-eval</code> 评测与免魔改源码的标准 <code>transformers</code> FFN Hook。</p>
 {% endif %}
 
 {% if page.publication_view == 'full' %}
@@ -99,10 +99,10 @@
 `Pengcheng Huang`, Zhenghao Liu†, Shixin Ren, et&nbsp;al.
 {% endif %}
 
-<p class="paper-links"><a href="https://arxiv.org/abs/2610.17816">arXiv</a><a href="https://github.com/OpenBMB/EC2-Bench">代码</a><a href="https://passionate11.github.io/ec2-bench-project-page/">{% if page.publication_view == 'full' %}项目主页{% else %}项目{% endif %}</a><a href="https://huggingface.co/datasets/chengpingan/EC2-Bench">数据集</a>{% if page.publication_view == 'full' %}<a href="/ec2-bench-protocol/">评测协议</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing">端云路由对照</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2610.17816">预印本全文（HTML）</a><a href="https://arxiv.org/bibtex/2610.17816">BibTeX</a>{% endif %}</p>
+<p class="paper-links"><a href="https://arxiv.org/abs/2610.17816">arXiv</a><a href="https://github.com/OpenBMB/EC2-Bench">代码</a><a href="https://passionate11.github.io/ec2-bench-project-page/">{% if page.publication_view == 'full' %}项目主页{% else %}项目{% endif %}</a><a href="https://huggingface.co/datasets/chengpingan/EC2-Bench">数据集</a><a href="https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/ec2-bench-protocol/">评测协议</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing">端云路由对照</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2610.17816">预印本全文（HTML）</a><a href="https://arxiv.org/bibtex/2610.17816">BibTeX</a>{% endif %}</p>
 
 {% if page.publication_view == 'full' %}
-<p class="paper-takeaway">系统分析端侧智能体何时求助云端，以及双方如何协作。</p>
+<p class="paper-takeaway">系统分析端侧智能体何时求助云端，以及双方如何协作。内置免 OpenClaw 的纯标准库 <code>simple_agent/</code> 后端（<code>ec2-simple-agent --mock</code>）与轻量 <code>Dockerfile.simple</code>。</p>
 {% endif %}
 
 {% if page.publication_view == 'full' %}
@@ -134,10 +134,10 @@ Sijia Yao*, `Pengcheng Huang*`, Zhenghao Liu†, et&nbsp;al.
 {% endif %}
 
 
-<p class="paper-links"><a href="https://aclanthology.org/2025.emnlp-main.963/">论文</a><a href="https://arxiv.org/abs/2502.17057">arXiv</a><a href="https://github.com/NEUIR/ExpandR">代码</a>{% if page.publication_view == 'full' %}<a href="/papers/expandr/">项目页</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/query-expansion-for-dense-retrieval">查询扩展对照</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2502.17057">预印本全文（HTML）</a><a href="https://aclanthology.org/2025.emnlp-main.963.bib">BibTeX</a>{% endif %}</p>
+<p class="paper-links"><a href="https://aclanthology.org/2025.emnlp-main.963/">{% if page.publication_view == 'full' %}ACL Anthology{% else %}论文{% endif %}</a><a href="https://arxiv.org/abs/2502.17057">arXiv</a><a href="https://github.com/NEUIR/ExpandR">代码</a><a href="https://passionate11.github.io/ExpandR-project-page/">{% if page.publication_view == 'full' %}项目主页{% else %}项目{% endif %}</a><a href="https://colab.research.google.com/github/NEUIR/ExpandR/blob/main/notebooks/ExpandR_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/papers/expandr/">14-BEIR 复核导读</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/query-expansion-for-dense-retrieval">查询扩展对照</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2502.17057">预印本全文（HTML）</a><a href="https://aclanthology.org/2025.emnlp-main.963.bib">BibTeX</a>{% endif %}</p>
 
 {% if page.publication_view == 'full' %}
-<p class="paper-takeaway">在大语言模型指导下联合优化查询扩展与稠密检索。</p>
+<p class="paper-takeaway">在大语言模型指导下联合优化查询扩展与稠密检索。采用 MIT 协议，支持 30 秒 CPU FAISS 演示与 14-BEIR Quora 核验。</p>
 {% endif %}
 
 {% if page.publication_view == 'full' %}

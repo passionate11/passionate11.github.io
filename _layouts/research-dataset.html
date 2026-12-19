@@ -14,7 +14,13 @@ layout: default
 <p><a href="{{ dataset.sameAs | escape }}">{{ page.source_label | default: 'Hugging Face dataset card' | escape }}</a>{% if dataset.version %} · The downloads below use a fixed revision.{% endif %}</p>
   {% endif %}
 {% endif %}
-{% if dataset.subjectOf %}<p>Starter notebook: <a href="{{ dataset.subjectOf.url | escape }}">{{ dataset.subjectOf.name | escape }}</a></p>{% endif %}
+{% if dataset.subjectOf %}
+  {% if dataset.subjectOf.url %}
+<p>Starter notebook: <a href="{{ dataset.subjectOf.url | escape }}">{{ dataset.subjectOf.name | escape }}</a></p>
+  {% else %}
+<p>Project &amp; notebooks: {% for item in dataset.subjectOf %}<a href="{{ item.url | escape }}">{{ item.name | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+  {% endif %}
+{% endif %}
 <ul>
   {% for file in dataset.distribution %}<li><a href="{{ file.contentUrl | escape }}">{{ file.name | escape }}</a></li>{% endfor %}
 </ul>

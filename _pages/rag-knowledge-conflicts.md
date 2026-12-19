@@ -67,6 +67,16 @@ Expected aggregate verification values: `Con = 1`, `Mem = 2`, `miss = 1`, and `M
 
 **Natural conflict vs. corrupted-evidence adherence.** CoFaithfulQA evaluates **naturally occurring conflicts where the retrieved passage is accurate** and contradicts the model's closed-book memory; following the passage is the desired behavior. Benchmarks such as [ClashEval](https://arxiv.org/abs/2404.10198) deliberately corrupt passages to measure whether models blindly follow misleading evidence, where following context has the opposite polarity. Verify passage veracity before choosing a metric, and never merge natural-conflict faithfulness and corrupted-evidence adherence into a single unconditional score.
 
-See also the [CoFaithfulQA data record](/research-data/cofaithfulqa/) and the [interactive RAG knowledge conflicts explorer](https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts).
+## 30-second zero-GPU reproduction (`parammute-eval` & stock-`transformers` hook)
+{: #quickstart }
+
+[`OpenBMB/ParamMute`](https://github.com/OpenBMB/ParamMute) ships a zero-GPU `parammute-eval` CLI, a zero-vendor stock-`transformers` FFN suppression hook (no vendored `transformers` fork required), and a 1-click **[Google Colab quickstart](https://colab.research.google.com/github/OpenBMB/ParamMute/blob/main/notebooks/ParamMute_CoFaithfulQA_Quickstart.ipynb)**:
+
+```bash
+git clone https://github.com/OpenBMB/ParamMute.git && cd ParamMute
+pip install --no-deps -e . && parammute-eval --input data/CoConflictQA/test --oracle parametric
+```
+
+See also the [ParamMute Project Page](https://passionate11.github.io/ParamMute-project-page/), the [CoFaithfulQA data record](/research-data/cofaithfulqa/), and the [interactive RAG knowledge conflicts explorer](https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts).
 
 **[PIP-KAG](https://arxiv.org/abs/2502.15543v1)** is the earlier version of [ParamMute](https://arxiv.org/abs/2502.15543) (with earlier dataset name `CoConflictQA`). I am the first author of ParamMute.

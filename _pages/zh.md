@@ -30,6 +30,8 @@ author_profile: true
 
 {% include_relative includes/zh/publications.md %}
 
+{% include_relative includes/zh/quickstart.md %}
+
 {% include_relative includes/zh/awards.md %}
 
 {% include_relative includes/zh/educations.md %}

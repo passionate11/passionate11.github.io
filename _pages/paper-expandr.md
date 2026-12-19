@@ -33,9 +33,20 @@ Sijia Yao, Pengcheng Huang, Zhenghao Liu, Yu Gu, Yukun Yan, Shi Yu, Ge Yu
 
 **EMNLP 2025**
 
-[Proceedings](https://aclanthology.org/2025.emnlp-main.963/) · [arXiv](https://arxiv.org/abs/2502.17057) · [Code](https://github.com/NEUIR/ExpandR) · [Hugging Face](https://huggingface.co/papers/2502.17057) · [Interactive Explorer (HF Space)](https://huggingface.co/spaces/chengpingan/query-expansion-for-dense-retrieval) · [ORKG](https://orkg.org/papers/R1994776) · [Full text (arXiv HTML)](https://arxiv.org/html/2502.17057)
+[Project Page](https://passionate11.github.io/ExpandR-project-page/) · [Proceedings](https://aclanthology.org/2025.emnlp-main.963/) · [arXiv](https://arxiv.org/abs/2502.17057) · [Code (MIT)](https://github.com/NEUIR/ExpandR) · [Open in Colab](https://colab.research.google.com/github/NEUIR/ExpandR/blob/main/notebooks/ExpandR_Quickstart.ipynb) · [Hugging Face](https://huggingface.co/papers/2502.17057) · [Interactive Explorer (HF Space)](https://huggingface.co/spaces/chengpingan/query-expansion-for-dense-retrieval) · [ORKG](https://orkg.org/papers/R1994776) · [Full text (arXiv HTML)](https://arxiv.org/html/2502.17057)
 
-ExpandR studies how a language model and a dense retriever can learn query expansion together. The retriever learns from queries augmented by the generator. The generator learns which expansions the retriever finds useful.
+ExpandR studies how a language model and a dense retriever can learn query expansion together. The retriever learns from queries augmented by the generator. The generator learns which expansions the retriever finds useful. For the standalone visual overview, method walkthrough, and interactive 14-BEIR results, see the **[ExpandR Project Page](https://passionate11.github.io/ExpandR-project-page/)**.
+
+## 30-second CPU quickstart & MIT release
+{: #quickstart }
+
+The official repository ([`NEUIR/ExpandR`](https://github.com/NEUIR/ExpandR), **MIT License**) provides both a 1-click **[Google Colab notebook](https://colab.research.google.com/github/NEUIR/ExpandR/blob/main/notebooks/ExpandR_Quickstart.ipynb)** and a 30-second local CPU FAISS expand-and-retrieve `--mock` demo paired with an automated 14-BEIR mean & Quora counterexample audit:
+
+```bash
+git clone https://github.com/NEUIR/ExpandR.git && cd ExpandR
+pip install faiss-cpu numpy torch tqdm && pip install --no-deps -e src/beir
+python examples/quickstart_expand_and_retrieve.py --mock && python tests/audit_beir14_quora.py
+```
 
 ## How query expansion is trained
 
@@ -138,6 +149,7 @@ DOI [10.18653/v1/2025.emnlp-main.963](https://doi.org/10.18653/v1/2025.emnlp-mai
     "value": "10.18653/v1/2025.emnlp-main.963"
   },
   "sameAs": [
+    "https://passionate11.github.io/ExpandR-project-page/",
     "https://aclanthology.org/2025.emnlp-main.963/",
     "https://arxiv.org/abs/2502.17057"
   ],

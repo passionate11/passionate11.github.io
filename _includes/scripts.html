@@ -140,6 +140,35 @@
       observer.observe(el);
     });
   }
+
+  document.addEventListener('click', function(ev) {
+    var copyBtn = ev.target && ev.target.closest ? ev.target.closest('.quickstart-copy') : null;
+    if (!copyBtn) return;
+    var wrap = copyBtn.closest('.quickstart-code-wrap');
+    var codeEl = wrap ? wrap.querySelector('code') : null;
+    if (!codeEl) return;
+    var text = codeEl.textContent || '';
+    var doneLabel = copyBtn.getAttribute('data-copied') || 'Copied';
+    var origLabel = copyBtn.getAttribute('data-label') || copyBtn.textContent;
+    if (!copyBtn.getAttribute('data-label')) copyBtn.setAttribute('data-label', origLabel);
+    function markDone() {
+      copyBtn.textContent = doneLabel;
+      window.setTimeout(function() { copyBtn.textContent = origLabel; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markDone).catch(function() {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); markDone(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
 })();
 </script>
 

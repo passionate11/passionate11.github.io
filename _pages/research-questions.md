@@ -31,7 +31,7 @@ Query2doc is a baseline for adding a generated pseudo-document with a fixed retr
 
 When first-pass documents are available, CSQE uses them to steer expansion. Compare this setting with generating an expansion from the query alone. [Corpus-Steered Query Expansion](https://aclanthology.org/2024.eacl-short.34/)
 
-For a comparison across newer backbones, DEPT evaluates ExpandR on Qwen3 and LLaMA-3.2 and explains how the generator receives retrieval feedback. [Training objectives and experimental setup](/papers/expandr/#retrieval-feedback)
+For a comparison across newer backbones, DEPT evaluates ExpandR on Qwen3 and LLaMA-3.2 and explains how the generator receives retrieval feedback. [ExpandR Project Page](https://passionate11.github.io/ExpandR-project-page/) · [Training objectives and experimental setup](/papers/expandr/#retrieval-feedback)
 
 Explore the released [query expansion preference pairs](/research-data/query-expansion-preferences/) and [contrastive retriever examples](/research-data/dense-retriever-training/).
 

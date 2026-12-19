@@ -29,5 +29,10 @@
     "https://doi.org/10.5281/zenodo.25407571",
     "https://zenodo.org/records/25407571",
     "https://modelscope.cn/datasets/pingan1112321/masked-diffusion-decoder-results"
-  ]
+  ],
+  "subjectOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "Google Colab Quickstart: UNCODE 30s CPU Calibration Demo",
+    "url": "https://colab.research.google.com/github/NEUIR/Uncode/blob/master/notebooks/uncode_quickstart.ipynb"
+  }
 }

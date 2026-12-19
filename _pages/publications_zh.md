@@ -14,4 +14,6 @@ author_profile: false
 
 {% include_relative includes/zh/publications.md %}
 
+{% include_relative includes/zh/quickstart.md %}
+
 {% include research-footer.html %}

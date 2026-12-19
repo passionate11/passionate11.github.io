@@ -34,3 +34,15 @@ The four first-author datasets and verified result tables are also archived on Z
 | **EC²-Bench** ([Record](/research-data/edge-cloud-agent-tasks/)) | [10.5281/zenodo.25407564](https://doi.org/10.5281/zenodo.25407564) | [EC2-Bench](https://modelscope.cn/datasets/pingan1112321/EC2-Bench) · [Results CSVs](https://modelscope.cn/datasets/pingan1112321/edge-cloud-llm-agent-routing-results) | [Dataset](https://www.kaggle.com/datasets/burkina/ec2-bench-edge-cloud-agents) · [Starter Notebook](https://www.kaggle.com/code/burkina/starter-ec2bench-pareto-constrained-policy) |
 | **UNCODE** ([Record](/research-data/masked-diffusion-decoder-scores/)) | [10.5281/zenodo.25407571](https://doi.org/10.5281/zenodo.25407571) | [Results CSV](https://modelscope.cn/datasets/pingan1112321/masked-diffusion-decoder-results) | — |
 | **Translate-and-Revise (TAR)** ([Record](/research-data/lexically-constrained-translation-scores/)) | [10.5281/zenodo.25407581](https://doi.org/10.5281/zenodo.25407581) | — | — |
+
+## One-click Colab & 30-second CPU reproduction
+{: #quickstart }
+
+Four repositories provide zero-GPU CPU quickstart CLIs and 1-click Google Colab notebooks alongside their standalone project pages:
+
+| Project | Links | 30-second reproduction command |
+| --- | --- | --- |
+| **EC²-Bench** | [Project Page](https://passionate11.github.io/ec2-bench-project-page/) · [Code](https://github.com/OpenBMB/EC2-Bench) · [Colab](https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb) | `pip install -e . && ec2-simple-agent --mock --mode delegation --prompt "Inspect workspace"` (batch mock: `pip install -e ".[eval]" && python scripts/run.py delegation --backend simple --runtime local --mock --task-filter '^EC2Bench_task_28_' --repeat 1`) |
+| **UNCODE** | [Project Page](https://passionate11.github.io/Uncode-project-page/) · [Code](https://github.com/NEUIR/Uncode) · [Colab](https://colab.research.google.com/github/NEUIR/Uncode/blob/master/notebooks/uncode_quickstart.ipynb) | `pip install -e . && uncode-demo` |
+| **ParamMute / CoFaithfulQA** | [Project Page](https://passionate11.github.io/ParamMute-project-page/) · [Code](https://github.com/OpenBMB/ParamMute) · [Colab](https://colab.research.google.com/github/OpenBMB/ParamMute/blob/main/notebooks/ParamMute_CoFaithfulQA_Quickstart.ipynb) | `pip install --no-deps -e . && parammute-eval --input data/CoConflictQA/test --oracle parametric` |
+| **ExpandR** (MIT) | [Project Page](https://passionate11.github.io/ExpandR-project-page/) · [Code](https://github.com/NEUIR/ExpandR) · [Colab](https://colab.research.google.com/github/NEUIR/ExpandR/blob/main/notebooks/ExpandR_Quickstart.ipynb) | `pip install faiss-cpu numpy torch tqdm && pip install --no-deps -e src/beir && python examples/quickstart_expand_and_retrieve.py --mock && python tests/audit_beir14_quora.py` |

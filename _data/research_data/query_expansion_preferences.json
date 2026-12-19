@@ -6,6 +6,18 @@
   "description": "This dataset contains 30,000 preference pairs for training a language model to expand search queries. Each conversation is paired with a preferred and a rejected response for direct preference optimization in ExpandR.",
   "url": "https://passionate11.github.io/research-data/query-expansion-preferences/",
   "sameAs": "https://huggingface.co/datasets/chengpingan/ExpandR_llm_training_data",
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "name": "ExpandR Project Page",
+      "url": "https://passionate11.github.io/ExpandR-project-page/"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "ExpandR Quickstart Colab Notebook",
+      "url": "https://colab.research.google.com/github/NEUIR/ExpandR/blob/main/notebooks/ExpandR_Quickstart.ipynb"
+    }
+  ],
   "version": "981df0a3852fa5ce0a64dfa423b73c8bb3130b7f",
   "citation": "https://doi.org/10.18653/v1/2025.emnlp-main.963",
   "isAccessibleForFree": true,
