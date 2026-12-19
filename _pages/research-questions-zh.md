@@ -1,7 +1,7 @@
 ---
 permalink: /zh/research-questions/
 title: "大模型实验怎么选对照、找相关论文"
-description: "从检索漏召回、RAG 答错、长文档问答、陌生工具调用、端云协作、术语翻译和扩散解码七类问题出发，选择对照实验和可引用的原始研究。"
+description: "从检索漏召回、RAG 答错、长文档问答、长视频问答、陌生工具调用、端云协作、术语翻译和扩散解码八类问题出发，选择对照实验和可引用的原始研究。"
 schema_type: "Article"
 microdata_type: "Article"
 og_type: "article"
@@ -18,9 +18,9 @@ reading_page: true
 
 *黄鹏程 · [English](/research-questions/)*
 
-同样是模型答错，文档没召回、证据已进提示但被忽略、证据本身有错，需要三种不同的实验。下面按实际遇到的问题列出对照方法和原始论文。我参与了其中 ExpandR、ParamMute、LongMab-PO、ToolMaster、EC²-Bench、Translate-and-Revise 和 UNCODE 的研究。
+同样是模型答错，文档没召回、证据已进提示但被忽略、证据本身有错，需要三种不同的实验。下面按实际遇到的问题列出对照方法和原始论文。我参与了其中 ExpandR、ParamMute、LongMab-PO、MemoryCard、ToolMaster、EC²-Bench、Translate-and-Revise 和 UNCODE 的研究。
 
-[查看这七篇论文的训练数据、评测任务和结果表](/research-data/)。
+[查看这八篇论文的训练数据、评测任务和结果表](/research-data/)。
 
 ## 用户只输入几个词，语义检索漏掉了正确文档
 {: #search }
@@ -57,9 +57,20 @@ LongReward 研究怎样用模型反馈给候选回答打分。LongMab-PO 研究�
 
 LongAlign 可以作长指令监督微调的基线。LongPO 则从同一任务的短上下文和长上下文回答构造偏好。比较训练方法时，可以分别考察监督信号来自指令示例、回答间的偏好，还是文档片段的采样。[LongAlign](https://aclanthology.org/2024.findings-emnlp.74/) · [LongPO](https://proceedings.iclr.cc/paper_files/paper/2025/hash/1332893b662f655660c9abdf793230cf-Abstract-Conference.html)
 
-可下载并对照 [Llama 和 Qwen 的长文档偏好对](/research-data/long-document-preference-pairs/)。
+可下载并对照 [Llama 和 Qwen 的长文档偏好对与验证结果](/research-data/long-document-preference-pairs/)，或查阅 [LongMab-PO 项目主页](https://passionate11.github.io/LongMab-PO-project-page/)与 [MuSiQue UCB 消融说明](/papers/longmab-po/#ucb-ablation)。
 
 [下载本节 5 篇参考文献（BibTeX）](/assets/bibliographies/long-context-training.bib) · [带阅读说明的文献清单](https://huggingface.co/collections/chengpingan/long-context-evaluation-and-preference-training-6b012827d9f89cf858898e78)
+
+## 稀疏抽帧在长视频问答中漏掉语音与跨事件线索
+{: #long-video-qa }
+
+当冻结多模态模型在长达几十分钟的视频上答错时，先检查关键线索来自画面细节、语音叙述还是跨时间段事件关联。公平对照需要固定问答模型与相近视觉 Token 预算，核对检索后是否恢复原始时间顺序，并把一次性离线建库耗时与在线单题延迟分开统计。
+
+MemoryCard 对每段长视频一次性执行问题无关自读，将话题摘要、时间区间与严格中点对齐的语音内容渲染到 `120 px` 关键帧顶部标题条中形成统一多模态记忆卡，在线问答时按 `4H+8M+32L`（相比 8 帧高分辨率基线仅增加 `+3.3%` 视觉 Token）检索 44 张卡片并恢复时序。建议在 Video-MME、MLVU 与 LongVideoBench 上对照均匀 8 帧、原始帧检索、原始帧检索+原始 ASR 文本以及按检索分数排序等设置。[MemoryCard 项目主页](https://neuir.github.io/MemoryCard/) · [MemoryCard 论文导读与延迟盈亏平衡分析](/papers/memorycard/) · [EMNLP 2026 论文页面](https://aclanthology.org/2026.emnlp-main.553/)
+
+可查阅 [MemoryCard 验证结果、消融与耗时数据表](/research-data/long-video-qa-memory-compression-results/)，或体验 [长视频记忆对照交互空间（HF Space）](https://huggingface.co/spaces/chengpingan/long-video-qa-memory-compression)。
+
+[下载本节 4 篇参考文献（BibTeX）](/assets/bibliographies/long-video-qa.bib)
 
 ## 工具调用格式对了，换一个 API 就不会用
 {: #tool-use }
@@ -168,6 +179,14 @@ LLaDA 提供掩码扩散语言模型及其采样基线。UNCODE 分析基于置�
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "固定模型检查点、生成长度和前向计算预算，记录每步最先解除掩码的位置与最终答案正误，从而区分生成顺序与计算量差异。可以 LLaDA 为掩码扩散基线，结合 UNCODE 对置信度解码偏差的分析及无需重训的校准方法，在七个基准上按同一骨干模型对比各采样器。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "稀疏抽帧在长视频问答中漏掉语音与跨事件线索时怎么设计对照实验？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "固定冻结多模态问答模型与相近视觉 Token 预算，比较恢复时间顺序与按检索分数排序，并将一次性离线建库耗时与在线单题延迟分开统计。MemoryCard（EMNLP 2026 Main）对视频与对齐语音一次性自读并渲染 120 px 多模态标题条记忆卡，在线按 4H+8M+32L（+3.3% 视觉 Token）时序检索 44 张卡片，在 Video-MME、MLVU 与 LongVideoBench 上稳定提升 Qwen2-VL-7B、Qwen3-VL-8B 和 MiniCPM-V-4.5，同时将在线单题延迟从 39.7 秒降至 8.75 秒（相对 263.1 秒离线建库约 9 题摊平）。"
       }
     }
   ]

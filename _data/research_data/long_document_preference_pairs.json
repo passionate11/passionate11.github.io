@@ -2,11 +2,44 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "@id": "https://passionate11.github.io/research-data/long-document-preference-pairs/#dataset",
-  "name": "LongMab-PO long-document preference pairs",
-  "description": "The LongMab-PO release provides two JSON Lines files of chosen and rejected responses for long-context preference optimization. The Llama 3 file contains 2,250 pairs and the Qwen 2 file contains 2,112.",
+  "name": "LongMab-PO long-document preference pairs and verified benchmark results",
+  "description": "The LongMab-PO release provides two JSON Lines files of chosen and rejected responses for long-context preference optimization (2,250 Llama 3 pairs and 2,112 Qwen 2 pairs) together with MIT-licensed verified benchmark tables (Tables 1–11) and synthetic bandit fixtures archived on Zenodo, Hugging Face, ModelScope, and Kaggle.",
   "url": "https://passionate11.github.io/research-data/long-document-preference-pairs/",
+  "identifier": "https://doi.org/10.5281/zenodo.25411818",
+  "license": "https://opensource.org/licenses/MIT",
   "citation": "https://doi.org/10.18653/v1/2026.acl-long.161",
+  "isBasedOn": "https://aclanthology.org/2026.acl-long.161.pdf",
   "isAccessibleForFree": true,
+  "sameAs": [
+    "https://huggingface.co/datasets/chengpingan/long-context-dpo-bandit-sampling-results",
+    "https://doi.org/10.5281/zenodo.25411818",
+    "https://zenodo.org/records/25411818",
+    "https://modelscope.cn/datasets/pingan1112321/long-context-dpo-bandit-sampling-results",
+    "https://www.kaggle.com/datasets/burkina/longmab-po-long-context-dpo-results",
+    "https://drive.google.com/drive/folders/1uK3-yFqgnpmjvc_M6Q89WrZYPcZ_JJlG"
+  ],
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "name": "LongMab-PO Project Page",
+      "url": "https://passionate11.github.io/LongMab-PO-project-page/"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Google Colab Quickstart: LongMab-PO 30s CPU UCB Bandit Demo",
+      "url": "https://colab.research.google.com/github/NEUIR/LongMab-PO/blob/main/notebooks/LongMab_PO_Quickstart.ipynb"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Kaggle Starter Notebook: LongMab-PO UCB Bandit Analysis",
+      "url": "https://www.kaggle.com/code/burkina/starter-longmab-po-ucb-bandit-analysis"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Hugging Face Space: Long-Context Preference Optimization Explorer",
+      "url": "https://huggingface.co/spaces/chengpingan/long-context-preference-optimization"
+    }
+  ],
   "distribution": [
     {
       "@type": "DataDownload",
@@ -19,7 +52,31 @@
       "name": "Qwen 2 preference pairs · 2,112 rows",
       "contentUrl": "https://drive.usercontent.google.com/download?export=download&id=17-aMqKa0UrR0aIvJaHkF5t8bqpl1ZiMQ",
       "encodingFormat": "application/x-ndjson"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo verified Table 1 main results (DOI 10.5281/zenodo.25411818)",
+      "contentUrl": "https://zenodo.org/records/25411818/files/longmab_table1_main_verified.csv?download=1",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo verified Table 2 ablations (DOI 10.5281/zenodo.25411818)",
+      "contentUrl": "https://zenodo.org/records/25411818/files/longmab_table2_ablation_verified.csv?download=1",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo verified Table 11 LV-Eval 16k–128k extrapolation (DOI 10.5281/zenodo.25411818)",
+      "contentUrl": "https://zenodo.org/records/25411818/files/longmab_table11_lveval_extrapolation_verified.csv?download=1",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo synthetic bandit rollout fixture JSON (DOI 10.5281/zenodo.25411818)",
+      "contentUrl": "https://zenodo.org/records/25411818/files/longmab_synthetic_bandit_fixture.json?download=1",
+      "encodingFormat": "application/json"
     }
   ],
-  "sameAs": "https://drive.google.com/drive/folders/1uK3-yFqgnpmjvc_M6Q89WrZYPcZ_JJlG"
+  "inLanguage": "en"
 }

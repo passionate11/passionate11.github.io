@@ -1,0 +1,81 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://passionate11.github.io/research-data/long-video-qa-memory-compression-results/#dataset",
+  "name": "MemoryCard long-video QA benchmark results, ablations, and runtime tables",
+  "description": "MIT-licensed verified experimental result tables (Table 1 main accuracy across Video-MME, MLVU, and LongVideoBench, Table 2 & 7 ablations, Tables 5–6 offline/online runtime and break-even analysis, Table 12 3-tier resolution allocation, Table 13 temporal ordering) and a synthetic Memory Card schema fixture from MemoryCard (EMNLP 2026 Main). Contains no third-party copyrighted benchmark videos.",
+  "url": "https://passionate11.github.io/research-data/long-video-qa-memory-compression-results/",
+  "identifier": "https://doi.org/10.5281/zenodo.25411830",
+  "license": "https://opensource.org/licenses/MIT",
+  "citation": "https://doi.org/10.18653/2026.emnlp-main.553",
+  "isBasedOn": "https://aclanthology.org/2026.emnlp-main.553.pdf",
+  "isAccessibleForFree": true,
+  "sameAs": [
+    "https://huggingface.co/datasets/chengpingan/long-video-qa-memory-compression-results",
+    "https://doi.org/10.5281/zenodo.25411830",
+    "https://zenodo.org/records/25411830",
+    "https://modelscope.cn/datasets/pingan1112321/long-video-qa-memory-compression-results",
+    "https://www.kaggle.com/datasets/burkina/memorycard-long-video-qa-results"
+  ],
+  "subjectOf": [
+    {
+      "@type": "WebPage",
+      "name": "MemoryCard Project Page",
+      "url": "https://neuir.github.io/MemoryCard/"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Hugging Face Space: Long-Video QA Memory Compression Explorer",
+      "url": "https://huggingface.co/spaces/chengpingan/long-video-qa-memory-compression"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Google Colab Quickstart: MemoryCard 30s CPU Pipeline Demo",
+      "url": "https://colab.research.google.com/github/NEUIR/MemoryCard/blob/main/notebooks/MemoryCard_Quickstart.ipynb"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Kaggle Starter Notebook: MemoryCard Multimodal Budget & Latency",
+      "url": "https://www.kaggle.com/code/burkina/starter-memorycard-multimodal-budget-latency"
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo verified Table 1 main results (DOI 10.5281/zenodo.25411830)",
+      "contentUrl": "https://zenodo.org/records/25411830/files/memorycard_table1_main_verified.csv?download=1",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo verified Table 2 component ablations (DOI 10.5281/zenodo.25411830)",
+      "contentUrl": "https://zenodo.org/records/25411830/files/memorycard_table2_ablation_verified.csv?download=1",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo verified Tables 5–6 runtime & break-even analysis (DOI 10.5281/zenodo.25411830)",
+      "contentUrl": "https://zenodo.org/records/25411830/files/memorycard_tables5_6_runtime_verified.csv?download=1",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo verified Table 12 resolution allocation (DOI 10.5281/zenodo.25411830)",
+      "contentUrl": "https://zenodo.org/records/25411830/files/memorycard_table12_resolution_allocation_verified.csv?download=1",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo verified Table 13 temporal ordering (DOI 10.5281/zenodo.25411830)",
+      "contentUrl": "https://zenodo.org/records/25411830/files/memorycard_table13_temporal_ordering_verified.csv?download=1",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo synthetic Memory Card schema fixture JSON (DOI 10.5281/zenodo.25411830)",
+      "contentUrl": "https://zenodo.org/records/25411830/files/memorycard_synthetic_card_schema.json?download=1",
+      "encodingFormat": "application/json"
+    }
+  ],
+  "inLanguage": "en"
+}

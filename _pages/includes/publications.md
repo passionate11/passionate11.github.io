@@ -12,7 +12,7 @@
 > You can also find my articles on my [Google Scholar profile](https://scholar.google.com/citations?user=VA9mUOsAAAAJ). Note: \* indicates equal contribution; † indicates the corresponding author.
 {% else %}
 <p class="publication-note">All papers on <a href="https://scholar.google.com/citations?user=VA9mUOsAAAAJ">Google Scholar</a>. &nbsp; * Equal contribution; † corresponding author.</p>
-<p class="publication-note">Guides &amp; data: <a href="#quickstart">30s Quickstart</a> · <a href="/research-questions/">Research Questions</a> · <a href="/research-data/">Research Data</a> · <a href="/ec2-bench-protocol/">EC²-Bench Protocol</a> · <a href="/unmasking-order/">Unmasking Order</a> · <a href="/rag-knowledge-conflicts/">RAG Conflicts</a> · <a href="https://passionate11.github.io/ExpandR-project-page/">ExpandR Page</a> · <a href="/papers/expandr/">ExpandR Note</a> · <a href="/papers/longmab-po/">LongMab-PO</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+<p class="publication-note">Guides &amp; data: <a href="#quickstart">30s Quickstart</a> · <a href="/research-questions/">Research Questions</a> · <a href="/research-data/">Research Data</a> · <a href="/ec2-bench-protocol/">EC²-Bench Protocol</a> · <a href="/unmasking-order/">Unmasking Order</a> · <a href="/rag-knowledge-conflicts/">RAG Conflicts</a> · <a href="https://passionate11.github.io/ExpandR-project-page/">ExpandR Page</a> · <a href="/papers/expandr/">ExpandR Note</a> · <a href="https://passionate11.github.io/LongMab-PO-project-page/">LongMab-PO Page</a> · <a href="/papers/longmab-po/">LongMab-PO Note</a> · <a href="https://neuir.github.io/MemoryCard/">MemoryCard Page</a> · <a href="/papers/memorycard/">MemoryCard Note</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
 {% endif %}
 
 <!-- Uncode_acl -->
@@ -168,10 +168,10 @@ Shaohua Duan\*, `Pengcheng Huang*`, Xinze Li\*, Zhenghao Liu†, Xiaoyuan Yi, Yu
 Shaohua Duan\*, `Pengcheng Huang*`, Xinze Li\*, et&nbsp;al.
 {% endif %}
 
-<p class="paper-links"><a href="https://aclanthology.org/2026.acl-long.161/">{% if page.publication_view == 'full' %}ACL Anthology{% else %}Paper{% endif %}</a><a href="https://arxiv.org/abs/2508.13993v2">arXiv v2</a><a href="https://github.com/NEUIR/LongMab-PO">Code</a>{% if page.publication_view == 'full' %}<a href="/papers/longmab-po/">Project Page</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/long-context-preference-optimization">Chunk Sampling Explorer</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2508.13993">Full text (arXiv HTML)</a><a href="https://aclanthology.org/2026.acl-long.161.bib">BibTeX</a>{% endif %}</p>
+<p class="paper-links"><a href="https://aclanthology.org/2026.acl-long.161/">{% if page.publication_view == 'full' %}ACL Anthology{% else %}Paper{% endif %}</a><a href="https://arxiv.org/abs/2508.13993v2">arXiv v2</a><a href="https://github.com/NEUIR/LongMab-PO">Code</a><a href="https://passionate11.github.io/LongMab-PO-project-page/">{% if page.publication_view == 'full' %}Project Page{% else %}Project{% endif %}</a><a href="https://colab.research.google.com/github/NEUIR/LongMab-PO/blob/main/notebooks/LongMab_PO_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/papers/longmab-po/">UCB Ablation Note</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/long-context-preference-optimization">Chunk Sampling Explorer</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2508.13993">Full text (arXiv HTML)</a><a href="https://aclanthology.org/2026.acl-long.161.bib">BibTeX</a>{% endif %}</p>
 
 {% if page.publication_view == 'full' %}
-<p class="paper-takeaway">Bandit-guided preference data sampling for long-context language models.</p>
+<p class="paper-takeaway">Bandit-guided preference data sampling for long-context language models. MIT-licensed with 30-second CPU UCB rollout demo (<code>pip install -e . &amp;&amp; longmab-demo</code>).</p>
 {% endif %}
 
 {% if page.publication_view == 'full' %}
@@ -179,6 +179,40 @@ Shaohua Duan\*, `Pengcheng Huang*`, Xinze Li\*, et&nbsp;al.
 <summary>Abstract</summary>
 
 - This work proposes LongMab, a framework that treats divided context chunks as arms of a Multi‑Armed Bandit and leverages a UCB‑guided rollout strategy to progressively identify the most informative chunk combinations for sampling high‑quality, diverse responses, which are then used to construct effective preference pairs for DPO training, achieving over 4% average improvement on long‑context reasoning benchmarks across both Llama and Qwen.
+
+</details>
+{% endif %}
+
+</div>
+</div>
+
+<!-- memorycard_emnlp26 -->
+<div class='paper-box'>
+{% if page.publication_view == 'full' %}
+<div class='paper-box-image'><div><img loading='lazy' src='/images/paper/memorycard_arxiv26.png' alt="MemoryCard: Topic-Aware Multi-Modal Clue Compression for Long-Video Question Answering" width="100%"></div></div>
+{% endif %}
+<div class='paper-box-text' markdown="1">
+<div class="badge">EMNLP 2026 Main</div>
+
+## MemoryCard: Topic-Aware Multi-Modal Clue Compression for Long-Video Question Answering
+
+{% if page.publication_view == 'full' %}
+Qing Yang, `Pengcheng Huang`, Xinze Li, Zhenghao Liu†, Yukun Yan, Yu Gu, Ge Yu, Gang Li, Maosong Sun
+{% else %}
+Qing Yang, `Pengcheng Huang`, Xinze Li, et&nbsp;al.
+{% endif %}
+
+<p class="paper-links"><a href="https://aclanthology.org/2026.emnlp-main.553/">{% if page.publication_view == 'full' %}ACL Anthology{% else %}Paper{% endif %}</a><a href="https://arxiv.org/abs/2606.05917">arXiv</a><a href="https://github.com/NEUIR/MemoryCard">Code</a><a href="https://neuir.github.io/MemoryCard/">{% if page.publication_view == 'full' %}Project Page{% else %}Project{% endif %}</a><a href="https://colab.research.google.com/github/NEUIR/MemoryCard/blob/main/notebooks/MemoryCard_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/papers/memorycard/">Paper Note</a><a href="https://aclanthology.org/2026.emnlp-main.553.mp4">Video</a><a href="https://huggingface.co/spaces/chengpingan/long-video-qa-memory-compression">Video Memory Explorer</a><a href="https://arxiv.org/html/2606.05917">Full text (arXiv HTML)</a><a href="https://aclanthology.org/2026.emnlp-main.553.bib">BibTeX</a>{% endif %}</p>
+
+{% if page.publication_view == 'full' %}
+<p class="paper-takeaway">Training-free, question-agnostic video-memory compression (+3.3% visual tokens for 5.5× event coverage; 4.5× faster online QA). MIT-licensed with 30-second CPU demo (<code>pip install -e . &amp;&amp; memorycard-demo</code>).</p>
+{% endif %}
+
+{% if page.publication_view == 'full' %}
+<details class="paper-abstract" markdown="1">
+<summary>Abstract</summary>
+
+- This work proposes MemoryCard, a training-free, question-agnostic video-memory framework that self-reads a long video and its aligned speech transcript once, organizes it into event-level multimodal Memory Cards (burning semantic topic, temporal span, and midpoint-aligned ASR captions onto keyframe headers), and retrieves 44 multi-resolution cards (4H+8M+32L, +3.3% visual tokens vs. 8 high-res frames) in chronological order, improving frozen VLMs across Video-MME (up to 67.2), MLVU (up to 69.4, +21.8% relative), and LongVideoBench (up to 62.0) with 4.5× faster online QA (8.75s vs. 39.7s).
 
 </details>
 {% endif %}
@@ -451,32 +485,6 @@ Qing Yang, Zhenghao Liu†, Junxin Wang, Yangfan Du, `Pengcheng Huang`, Tong Xia
 </div>
 </div>
 
-<!-- memorycard_arxiv26 -->
-<div class='paper-box'>
-{% if page.publication_view == 'full' %}
-<div class='paper-box-image'><div><img loading='lazy' src='/images/paper/memorycard_arxiv26.png' alt="MemoryCard: Topic-Aware Multi-Modal Clue Compression for Long-Video Question Answering" width="100%"></div></div>
-{% endif %}
-<div class='paper-box-text' markdown="1">
-<div class="badge">EMNLP 2026</div>
-
-## MemoryCard: Topic-Aware Multi-Modal Clue Compression for Long-Video Question Answering
-
-Qing Yang, `Pengcheng Huang`, Xinze Li, Zhenghao Liu†, Yukun Yan, Yu Gu, Ge Yu, Gang Li, Maosong Sun
-
-<p class="paper-links"><a href="https://arxiv.org/abs/2606.05917">arXiv</a><a href="https://github.com/NEUIR/MemoryCard">Code</a></p>
-
-{% if page.publication_view == 'full' %}
-<details class="paper-abstract" markdown="1">
-<summary>Abstract</summary>
-
-- This work proposes MemoryCard, which self-reads a long video and its aligned utterances to split it into topic- or event-level units and renders each unit into a Memory Card (an event-level gist plus representative frames) for retrieval and answering, improving long-video QA accuracy by up to 21.8% (relative) under comparable visual-token budgets.
-
-</details>
-{% endif %}
-
-</div>
-</div>
-
 <!-- memosight_arxiv26 -->
 <div class='paper-box'>
 {% if page.publication_view == 'full' %}
@@ -532,5 +540,5 @@ Xin Liu\*, Runsong Zhao\*, Xinyu Liu, Junhao Ruan, `Pengcheng Huang`, Shichao Do
 {% endif %}
 
 {% unless page.publication_view == 'full' %}
-<p class="all-publications-link"><a href="/publications/" target="_self">View all 19 publications →</a></p>
+<p class="all-publications-link"><a href="/publications/" target="_self">View all 18 publications →</a></p>
 {% endunless %}

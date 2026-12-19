@@ -12,7 +12,7 @@
 > 更多文章请参见我的 [Google Scholar 主页](https://scholar.google.com/citations?user=VA9mUOsAAAAJ)。注：\* 表示共同一作；† 表示通讯作者。
 {% else %}
 <p class="publication-note">全部论文见 <a href="https://scholar.google.com/citations?user=VA9mUOsAAAAJ">Google Scholar</a>。* 共同一作；† 通讯作者。</p>
-<p class="publication-note">专题导读与数据：<a href="#quickstart">30 秒一键复现</a> · <a href="/zh/research-questions/">实验选型指南</a> · <a href="/research-data/">研究数据</a> · <a href="/ec2-bench-protocol/">EC²-Bench 协议</a> · <a href="/unmasking-order/">解掩码顺序</a> · <a href="/rag-knowledge-conflicts/">RAG 知识冲突</a> · <a href="https://passionate11.github.io/ExpandR-project-page/">ExpandR 项目主页</a> · <a href="/papers/expandr/">ExpandR 导读</a> · <a href="/papers/longmab-po/">LongMab-PO</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+<p class="publication-note">专题导读与数据：<a href="#quickstart">30 秒一键复现</a> · <a href="/zh/research-questions/">实验选型指南</a> · <a href="/research-data/">研究数据</a> · <a href="/ec2-bench-protocol/">EC²-Bench 协议</a> · <a href="/unmasking-order/">解掩码顺序</a> · <a href="/rag-knowledge-conflicts/">RAG 知识冲突</a> · <a href="https://passionate11.github.io/ExpandR-project-page/">ExpandR 项目主页</a> · <a href="/papers/expandr/">ExpandR 导读</a> · <a href="https://passionate11.github.io/LongMab-PO-project-page/">LongMab-PO 项目主页</a> · <a href="/papers/longmab-po/">LongMab-PO 导读</a> · <a href="https://neuir.github.io/MemoryCard/">MemoryCard 项目主页</a> · <a href="/papers/memorycard/">MemoryCard 导读</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
 {% endif %}
 
 <!-- Uncode_acl -->
@@ -168,10 +168,10 @@ Shaohua Duan\*, `Pengcheng Huang*`, Xinze Li\*, Zhenghao Liu†, Xiaoyuan Yi, Yu
 Shaohua Duan\*, `Pengcheng Huang*`, Xinze Li\*, et&nbsp;al.
 {% endif %}
 
-<p class="paper-links"><a href="https://aclanthology.org/2026.acl-long.161/">{% if page.publication_view == 'full' %}ACL Anthology{% else %}论文{% endif %}</a><a href="https://arxiv.org/abs/2508.13993v2">arXiv v2</a><a href="https://github.com/NEUIR/LongMab-PO">代码</a>{% if page.publication_view == 'full' %}<a href="/papers/longmab-po/">项目页</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/long-context-preference-optimization">长上下文采样对照</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2508.13993">预印本全文（HTML）</a><a href="https://aclanthology.org/2026.acl-long.161.bib">BibTeX</a>{% endif %}</p>
+<p class="paper-links"><a href="https://aclanthology.org/2026.acl-long.161/">{% if page.publication_view == 'full' %}ACL Anthology{% else %}论文{% endif %}</a><a href="https://arxiv.org/abs/2508.13993v2">arXiv v2</a><a href="https://github.com/NEUIR/LongMab-PO">代码</a><a href="https://passionate11.github.io/LongMab-PO-project-page/">{% if page.publication_view == 'full' %}项目主页{% else %}项目{% endif %}</a><a href="https://colab.research.google.com/github/NEUIR/LongMab-PO/blob/main/notebooks/LongMab_PO_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/papers/longmab-po/">UCB 消融导读</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/long-context-preference-optimization">长上下文采样对照</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2508.13993">预印本全文（HTML）</a><a href="https://aclanthology.org/2026.acl-long.161.bib">BibTeX</a>{% endif %}</p>
 
 {% if page.publication_view == 'full' %}
-<p class="paper-takeaway">以多臂老虎机策略采样长上下文偏好数据。</p>
+<p class="paper-takeaway">以多臂老虎机 UCB 策略采样长上下文偏好数据。采用 MIT 协议，支持 30 秒 CPU 演示（<code>pip install -e . &amp;&amp; longmab-demo</code>）。</p>
 {% endif %}
 
 {% if page.publication_view == 'full' %}
@@ -179,6 +179,40 @@ Shaohua Duan\*, `Pengcheng Huang*`, Xinze Li\*, et&nbsp;al.
 <summary>展开摘要</summary>
 
 - 本文提出 LongMab，将长上下文分块视为多臂老虎机的臂，通过 UCB 引导的采样策略渐进识别最具信息量的分块组合，生成高质量多样化响应并构建偏好对用于 DPO 训练，在 Llama 和 Qwen 上平均提升超 4%。
+
+</details>
+{% endif %}
+
+</div>
+</div>
+
+<!-- memorycard_emnlp26 -->
+<div class='paper-box'>
+{% if page.publication_view == 'full' %}
+<div class='paper-box-image'><div><img loading='lazy' src='/images/paper/memorycard_arxiv26.png' alt="MemoryCard: Topic-Aware Multi-Modal Clue Compression for Long-Video Question Answering" width="100%"></div></div>
+{% endif %}
+<div class='paper-box-text' markdown="1">
+<div class="badge">EMNLP 2026 Main</div>
+
+## MemoryCard: Topic-Aware Multi-Modal Clue Compression for Long-Video Question Answering
+
+{% if page.publication_view == 'full' %}
+Qing Yang, `Pengcheng Huang`, Xinze Li, Zhenghao Liu†, Yukun Yan, Yu Gu, Ge Yu, Gang Li, Maosong Sun
+{% else %}
+Qing Yang, `Pengcheng Huang`, Xinze Li, et&nbsp;al.
+{% endif %}
+
+<p class="paper-links"><a href="https://aclanthology.org/2026.emnlp-main.553/">{% if page.publication_view == 'full' %}ACL Anthology{% else %}论文{% endif %}</a><a href="https://arxiv.org/abs/2606.05917">arXiv</a><a href="https://github.com/NEUIR/MemoryCard">代码</a><a href="https://neuir.github.io/MemoryCard/">{% if page.publication_view == 'full' %}项目主页{% else %}项目{% endif %}</a><a href="https://colab.research.google.com/github/NEUIR/MemoryCard/blob/main/notebooks/MemoryCard_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/papers/memorycard/">论文导读</a><a href="https://aclanthology.org/2026.emnlp-main.553.mp4">演讲视频</a><a href="https://huggingface.co/spaces/chengpingan/long-video-qa-memory-compression">长视频记忆对照</a><a href="https://arxiv.org/html/2606.05917">预印本全文（HTML）</a><a href="https://aclanthology.org/2026.emnlp-main.553.bib">BibTeX</a>{% endif %}</p>
+
+{% if page.publication_view == 'full' %}
+<p class="paper-takeaway">无需训练、问题无关的长视频记忆压缩框架（+3.3% 视觉 Token 覆盖 5.5× 事件卡片，在线问答提速 4.5×）。MIT 协议开源，支持 30 秒 CPU 演示（<code>pip install -e . &amp;&amp; memorycard-demo</code>）。</p>
+{% endif %}
+
+{% if page.publication_view == 'full' %}
+<details class="paper-abstract" markdown="1">
+<summary>展开摘要</summary>
+
+- 本文提出 MemoryCard，对长视频及其对齐语音字幕一次性进行问题无关“自读”，按话题/事件切分为语义单元并将主题、时间区间与严格中点对齐语音渲染进关键帧顶部标题条形成统一多模态记忆卡片；在线问答时按 4H+8M+32L（+3.3% 视觉 Token）检索 44 张卡片并恢复时序，在 Video-MME（最高 67.2）、MLVU（最高 69.4，相对提升 +21.8%）和 LongVideoBench（最高 62.0）上稳定提升冻结多模态模型，同时实现 4.5× 在线问答加速（8.75s vs. 39.7s）。
 
 </details>
 {% endif %}
@@ -451,32 +485,6 @@ Qing Yang, Zhenghao Liu†, Junxin Wang, Yangfan Du, `Pengcheng Huang`, Tong Xia
 </div>
 </div>
 
-<!-- memorycard_arxiv26 -->
-<div class='paper-box'>
-{% if page.publication_view == 'full' %}
-<div class='paper-box-image'><div><img loading='lazy' src='/images/paper/memorycard_arxiv26.png' alt="MemoryCard: Topic-Aware Multi-Modal Clue Compression for Long-Video Question Answering" width="100%"></div></div>
-{% endif %}
-<div class='paper-box-text' markdown="1">
-<div class="badge">EMNLP 2026</div>
-
-## MemoryCard: Topic-Aware Multi-Modal Clue Compression for Long-Video Question Answering
-
-Qing Yang, `Pengcheng Huang`, Xinze Li, Zhenghao Liu†, Yukun Yan, Yu Gu, Ge Yu, Gang Li, Maosong Sun
-
-<p class="paper-links"><a href="https://arxiv.org/abs/2606.05917">arXiv</a><a href="https://github.com/NEUIR/MemoryCard">代码</a></p>
-
-{% if page.publication_view == 'full' %}
-<details class="paper-abstract" markdown="1">
-<summary>展开摘要</summary>
-
-- 本文提出 MemoryCard,对长视频及其对齐字幕进行“自读”,按话题或事件切分为语义完整的单元，并为每个单元生成事件级摘要和代表性画面，渲染成统一的记忆卡片用于检索与问答；在相近的视觉 token 预算下，长视频问答准确率相对提升最高 21.8%。
-
-</details>
-{% endif %}
-
-</div>
-</div>
-
 <!-- memosight_arxiv26 -->
 <div class='paper-box'>
 {% if page.publication_view == 'full' %}
@@ -532,5 +540,5 @@ Xin Liu\*, Runsong Zhao\*, Xinyu Liu, Junhao Ruan, `Pengcheng Huang`, Shichao Do
 {% endif %}
 
 {% unless page.publication_view == 'full' %}
-<p class="all-publications-link"><a href="/zh/publications/" target="_self">查看全部 19 篇论文 →</a></p>
+<p class="all-publications-link"><a href="/zh/publications/" target="_self">查看全部 18 篇论文 →</a></p>
 {% endunless %}

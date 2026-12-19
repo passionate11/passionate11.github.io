@@ -34,11 +34,23 @@ citation_bibtex: "https://aclanthology.org/2026.acl-long.161.bib"
 
 Shaohua Duan, Pengcheng Huang, Xinze Li, Zhenghao Liu, Xiaoyuan Yi, Yukun Yan, Shuo Wang, Yu Gu, Ge Yu, Maosong Sun
 
-**ACL 2026**
+**ACL 2026 (Main, Oral)**
 
-[Proceedings](https://aclanthology.org/2026.acl-long.161/) · [arXiv v2](https://arxiv.org/abs/2508.13993v2) · [Code](https://github.com/NEUIR/LongMab-PO) · [Hugging Face](https://huggingface.co/papers/2508.13993) · [Interactive Explorer (HF Space)](https://huggingface.co/spaces/chengpingan/long-context-preference-optimization) · [ORKG](https://orkg.org/papers/R1994780) · [Full text (arXiv HTML)](https://arxiv.org/html/2508.13993)
+[Project Page](https://passionate11.github.io/LongMab-PO-project-page/) · [Proceedings](https://aclanthology.org/2026.acl-long.161/) · [arXiv v2](https://arxiv.org/abs/2508.13993v2) · [Code (MIT)](https://github.com/NEUIR/LongMab-PO) · [Open in Colab](https://colab.research.google.com/github/NEUIR/LongMab-PO/blob/main/notebooks/LongMab_PO_Quickstart.ipynb) · [Hugging Face](https://huggingface.co/papers/2508.13993) · [Interactive Explorer (HF Space)](https://huggingface.co/spaces/chengpingan/long-context-preference-optimization) · [HF Results Dataset](https://huggingface.co/datasets/chengpingan/long-context-dpo-bandit-sampling-results) · [ModelScope](https://modelscope.cn/datasets/pingan1112321/long-context-dpo-bandit-sampling-results) · [Kaggle Dataset](https://www.kaggle.com/datasets/burkina/longmab-po-long-context-dpo-results) · [Kaggle Notebook](https://www.kaggle.com/code/burkina/starter-longmab-po-ucb-bandit-analysis) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25411818) · [ORKG](https://orkg.org/papers/R1994780) · [Full text (arXiv HTML)](https://arxiv.org/html/2508.13993)
 
-LongMab uses multi-armed bandit sampling to construct preference pairs for long-context language models. A context is divided into chunks, and each chunk is treated as a bandit arm.
+LongMab uses multi-armed bandit sampling to construct preference pairs for long-context language models. A context is divided into chunks, and each chunk is treated as a bandit arm. For the visual framework overview, interactive UCB chunk-arm rollout playground, and complete verified tables across 5 benchmarks + LV-Eval (16k–128k), see the **[LongMab-PO Project Page](https://passionate11.github.io/LongMab-PO-project-page/)**.
+
+## 30-second CPU quickstart & MIT release
+{: #quickstart }
+
+The official repository ([`NEUIR/LongMab-PO`](https://github.com/NEUIR/LongMab-PO), **MIT License**) provides a 1-click **[Google Colab notebook](https://colab.research.google.com/github/NEUIR/LongMab-PO/blob/main/notebooks/LongMab_PO_Quickstart.ipynb)** and a 30-second zero-GPU local CLI (`longmab-demo`) running the real `UCBChunkSampler` against `w/o Init.` and `w/o UCB` baselines and printing the constructed DPO preference pair:
+
+```bash
+git clone https://github.com/NEUIR/LongMab-PO.git && cd LongMab-PO
+pip install -e . && longmab-demo
+```
+
+Verified benchmark tables (Tables 1–11), ablation sweeps, and synthetic bandit fixtures (MIT) are archived at [Zenodo `10.5281/zenodo.25411818`](https://doi.org/10.5281/zenodo.25411818) and mirrored on [Hugging Face](https://huggingface.co/datasets/chengpingan/long-context-dpo-bandit-sampling-results), [ModelScope](https://modelscope.cn/datasets/pingan1112321/long-context-dpo-bandit-sampling-results), and [Kaggle](https://www.kaggle.com/datasets/burkina/longmab-po-long-context-dpo-results) (with an executable [Kaggle UCB analysis notebook](https://www.kaggle.com/code/burkina/starter-longmab-po-ucb-bandit-analysis)). Pre-trained merged checkpoints (`Llama-3.1-8B-Instruct-LongMab-PO` and `Qwen-2.5-7B-Instruct-LongMab-PO`) are hosted in the [Hugging Face Model Collection](https://huggingface.co/collections/rocketduan/longmab-po-68a7241776ad26006038efa3).
 
 ## How the sampling works
 
@@ -58,7 +70,7 @@ Do not attribute the total gap over an untuned vanilla backbone solely to UCB—
 
 ## What the experiments evaluate
 
-The paper evaluates sample construction and downstream performance on long-context tasks with Llama and Qwen models. The evaluation and ablations describe the effect of bandit-guided sampling on the preference data and the trained models. [Source](https://aclanthology.org/2026.acl-long.161/)
+The paper evaluates sample construction and downstream performance across five long-context QA benchmarks (MuSiQue, 2WikiMultihopQA, MultiFieldQA-En, NarrativeQA, and InfiniteBench En.QA; 1,101 samples total) plus LV-Eval length extrapolation up to 128k tokens. On the 5-benchmark average (Table 1), **LongMab-PO** improves `Llama-3.1-8B-Instruct` from `33.23 / 41.03` (Vanilla) to **`40.95 / 47.43`** (SubEM / F1, `+7.72 / +6.40`) and `Qwen-2.5-7B-Instruct` from `32.03 / 33.29` to **`37.06 / 42.26`** (`+5.03 / +8.97`), with matched-budget ablations in Table 2 confirming both probe initialization and UCB exploration. [Source](https://aclanthology.org/2026.acl-long.161/)
 
 ## Constructing preference pairs for long-context DPO
 
@@ -122,8 +134,10 @@ The ACL 2026 proceedings record and [arXiv v2](https://arxiv.org/abs/2508.13993v
     "value": "10.18653/v1/2026.acl-long.161"
   },
   "sameAs": [
+    "https://passionate11.github.io/LongMab-PO-project-page/",
     "https://aclanthology.org/2026.acl-long.161/",
-    "https://arxiv.org/abs/2508.13993"
+    "https://arxiv.org/abs/2508.13993",
+    "https://doi.org/10.5281/zenodo.25411818"
   ],
   "mainEntityOfPage": "https://passionate11.github.io/papers/longmab-po/"
 }

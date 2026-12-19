@@ -1,7 +1,7 @@
 ---
 permalink: /research-questions/
 title: "Choosing papers for LLM experiments"
-description: "A researcher’s guide to diagnosing retrieval and grounding failures, evaluating tool use, building long-document training data, routing agents, checking translation terminology, and comparing diffusion decoders."
+description: "A researcher’s guide to diagnosing retrieval and grounding failures, evaluating tool use, building long-document training data, compressing long-video memory, routing agents, checking translation terminology, and comparing diffusion decoders."
 schema_type: "Article"
 microdata_type: "Article"
 og_type: "article"
@@ -18,9 +18,9 @@ reading_page: true
 
 *Pengcheng Huang · [中文版](/zh/research-questions/)*
 
-When a system gives a bad answer, the experiment you need depends on where it failed. These notes pair common symptoms with a comparison you can run and papers that support different claims. I coauthored ExpandR, ParamMute, LongMab-PO, ToolMaster, EC²-Bench, Translate-and-Revise and UNCODE.
+When a system gives a bad answer, the experiment you need depends on where it failed. These notes pair common symptoms with a comparison you can run and papers that support different claims. I coauthored ExpandR, ParamMute, LongMab-PO, MemoryCard, ToolMaster, EC²-Bench, Translate-and-Revise and UNCODE.
 
-[Browse the training data, evaluation tasks and benchmark scores for these seven papers](/research-data/).
+[Browse the training data, evaluation tasks and benchmark scores for these eight papers](/research-data/).
 
 ## Search misses the document that contains the answer
 {: #search }
@@ -57,9 +57,20 @@ LongReward supplies AI feedback on candidate answers. LongMab-PO changes how can
 
 LongAlign is a supervised long-instruction baseline. LongPO builds preferences from short- and long-context responses to a task. These give two further comparisons when asking where the training signal comes from. [LongAlign](https://aclanthology.org/2024.findings-emnlp.74/) · [LongPO](https://proceedings.iclr.cc/paper_files/paper/2025/hash/1332893b662f655660c9abdf793230cf-Abstract-Conference.html)
 
-Compare the released [Llama and Qwen long-document preference pairs](/research-data/long-document-preference-pairs/).
+Compare the released [Llama and Qwen long-document preference pairs and verified results](/research-data/long-document-preference-pairs/), or inspect the [LongMab-PO Project Page](https://passionate11.github.io/LongMab-PO-project-page/) and [MuSiQue UCB ablation note](/papers/longmab-po/#ucb-ablation).
 
 [Download 5 references (BibTeX)](/assets/bibliographies/long-context-training.bib) · [Annotated reading list](https://huggingface.co/collections/chengpingan/long-context-evaluation-and-preference-training-6b012827d9f89cf858898e78)
+
+## Sparse frame sampling misses spoken and temporal clues in long videos
+{: #long-video-qa }
+
+When a frozen vision-language model fails on an hour-long video, check whether the decisive clue was visual, spoken, or spread across distant events. Comparing methods fairly requires holding the frozen answering backbone and visual-token budget comparable, checking whether chronological order is preserved after retrieval, and separating one-time offline video indexing from online per-question latency.
+
+MemoryCard builds a question-agnostic pool of event-level multimodal Memory Cards once per video (burning topic gists, temporal spans, and strictly midpoint-aligned ASR transcripts into `120 px` keyframe headers) and retrieves 44 multi-resolution cards (`4H+8M+32L`, `+3.3%` visual tokens vs. 8 high-res frames) in temporal order. Compare full rendered MemoryCard against uniform 8-frame sampling, raw-frame retrieval, raw-frame retrieval + raw ASR text, and retrieval-rank ordering on Video-MME, MLVU, and LongVideoBench. [MemoryCard Project Page](https://neuir.github.io/MemoryCard/) · [MemoryCard Paper Note & Latency Break-Even](/papers/memorycard/) · [EMNLP 2026 Proceedings](https://aclanthology.org/2026.emnlp-main.553/)
+
+Inspect the verified [MemoryCard benchmark results, ablations, and runtime tables](/research-data/long-video-qa-memory-compression-results/) or try the [Interactive Video Memory Explorer (HF Space)](https://huggingface.co/spaces/chengpingan/long-video-qa-memory-compression).
+
+[Download 4 references (BibTeX)](/assets/bibliographies/long-video-qa.bib)
 
 ## An agent can call familiar tools but fails on a new API
 {: #tool-use }
@@ -168,6 +179,14 @@ Download the [seven-benchmark decoder comparison](/research-data/masked-diffusio
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Hold the model checkpoint, generation length, and forward-pass budget fixed, and log both which positions each decoder unmasks first and whether the final answer is correct to separate token-order effects from compute differences. Use LLaDA as a masked diffusion language model and sampling baseline, and consult UNCODE's decoding-bias analysis and training-free corrections across seven reasoning and planning benchmarks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I compare long-video QA methods when sparse frame sampling misses spoken and temporal clues?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hold the frozen answering VLM and visual-token budget comparable, check chronological versus retrieval-rank ordering, and separate one-time offline video indexing from online per-question latency. MemoryCard (EMNLP 2026 Main) self-reads a video and aligned ASR transcript once into event-level Memory Cards with 120 px multimodal headers and retrieves 44 multi-resolution cards (4H+8M+32L, +3.3% visual tokens vs. 8 high-res frames) in chronological order, improving Qwen2-VL-7B, Qwen3-VL-8B, and MiniCPM-V-4.5 across Video-MME, MLVU, and LongVideoBench while cutting online per-question latency from 39.7 s to 8.75 s (~9-question break-even against 263.1 s offline construction)."
       }
     }
   ]

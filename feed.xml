@@ -6,12 +6,12 @@ sitemap: false
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>Pengcheng Huang — Research &amp; Benchmarks</title>
-  <subtitle>First- and co-first-author papers, reproducible evaluation protocols, datasets, and LLM research guides by Pengcheng Huang (Northeastern University).</subtitle>
+  <subtitle>Promoted papers, reproducible evaluation protocols, datasets, and LLM research guides by Pengcheng Huang (Northeastern University).</subtitle>
   <link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
   <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html" hreflang="en"/>
   <link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
   <id>{{ '/feed.xml' | absolute_url }}</id>
-  <updated>2026-12-19T08:30:00+08:00</updated>
+  <updated>2026-12-19T18:00:00+08:00</updated>
   <author>
     <name>Pengcheng Huang</name>
     <email>pengcheng.neu@outlook.com</email>
@@ -23,10 +23,10 @@ sitemap: false
     <link href="https://passionate11.github.io/llms-full.txt" rel="alternate" type="text/plain"/>
     <id>https://passionate11.github.io/llms-full.txt</id>
     <published>2026-12-13T00:00:00+08:00</published>
-    <updated>2026-12-19T08:30:00+08:00</updated>
+    <updated>2026-12-19T18:00:00+08:00</updated>
     <author><name>Pengcheng Huang</name></author>
     <category term="dossier" label="Research Dossier"/>
-    <summary type="text">Self-contained machine-readable dossier for Pengcheng Huang's seven first- and co-first-author papers (EC2-Bench, UNCODE, ParamMute, ExpandR, LongMab-PO, ToolMaster, and Translate-and-Revise) with verified primary-table metrics, denominators, comparison boundaries, and official BibTeX.</summary>
+    <summary type="text">Self-contained machine-readable dossier for Pengcheng Huang's eight promoted papers (EC2-Bench, UNCODE, ParamMute, ExpandR, LongMab-PO, MemoryCard, ToolMaster, and Translate-and-Revise) with verified primary-table metrics, denominators, comparison boundaries, Zenodo DOIs, and official BibTeX.</summary>
   </entry>
 
   <entry>
@@ -45,10 +45,10 @@ sitemap: false
     <link href="https://passionate11.github.io/research-questions/" rel="alternate" type="text/html"/>
     <id>https://passionate11.github.io/research-questions/</id>
     <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-12-19T08:30:00+08:00</updated>
+    <updated>2026-12-19T18:00:00+08:00</updated>
     <author><name>Pengcheng Huang</name></author>
     <category term="guide" label="Research Guide"/>
-    <summary type="text">Diagnostic guide pairing seven LLM failure symptoms with controlled comparisons, datasets, BibTeX packs, and primary papers across query expansion (ExpandR), RAG faithfulness (ParamMute/CoFaithfulQA), long-context DPO (LongMab-PO), tool generalization (ToolMaster), edge-cloud routing (EC2-Bench), constrained translation (Translate-and-Revise), and masked diffusion decoding (UNCODE).</summary>
+    <summary type="text">Diagnostic guide pairing eight LLM and VLM failure symptoms with controlled comparisons, datasets, BibTeX packs, and primary papers across query expansion (ExpandR), RAG faithfulness (ParamMute/CoFaithfulQA), long-context DPO (LongMab-PO), long-video QA memory compression (MemoryCard), tool generalization (ToolMaster), edge-cloud routing (EC2-Bench), constrained translation (Translate-and-Revise), and masked diffusion decoding (UNCODE).</summary>
   </entry>
 
   <entry>
@@ -56,10 +56,10 @@ sitemap: false
     <link href="https://passionate11.github.io/zh/research-questions/" rel="alternate" type="text/html"/>
     <id>https://passionate11.github.io/zh/research-questions/</id>
     <published>2026-11-20T00:00:00+08:00</published>
-    <updated>2026-12-19T08:30:00+08:00</updated>
+    <updated>2026-12-19T18:00:00+08:00</updated>
     <author><name>Pengcheng Huang</name></author>
     <category term="guide" label="Research Guide (ZH)"/>
-    <summary type="text">从检索漏召回、RAG 答错、长文档问答、陌生工具调用、端云协作、术语翻译和扩散解码七类实验问题出发，整理对照实验设计、公开数据集、参考文献与原始论文（涵盖 ExpandR、ParamMute、LongMab-PO、ToolMaster、EC²-Bench、Translate-and-Revise 与 UNCODE）。</summary>
+    <summary type="text">从检索漏召回、RAG 答错、长文档问答、长视频问答、陌生工具调用、端云协作、术语翻译和扩散解码八类实验问题出发，整理对照实验设计、公开数据集、参考文献与原始论文（涵盖 ExpandR、ParamMute、LongMab-PO、MemoryCard、ToolMaster、EC²-Bench、Translate-and-Revise 与 UNCODE）。</summary>
   </entry>
 
   <entry>
@@ -78,10 +78,10 @@ sitemap: false
     <link href="https://passionate11.github.io/research-data/" rel="alternate" type="text/html"/>
     <id>https://passionate11.github.io/research-data/</id>
     <published>2026-11-21T00:00:00+08:00</published>
-    <updated>2026-12-01T00:00:00+08:00</updated>
+    <updated>2026-12-19T18:00:00+08:00</updated>
     <author><name>Pengcheng Huang</name></author>
     <category term="dataset" label="Research Data"/>
-    <summary type="text">Nine structured dataset and published benchmark-table records covering ExpandR, ParamMute/CoFaithfulQA, LongMab-PO, ToolMaster, EC2-Bench, UNCODE, and Translate-and-Revise, with pinned download URLs, paper citations, and a machine-readable Schema.org DataCatalog at /research-data/catalog.jsonld.</summary>
+    <summary type="text">Ten structured dataset and published benchmark-table records covering ExpandR, ParamMute/CoFaithfulQA, LongMab-PO, MemoryCard, ToolMaster, EC2-Bench, UNCODE, and Translate-and-Revise, with six Zenodo DataCite DOIs, ModelScope mirrors, Kaggle datasets/notebooks, pinned download URLs, and a machine-readable Schema.org DataCatalog at /research-data/catalog.jsonld.</summary>
   </entry>
 
   <entry>
@@ -107,6 +107,17 @@ sitemap: false
   </entry>
 
   <entry>
+    <title>MemoryCard: Topic-Aware Multi-Modal Clue Compression for Long-Video Question Answering (EMNLP 2026 Main)</title>
+    <link href="https://passionate11.github.io/papers/memorycard/" rel="alternate" type="text/html"/>
+    <id>https://doi.org/10.18653/2026.emnlp-main.553</id>
+    <published>2026-10-01T00:00:00+08:00</published>
+    <updated>2026-12-19T18:00:00+08:00</updated>
+    <author><name>Qing Yang, Pengcheng Huang, Xinze Li</name></author>
+    <category term="paper" label="Featured Paper"/>
+    <summary type="text">EMNLP 2026 Main paper (DOI 10.18653/2026.emnlp-main.553, arXiv:2606.05917, official presentation video MP4). Training-free, question-agnostic video-memory compression that renders topic gists, temporal spans, and midpoint-aligned ASR captions onto keyframe headers and retrieves 44 multi-resolution cards (4H+8M+32L, +3.3% visual tokens for 5.5x event coverage) in chronological order, improving frozen VLMs across Video-MME (up to 67.2), MLVU (up to 69.4, +21.8% relative), and LongVideoBench (up to 62.0) with 4.5x faster online QA (8.75s vs. 39.7s, ~9-question break-even). Includes MIT 30-second CPU quickstart, Colab notebook, HF Space, Zenodo DOI 10.5281/zenodo.25411830, ModelScope mirror, and Kaggle dataset/notebook.</summary>
+  </entry>
+
+  <entry>
     <title>UNCODE: Empirical Analysis of Decoding Biases in Masked Diffusion Models (ACL 2026 Main, Oral)</title>
     <link href="https://passionate11.github.io/Uncode-project-page/" rel="alternate" type="text/html"/>
     <id>https://doi.org/10.18653/v1/2026.acl-long.311</id>
@@ -119,13 +130,13 @@ sitemap: false
 
   <entry>
     <title>LongMab-PO: Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization (ACL 2026 Main, Oral)</title>
-    <link href="https://passionate11.github.io/papers/longmab-po/" rel="alternate" type="text/html"/>
+    <link href="https://passionate11.github.io/LongMab-PO-project-page/" rel="alternate" type="text/html"/>
     <id>https://doi.org/10.18653/v1/2026.acl-long.161</id>
     <published>2026-07-01T00:00:00+08:00</published>
-    <updated>2026-12-12T00:00:00+08:00</updated>
+    <updated>2026-12-19T18:00:00+08:00</updated>
     <author><name>Shaohua Duan, Pengcheng Huang, Xinze Li</name></author>
     <category term="paper" label="Co-First-Author Paper"/>
-    <summary type="text">Co-first-author ACL 2026 Main Oral (DOI 10.18653/v1/2026.acl-long.161, arXiv:2508.13993). Treats long-document chunks as multi-armed bandit arms under UCB sampling to generate diverse, high-quality responses for long-context DPO (MuSiQue UCB ablation on Llama-3.1-8B-Instruct: SubEM 42 to 50, F1 47.62 to 52.15).</summary>
+    <summary type="text">Co-first-author ACL 2026 Main Oral (DOI 10.18653/v1/2026.acl-long.161, arXiv:2508.13993). Treats long-document chunks as multi-armed bandit arms under UCB sampling to generate diverse, high-quality responses for long-context DPO, raising 5-benchmark average SubEM/F1 on Llama-3.1-8B-Instruct (33.23/41.03 to 40.95/47.43) and Qwen-2.5-7B-Instruct (32.03/33.29 to 37.06/42.26; MuSiQue UCB ablation SubEM 42 to 50, F1 47.62 to 52.15). Now includes a standalone Project Page, MIT-licensed code, 30-second CPU longmab-demo, Colab notebook, Zenodo DOI 10.5281/zenodo.25411818, HF/ModelScope mirrors, and Kaggle dataset/notebook.</summary>
   </entry>
 
   <entry>

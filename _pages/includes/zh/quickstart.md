@@ -2,7 +2,7 @@
 
 ## ⚡ 30 秒一键复现
 
-<p class="publication-note">以下四个开源仓库均提供零 GPU CPU 快速演示与 Google Colab 一键运行入口，无需云端 API Key 或复杂外部框架即可 30 秒内跑通核心流程。</p>
+<p class="publication-note">以下六个开源仓库均提供零 GPU CPU 快速演示与 Google Colab 一键运行入口，无需云端 API Key 或复杂外部框架即可 30 秒内跑通核心流程。</p>
 
 <div class="quickstart-grid">
   <div class="quickstart-card">
@@ -49,5 +49,27 @@ pip install --no-deps -e . &amp;&amp; parammute-eval --input data/CoConflictQA/t
     <div class="quickstart-code-wrap"><button type="button" class="quickstart-copy" data-copied="已复制">复制</button><pre class="quickstart-code"><code>git clone https://github.com/NEUIR/ExpandR.git &amp;&amp; cd ExpandR
 pip install faiss-cpu numpy torch tqdm &amp;&amp; pip install --no-deps -e src/beir
 python examples/quickstart_expand_and_retrieve.py --mock &amp;&amp; python tests/audit_beir14_quora.py</code></pre></div>
+  </div>
+
+  <div class="quickstart-card">
+    <div class="quickstart-card__head">
+      <h3 class="quickstart-card__title">LongMab-PO</h3>
+      <span class="quickstart-card__tag">ACL 2026 Oral · MIT</span>
+    </div>
+    <p class="quickstart-card__desc">零 GPU CPU 多臂老虎机 UCB 分块采样演示，对比探针初始化 LongMab 与 <code>w/o Init.</code>、<code>w/o UCB</code> 基线并输出 DPO 偏好对。</p>
+    <p class="quickstart-card__links"><a href="https://passionate11.github.io/LongMab-PO-project-page/">项目主页</a><a href="https://github.com/NEUIR/LongMab-PO">代码</a><a href="https://colab.research.google.com/github/NEUIR/LongMab-PO/blob/main/notebooks/LongMab_PO_Quickstart.ipynb">Colab 一键运行</a><a href="/papers/longmab-po/">导读</a><a href="https://huggingface.co/spaces/chengpingan/long-context-preference-optimization">HF Space</a></p>
+    <div class="quickstart-code-wrap"><button type="button" class="quickstart-copy" data-copied="已复制">复制</button><pre class="quickstart-code"><code>git clone https://github.com/NEUIR/LongMab-PO.git &amp;&amp; cd LongMab-PO
+pip install -e . &amp;&amp; longmab-demo</code></pre></div>
+  </div>
+
+  <div class="quickstart-card">
+    <div class="quickstart-card__head">
+      <h3 class="quickstart-card__title">MemoryCard</h3>
+      <span class="quickstart-card__tag">EMNLP 2026 Main · MIT</span>
+    </div>
+    <p class="quickstart-card__desc">纯 CPU（<code>pillow</code> + <code>numpy</code>）长视频记忆卡流水线演示，涵盖严格中点语音对齐、<code>120 px</code> 多模态卡片渲染与 <code>4H+8M+32L</code> 时序检索。</p>
+    <p class="quickstart-card__links"><a href="https://neuir.github.io/MemoryCard/">项目主页</a><a href="https://github.com/NEUIR/MemoryCard">代码</a><a href="https://colab.research.google.com/github/NEUIR/MemoryCard/blob/main/notebooks/MemoryCard_Quickstart.ipynb">Colab 一键运行</a><a href="/papers/memorycard/">导读</a><a href="https://huggingface.co/spaces/chengpingan/long-video-qa-memory-compression">HF Space</a></p>
+    <div class="quickstart-code-wrap"><button type="button" class="quickstart-copy" data-copied="已复制">复制</button><pre class="quickstart-code"><code>git clone https://github.com/NEUIR/MemoryCard.git &amp;&amp; cd MemoryCard
+pip install -e . &amp;&amp; memorycard-demo</code></pre></div>
   </div>
 </div>
