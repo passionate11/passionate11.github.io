@@ -5,6 +5,8 @@
   "name": "Masked diffusion decoder scores on seven benchmarks",
   "description": "This CSV transcribes the complete first results table from the UNCODE paper. It contains 19 model or sampler rows, seven benchmark scores per row and the averages reported in the ACL proceedings.",
   "url": "https://passionate11.github.io/research-data/masked-diffusion-decoder-scores/",
+  "identifier": "https://doi.org/10.5281/zenodo.25407571",
+  "license": "https://opensource.org/licenses/MIT",
   "citation": "https://doi.org/10.18653/v1/2026.acl-long.311",
   "isAccessibleForFree": true,
   "distribution": [
@@ -13,8 +15,19 @@
       "name": "Download Table 1 · 19 rows",
       "contentUrl": "https://passionate11.github.io/assets/research-data/uncode-table-1.csv",
       "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo archival Table 1 CSV (DOI 10.5281/zenodo.25407571)",
+      "contentUrl": "https://zenodo.org/records/25407571/files/uncode-table-1.csv?download=1",
+      "encodingFormat": "text/csv"
     }
   ],
   "isBasedOn": "https://aclanthology.org/2026.acl-long.311.pdf",
-  "sameAs": "https://huggingface.co/datasets/chengpingan/masked-diffusion-decoder-results"
+  "sameAs": [
+    "https://huggingface.co/datasets/chengpingan/masked-diffusion-decoder-results",
+    "https://doi.org/10.5281/zenodo.25407571",
+    "https://zenodo.org/records/25407571",
+    "https://modelscope.cn/datasets/pingan1112321/masked-diffusion-decoder-results"
+  ]
 }

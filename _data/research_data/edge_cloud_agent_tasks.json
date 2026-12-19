@@ -5,7 +5,21 @@
   "name": "EC²-Bench (EC2-Bench)",
   "description": "EC²-Bench contains 128 English and Chinese digital-workspace tasks for evaluating local agents that consult cloud models. The task index connects completion and resource-use measurements with privacy annotations available for 100 tasks.",
   "url": "https://passionate11.github.io/research-data/edge-cloud-agent-tasks/",
-  "sameAs": "https://huggingface.co/datasets/chengpingan/EC2-Bench",
+  "identifier": "https://doi.org/10.5281/zenodo.25407564",
+  "license": "https://opensource.org/licenses/MIT",
+  "sameAs": [
+    "https://huggingface.co/datasets/chengpingan/EC2-Bench",
+    "https://doi.org/10.5281/zenodo.25407564",
+    "https://zenodo.org/records/25407564",
+    "https://modelscope.cn/datasets/pingan1112321/EC2-Bench",
+    "https://modelscope.cn/datasets/pingan1112321/edge-cloud-llm-agent-routing-results",
+    "https://www.kaggle.com/datasets/burkina/ec2-bench-edge-cloud-agents"
+  ],
+  "subjectOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "Kaggle Starter Notebook: EC2-Bench Pareto & Constrained Policy",
+    "url": "https://www.kaggle.com/code/burkina/starter-ec2bench-pareto-constrained-policy"
+  },
   "version": "f9478e192f43d4a7ddf31794694c70f67fe86dc9",
   "citation": "https://doi.org/10.48550/arXiv.2610.17816",
   "isAccessibleForFree": true,
@@ -14,6 +28,18 @@
       "@type": "DataDownload",
       "name": "Task index · 128 rows",
       "contentUrl": "https://huggingface.co/datasets/chengpingan/EC2-Bench/resolve/f9478e192f43d4a7ddf31794694c70f67fe86dc9/data/tasks.jsonl",
+      "encodingFormat": "application/x-ndjson"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo verified Table 2 results (DOI 10.5281/zenodo.25407564)",
+      "contentUrl": "https://zenodo.org/records/25407564/files/ec2bench_table2_verified.csv?download=1",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo tasks index archive (DOI 10.5281/zenodo.25407564)",
+      "contentUrl": "https://zenodo.org/records/25407564/files/ec2bench_tasks_index.jsonl?download=1",
       "encodingFormat": "application/x-ndjson"
     }
   ],

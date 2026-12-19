@@ -5,7 +5,21 @@
   "name": "CoFaithfulQA",
   "description": "CoFaithfulQA contains 8,529 question–passage examples from six QA sources. It supports evaluation of retrieval-augmented generation when an accurate passage conflicts with the answer a language model gives from memory.",
   "url": "https://passionate11.github.io/research-data/cofaithfulqa/",
-  "sameAs": "https://huggingface.co/datasets/chengpingan/CoFaithfulQA",
+  "identifier": "https://doi.org/10.5281/zenodo.25407395",
+  "license": "https://opensource.org/licenses/MIT",
+  "sameAs": [
+    "https://huggingface.co/datasets/chengpingan/CoFaithfulQA",
+    "https://doi.org/10.5281/zenodo.25407395",
+    "https://zenodo.org/records/25407395",
+    "https://modelscope.cn/datasets/pingan1112321/CoFaithfulQA",
+    "https://modelscope.cn/datasets/pingan1112321/rag-knowledge-conflict-faithfulness-results",
+    "https://www.kaggle.com/datasets/burkina/cofaithfulqa-natural-rag-conflicts"
+  ],
+  "subjectOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "Kaggle Starter Notebook: CoFaithfulQA Scoring & Macro-MR Check",
+    "url": "https://www.kaggle.com/code/burkina/starter-cofaithfulqa-scoring-macro-mr-check"
+  },
   "version": "ee0f08be4dda757ea871dc822c12f573cf454f90",
   "citation": "https://doi.org/10.52202/085713-3356",
   "isAccessibleForFree": true,
@@ -45,6 +59,18 @@
       "name": "TriviaQA · 792 rows",
       "contentUrl": "https://huggingface.co/datasets/chengpingan/CoFaithfulQA/resolve/ee0f08be4dda757ea871dc822c12f573cf454f90/TriviaQA-web_kc.jsonl",
       "encodingFormat": "application/x-ndjson"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo verified 6-subset summary (DOI 10.5281/zenodo.25407395)",
+      "contentUrl": "https://zenodo.org/records/25407395/files/cofaithfulqa_6subsets_summary.csv?download=1",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo verified Table 11 results (DOI 10.5281/zenodo.25407395)",
+      "contentUrl": "https://zenodo.org/records/25407395/files/parammute_table11_models_verified.csv?download=1",
+      "encodingFormat": "text/csv"
     }
   ],
   "inLanguage": "en"

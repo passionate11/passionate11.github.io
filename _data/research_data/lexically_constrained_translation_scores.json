@@ -5,6 +5,8 @@
   "name": "BLEU and constraint completion on IATE and Wiktionary",
   "description": "This CSV transcribes Table 2 of Translate-and-Revise. It gives BLEU and constraint completion rate for eight systems or prompting settings on two English-to-German lexically constrained translation test sets.",
   "url": "https://passionate11.github.io/research-data/lexically-constrained-translation-scores/",
+  "identifier": "https://doi.org/10.5281/zenodo.25407581",
+  "license": "https://opensource.org/licenses/MIT",
   "citation": "https://aclanthology.org/2024.ccl-1.82/",
   "isAccessibleForFree": true,
   "distribution": [
@@ -13,8 +15,18 @@
       "name": "Download Table 2 · 16 method–test-set rows",
       "contentUrl": "https://passionate11.github.io/assets/research-data/tar-table-2.csv",
       "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Zenodo archival Table 2 CSV (DOI 10.5281/zenodo.25407581)",
+      "contentUrl": "https://zenodo.org/records/25407581/files/tar-table-2.csv?download=1",
+      "encodingFormat": "text/csv"
     }
   ],
   "isBasedOn": "https://aclanthology.org/2024.ccl-1.82.pdf",
-  "sameAs": "https://huggingface.co/datasets/chengpingan/lexically-constrained-translation-results"
+  "sameAs": [
+    "https://huggingface.co/datasets/chengpingan/lexically-constrained-translation-results",
+    "https://doi.org/10.5281/zenodo.25407581",
+    "https://zenodo.org/records/25407581"
+  ]
 }
