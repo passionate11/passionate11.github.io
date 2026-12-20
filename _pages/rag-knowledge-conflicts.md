@@ -34,6 +34,8 @@ Start with an existing question, its supporting passage, and a reference answer.
 
 **ParamMute** identifies mid-to-deep feed-forward networks with a higher fraction of active neurons during unfaithful generation, then combines selective activation suppression with knowledge-preference adaptation. The main experiments report **context recall** and **memory recall** to distinguish recovery of the supplied answer from persistence of the model's closed-book answer. [NeurIPS 2025 paper](https://doi.org/10.52202/085713-3356) · [Task construction and scoring, §4–5](https://arxiv.org/html/2502.15543v4#S4) · [CoFaithfulQA dataset](https://huggingface.co/datasets/chengpingan/CoFaithfulQA)
 
+**SPARK (ICLR 2027)** formulates parametric knowledge control as latent participation policy learning while keeping the backbone LLM completely frozen: a lightweight policy (<0.01% additional trainable parameters) dynamically modulates layer-wise FFN contributions with a faithfulness-oriented reward, outperforming baselines across six MRQA datasets (+3.49% average) and out-of-domain ConfiQA while preserving MMLU general capabilities. [SPARK Paper Note](/papers/spark/) · [arXiv:2606.27786](https://arxiv.org/abs/2606.27786) · [Code](https://github.com/OpenBMB/SPARK) · [Training data](/research-data/rag-participation-policy/)
+
 **ProbeRAG** classifies hidden states to detect conflicting evidence and marks the detected statements at inference. Its fine-tuning uses an auxiliary loss to guide attention toward those statements. Its main experiments include ParamMute as a baseline, giving a setting for comparing the two kinds of intervention. [ProbeRAG](https://aclanthology.org/2026.findings-acl.1499/) · [Table 2](https://arxiv.org/html/2510.12460v3#S4.T2)
 
 ## CoFaithfulQA 6-source scoring verification
@@ -79,4 +81,4 @@ pip install --no-deps -e . && parammute-eval --input data/CoConflictQA/test --or
 
 See also the [ParamMute Project Page](https://passionate11.github.io/ParamMute-project-page/), the [CoFaithfulQA data record](/research-data/cofaithfulqa/), and the [interactive RAG knowledge conflicts explorer](https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts).
 
-**[PIP-KAG](https://arxiv.org/abs/2502.15543v1)** is the earlier version of [ParamMute](https://arxiv.org/abs/2502.15543) (with earlier dataset name `CoConflictQA`). I am the first author of ParamMute.
+**[PIP-KAG](https://arxiv.org/abs/2502.15543v1)** is the earlier version of [ParamMute](https://arxiv.org/abs/2502.15543) (with earlier dataset name `CoConflictQA`); **[SHIFT](https://arxiv.org/abs/2606.27786v1)** is the earlier version of [SPARK (ICLR 2027)](/papers/spark/). I am the first author of ParamMute and a co-first author of SPARK.

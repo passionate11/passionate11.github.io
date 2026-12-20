@@ -17,7 +17,7 @@ I coauthored the papers listed here. Each record links the relevant paper and do
 | Research question | Files |
 | --- | --- |
 | How can query expansion improve dense retrieval? | [Generator preference pairs](/research-data/query-expansion-preferences/) · [Retriever training examples](/research-data/dense-retriever-training/) |
-| When does an LLM use a retrieved passage that disagrees with its memory? | [CoFaithfulQA evaluation files](/research-data/cofaithfulqa/) · [ParamMute adaptation examples](/research-data/rag-adaptation-training/) |
+| When does an LLM use a retrieved passage that disagrees with its memory? | [CoFaithfulQA evaluation files](/research-data/cofaithfulqa/) · [ParamMute adaptation examples](/research-data/rag-adaptation-training/) · [SPARK participation policy data](/research-data/rag-participation-policy/) |
 | Where can I find chosen and rejected answers for long documents? | [LongMab-PO preference pairs & verified results](/research-data/long-document-preference-pairs/) |
 | How can frozen VLMs answer questions over long videos without re-encoding every frame? | [MemoryCard benchmark results, ablations & runtime tables](/research-data/long-video-qa-memory-compression-results/) |
 | Which trajectories teach an agent to try a tool and use its feedback? | [ToolMaster supervised trajectories](/research-data/tool-trialing-trajectories/) |

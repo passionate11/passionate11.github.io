@@ -11,7 +11,7 @@ sitemap: false
   <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html" hreflang="en"/>
   <link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
   <id>{{ '/feed.xml' | absolute_url }}</id>
-  <updated>2026-12-19T18:00:00+08:00</updated>
+  <updated>2026-12-20T18:10:00+08:00</updated>
   <author>
     <name>Pengcheng Huang</name>
     <email>pengcheng.neu@outlook.com</email>
@@ -23,10 +23,10 @@ sitemap: false
     <link href="https://passionate11.github.io/llms-full.txt" rel="alternate" type="text/plain"/>
     <id>https://passionate11.github.io/llms-full.txt</id>
     <published>2026-12-13T00:00:00+08:00</published>
-    <updated>2026-12-19T18:00:00+08:00</updated>
+    <updated>2026-12-20T18:10:00+08:00</updated>
     <author><name>Pengcheng Huang</name></author>
     <category term="dossier" label="Research Dossier"/>
-    <summary type="text">Self-contained machine-readable dossier for Pengcheng Huang's eight promoted papers (EC2-Bench, UNCODE, ParamMute, ExpandR, LongMab-PO, MemoryCard, ToolMaster, and Translate-and-Revise) with verified primary-table metrics, denominators, comparison boundaries, Zenodo DOIs, and official BibTeX.</summary>
+    <summary type="text">Self-contained machine-readable dossier for Pengcheng Huang's nine promoted papers (ICLR 2027 EC2-Bench &amp; SPARK, UNCODE, ParamMute, ExpandR, LongMab-PO, MemoryCard, ToolMaster, and Translate-and-Revise) with verified primary-table metrics, denominators, comparison boundaries, Zenodo DOIs, and official BibTeX.</summary>
   </entry>
 
   <entry>
@@ -96,14 +96,25 @@ sitemap: false
   </entry>
 
   <entry>
-    <title>EC²-Bench (EC2-Bench): Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution (arXiv 2026)</title>
+    <title>EC²-Bench (EC2-Bench): Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution (ICLR 2027)</title>
     <link href="https://passionate11.github.io/ec2-bench-project-page/" rel="alternate" type="text/html"/>
     <id>https://arxiv.org/abs/2610.17816</id>
     <published>2026-10-13T00:00:00+08:00</published>
-    <updated>2026-12-12T00:00:00+08:00</updated>
+    <updated>2026-12-20T18:10:00+08:00</updated>
     <author><name>Pengcheng Huang</name></author>
     <category term="paper" label="First-Author Paper"/>
-    <summary type="text">First-author benchmark and systematic analysis of edge-cloud collaboration in long-horizon LLM agents across 128 executable digital-workspace tasks (100 with privacy annotations covering 3,385 sensitive units). With Qwen3.5-9B + GLM-5.3, edge-controlled advisory reaches 60.46% completion vs. 82.70% cloud-only (~73.1%) at $8.73 vs. $56.42 cloud cost (~15.5%). arXiv:2610.17816.</summary>
+    <summary type="text">First-author ICLR 2027 paper and systematic benchmark for edge-cloud collaboration in long-horizon LLM agents across 128 executable digital-workspace tasks (100 with privacy annotations covering 3,385 sensitive units). With Qwen3.5-9B + GLM-5.3, edge-controlled advisory reaches 60.46% completion vs. 82.70% cloud-only (~73.1%) at $8.73 vs. $56.42 cloud cost (~15.5%). arXiv:2610.17816.</summary>
+  </entry>
+
+  <entry>
+    <title>SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation (ICLR 2027)</title>
+    <link href="https://passionate11.github.io/papers/spark/" rel="alternate" type="text/html"/>
+    <id>https://arxiv.org/abs/2606.27786</id>
+    <published>2026-06-26T00:00:00+08:00</published>
+    <updated>2026-12-20T18:10:00+08:00</updated>
+    <author><name>Ruochang Li, Pengcheng Huang</name></author>
+    <category term="paper" label="Co-First-Author Paper"/>
+    <summary type="text">Co-first-author ICLR 2027 paper (arXiv:2606.27786; earlier v1 title SHIFT). Formulates parametric knowledge control in RAG as latent participation policy learning with &lt;0.01% extra trainable parameters while keeping the backbone LLM completely frozen, outperforming baselines across six MRQA datasets (+3.49% average over the strongest baseline) and out-of-domain ConfiQA while preserving MMLU general capabilities.</summary>
   </entry>
 
   <entry>

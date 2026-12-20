@@ -12,8 +12,42 @@
 > 更多文章请参见我的 [Google Scholar 主页](https://scholar.google.com/citations?user=VA9mUOsAAAAJ)。注：\* 表示共同一作；† 表示通讯作者。
 {% else %}
 <p class="publication-note">全部论文见 <a href="https://scholar.google.com/citations?user=VA9mUOsAAAAJ">Google Scholar</a>。* 共同一作；† 通讯作者。</p>
-<p class="publication-note">专题导读与数据：<a href="#quickstart">30 秒一键复现</a> · <a href="/zh/research-questions/">实验选型指南</a> · <a href="/research-data/">研究数据</a> · <a href="/ec2-bench-protocol/">EC²-Bench 协议</a> · <a href="/unmasking-order/">解掩码顺序</a> · <a href="/rag-knowledge-conflicts/">RAG 知识冲突</a> · <a href="https://passionate11.github.io/ExpandR-project-page/">ExpandR 项目主页</a> · <a href="/papers/expandr/">ExpandR 导读</a> · <a href="https://passionate11.github.io/LongMab-PO-project-page/">LongMab-PO 项目主页</a> · <a href="/papers/longmab-po/">LongMab-PO 导读</a> · <a href="https://neuir.github.io/MemoryCard/">MemoryCard 项目主页</a> · <a href="/papers/memorycard/">MemoryCard 导读</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+<p class="publication-note">专题导读与数据：<a href="#quickstart">30 秒一键复现</a> · <a href="/zh/research-questions/">实验选型指南</a> · <a href="/research-data/">研究数据</a> · <a href="/ec2-bench-protocol/">EC²-Bench 协议</a> · <a href="/unmasking-order/">解掩码顺序</a> · <a href="/rag-knowledge-conflicts/">RAG 知识冲突</a> · <a href="/papers/spark/">SPARK 导读</a> · <a href="https://passionate11.github.io/ExpandR-project-page/">ExpandR 项目主页</a> · <a href="/papers/expandr/">ExpandR 导读</a> · <a href="https://passionate11.github.io/LongMab-PO-project-page/">LongMab-PO 项目主页</a> · <a href="/papers/longmab-po/">LongMab-PO 导读</a> · <a href="https://neuir.github.io/MemoryCard/">MemoryCard 项目主页</a> · <a href="/papers/memorycard/">MemoryCard 导读</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
 {% endif %}
+
+<!-- ec2bench -->
+<div class='paper-box'>
+{% if page.publication_view == 'full' %}
+<div class='paper-box-image'><div><img loading='lazy' src='/images/paper/ec2bench_arxiv26.png' alt="EC²-Bench (EC2-Bench): Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution" width="100%"></div></div>
+{% endif %}
+<div class='paper-box-text' markdown="1">
+<div class="badge">ICLR 2027</div>
+
+## Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution
+
+{% if page.publication_view == 'full' %}
+`Pengcheng Huang`, Zhenghao Liu†, Shixin Ren, Shi Yu, Sijia Yao, Yukun Yan†, Chaojun Xiao†, Maosong Sun
+{% else %}
+`Pengcheng Huang`, Zhenghao Liu†, Shixin Ren, et&nbsp;al.
+{% endif %}
+
+<p class="paper-links"><a href="https://arxiv.org/abs/2610.17816">arXiv</a><a href="https://github.com/OpenBMB/EC2-Bench">代码</a><a href="https://passionate11.github.io/ec2-bench-project-page/">{% if page.publication_view == 'full' %}项目主页{% else %}项目{% endif %}</a><a href="https://huggingface.co/datasets/chengpingan/EC2-Bench">数据集</a><a href="https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/ec2-bench-protocol/">评测协议</a><a href="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html">实验室公告</a><a href="https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing">端云路由对照</a><a href="https://arxiv.org/html/2610.17816">预印本全文（HTML）</a><a href="https://arxiv.org/bibtex/2610.17816">BibTeX</a>{% endif %}</p>
+
+{% if page.publication_view == 'full' %}
+<p class="paper-takeaway">系统分析端侧智能体何时求助云端，以及双方如何协作。内置免 OpenClaw 的纯标准库 <code>simple_agent/</code> 后端（<code>ec2-simple-agent --mock</code>）与轻量 <code>Dockerfile.simple</code>。</p>
+{% endif %}
+
+{% if page.publication_view == 'full' %}
+<details class="paper-abstract" markdown="1">
+<summary>展开摘要</summary>
+
+- 本文提出 EC²-Bench(EC2-Bench),一个面向长程大模型智能体端云协同的基准，包含 128 个可执行的数字工作区任务(其中 100 个带隐私标注),同时评测任务表现、资源用量和隐私暴露。研究发现：端云协同能在三者之间取得更好的平衡；端侧模型越强，各策略的性能差距越小，隐私差距却没有缩小；随着端侧能力提升，更优的协同方式从外部路由转向端侧主导的云端咨询。
+
+</details>
+{% endif %}
+
+</div>
+</div>
 
 <!-- Uncode_acl -->
 <div class='paper-box'>
@@ -83,33 +117,33 @@
 </div>
 </div>
 
-<!-- ec2bench -->
+<!-- spark_iclr27 -->
 <div class='paper-box'>
 {% if page.publication_view == 'full' %}
-<div class='paper-box-image'><div><img loading='lazy' src='/images/paper/ec2bench_arxiv26.png' alt="EC²-Bench (EC2-Bench): Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution" width="100%"></div></div>
+<div class='paper-box-image'><div><img loading='lazy' src='/images/paper/spark_arxiv26.png' alt="SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation" width="100%"></div></div>
 {% endif %}
 <div class='paper-box-text' markdown="1">
-<div class="badge">ArXiv</div>
+<div class="badge">ICLR 2027</div>
 
-## Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution
+## SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation
 
 {% if page.publication_view == 'full' %}
-`Pengcheng Huang`, Zhenghao Liu†, Shixin Ren, Shi Yu, Sijia Yao, Yukun Yan†, Chaojun Xiao†, Maosong Sun
+Ruochang Li\*, `Pengcheng Huang*`, Zhenghao Liu†, Yukun Yan, Huiyuan Xie, Yu Gu, Ge Yu, Maosong Sun
 {% else %}
-`Pengcheng Huang`, Zhenghao Liu†, Shixin Ren, et&nbsp;al.
+Ruochang Li\*, `Pengcheng Huang*`, Zhenghao Liu†, et&nbsp;al.
 {% endif %}
 
-<p class="paper-links"><a href="https://arxiv.org/abs/2610.17816">arXiv</a><a href="https://github.com/OpenBMB/EC2-Bench">代码</a><a href="https://passionate11.github.io/ec2-bench-project-page/">{% if page.publication_view == 'full' %}项目主页{% else %}项目{% endif %}</a><a href="https://huggingface.co/datasets/chengpingan/EC2-Bench">数据集</a><a href="https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/ec2-bench-protocol/">评测协议</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing">端云路由对照</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2610.17816">预印本全文（HTML）</a><a href="https://arxiv.org/bibtex/2610.17816">BibTeX</a>{% endif %}</p>
+<p class="paper-links"><a href="https://arxiv.org/abs/2606.27786">arXiv</a><a href="https://github.com/OpenBMB/SPARK">代码</a><a href="/papers/spark/">{% if page.publication_view == 'full' %}论文导读{% else %}导读{% endif %}</a>{% if page.publication_view == 'full' %}<a href="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html">实验室公告</a><a href="/rag-knowledge-conflicts/">知识冲突导读（英文）</a><a href="/research-data/rag-participation-policy/">训练数据</a><a href="https://arxiv.org/html/2606.27786">预印本全文（HTML）</a><a href="https://arxiv.org/bibtex/2606.27786v3">BibTeX</a>{% endif %}</p>
 
 {% if page.publication_view == 'full' %}
-<p class="paper-takeaway">系统分析端侧智能体何时求助云端，以及双方如何协作。内置免 OpenClaw 的纯标准库 <code>simple_agent/</code> 后端（<code>ec2-simple-agent --mock</code>）与轻量 <code>Dockerfile.simple</code>。</p>
+<p class="paper-takeaway">冻结骨干 LLM，仅引入 &lt;0.01% 可训练参数的轻量参与策略逐层调制 FFN 参数知识贡献，提升忠实 RAG（MRQA 平均领先最强基线 +3.49%，MMLU 通用能力基本持平）。</p>
 {% endif %}
 
 {% if page.publication_view == 'full' %}
 <details class="paper-abstract" markdown="1">
 <summary>展开摘要</summary>
 
-- 本文提出 EC²-Bench(EC2-Bench),一个面向长程大模型智能体端云协同的基准，包含 128 个可执行的数字工作区任务(其中 100 个带隐私标注),同时评测任务表现、资源用量和隐私暴露。研究发现：端云协同能在三者之间取得更好的平衡；端侧模型越强，各策略的性能差距越小，隐私差距却没有缩小；随着端侧能力提升，更优的协同方式从外部路由转向端侧主导的云端咨询。
+- 本文提出 SPARK（arXiv 初版名为 SHIFT），把 RAG 中参数知识的调控建模为潜在参与策略学习：骨干 LLM 全程冻结，由仅占 0.01% 以内额外参数的轻量策略以忠实度奖励训练，在生成过程中逐层动态调节 FFN 介导的参数知识贡献，在六个 MRQA 数据集上平均领先最强基线 3.49%、在域外 ConfiQA 上持续占优，且 MMLU 通用能力基本持平。
 
 </details>
 {% endif %}
@@ -540,5 +574,5 @@ Xin Liu\*, Runsong Zhao\*, Xinyu Liu, Junhao Ruan, `Pengcheng Huang`, Shichao Do
 {% endif %}
 
 {% unless page.publication_view == 'full' %}
-<p class="all-publications-link"><a href="/zh/publications/" target="_self">查看全部 18 篇论文 →</a></p>
+<p class="all-publications-link"><a href="/zh/publications/" target="_self">查看全部 19 篇论文 →</a></p>
 {% endunless %}

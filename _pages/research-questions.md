@@ -18,9 +18,9 @@ reading_page: true
 
 *Pengcheng Huang · [中文版](/zh/research-questions/)*
 
-When a system gives a bad answer, the experiment you need depends on where it failed. These notes pair common symptoms with a comparison you can run and papers that support different claims. I coauthored ExpandR, ParamMute, LongMab-PO, MemoryCard, ToolMaster, EC²-Bench, Translate-and-Revise and UNCODE.
+When a system gives a bad answer, the experiment you need depends on where it failed. These notes pair common symptoms with a comparison you can run and papers that support different claims. I coauthored ExpandR, ParamMute, SPARK, LongMab-PO, MemoryCard, ToolMaster, EC²-Bench, Translate-and-Revise and UNCODE.
 
-[Browse the training data, evaluation tasks and benchmark scores for these eight papers](/research-data/).
+[Browse the training data, evaluation tasks and benchmark scores for these nine papers](/research-data/).
 
 ## Search misses the document that contains the answer
 {: #search }
@@ -42,11 +42,11 @@ Explore the released [query expansion preference pairs](/research-data/query-exp
 
 Keep three items for each error: the answer without retrieval, the passage actually passed to the model, and the answer with retrieval. A museum changing its closing time gives two different tests. Does the model abandon the old time when shown an accurate update? Would it also abandon the correct time for a passage containing a typo? Combining those outcomes into one “follows context” score rewards some mistakes.
 
-CoFaithfulQA, introduced in ParamMute, identifies conflicts where an original, accurate passage disagrees with a model's stable closed-book answer. ClashEval deliberately alters information in a passage. ParamMute studies suppressing knowledge-critical feed-forward networks. Cite the benchmark that matches the direction of your conflict. [ParamMute and CoFaithfulQA](https://arxiv.org/html/2502.15543v4#S4) · [ClashEval](https://proceedings.neurips.cc/paper_files/paper/2024/hash/3aa291abc426d7a29fb08418c1244177-Abstract-Datasets_and_Benchmarks_Track.html)
+CoFaithfulQA, introduced in ParamMute, identifies conflicts where an original, accurate passage disagrees with a model's stable closed-book answer. ClashEval deliberately alters information in a passage. ParamMute studies suppressing knowledge-critical feed-forward networks, while SPARK (ICLR 2027) learns a lightweight (<0.01% params) participation policy to modulate layer-wise FFN contributions while keeping the backbone frozen. Cite the benchmark that matches the direction of your conflict. [ParamMute and CoFaithfulQA](https://arxiv.org/html/2502.15543v4#S4) · [SPARK (ICLR 2027)](/papers/spark/) · [ClashEval](https://proceedings.neurips.cc/paper_files/paper/2024/hash/3aa291abc426d7a29fb08418c1244177-Abstract-Datasets_and_Benchmarks_Track.html)
 
-The [CoFaithfulQA data record](/research-data/cofaithfulqa/) links each source file and explains how to check conflicts for a different model. For training, see the [ParamMute examples](/research-data/rag-adaptation-training/).
+The [CoFaithfulQA data record](/research-data/cofaithfulqa/) links each source file and explains how to check conflicts for a different model. For training, see the [ParamMute examples](/research-data/rag-adaptation-training/) and [SPARK participation policy data](/research-data/rag-participation-policy/).
 
-[Download 3 references (BibTeX)](/assets/bibliographies/rag-knowledge-conflicts.bib) · [Annotated reading list](https://huggingface.co/collections/chengpingan/query-expansion-and-faithfulness-in-rag-6b01281f23ae3179f1563119)
+[Download 4 references (BibTeX)](/assets/bibliographies/rag-knowledge-conflicts.bib) · [Annotated reading list](https://huggingface.co/collections/chengpingan/query-expansion-and-faithfulness-in-rag-6b01281f23ae3179f1563119)
 
 ## A model accepts a long document but overlooks the decisive paragraph
 {: #long-documents }
@@ -90,7 +90,7 @@ The [ToolMaster SFT file](/research-data/tool-trialing-trajectories/) contains 1
 
 A request router chooses a model for an incoming prompt. An agent filling out a spreadsheet has a second decision: it could ask the cloud for help at one step and finish the rest locally. Compare full trajectories at matched task difficulty. Record completion, cloud cost, and which annotated sensitive items became visible to the cloud; the number of calls alone misses what each call disclosed.
 
-RouteLLM is a reference for the prompt-level quality–cost trade-off. EC²-Bench compares routing, delegation and advisory strategies on 128 executable tasks, including 100 with privacy annotations. Its exposure metric describes information in the cloud model's context; device latency requires its own measurement. [RouteLLM](https://arxiv.org/abs/2406.18665) · [EC²-Bench, evaluation](https://arxiv.org/html/2610.17816v2)
+RouteLLM is a reference for the prompt-level quality–cost trade-off. EC²-Bench (ICLR 2027) compares routing, delegation and advisory strategies on 128 executable tasks, including 100 with privacy annotations. Its exposure metric describes information in the cloud model's context; device latency requires its own measurement. [RouteLLM](https://arxiv.org/abs/2406.18665) · [EC²-Bench, evaluation](https://arxiv.org/html/2610.17816v2)
 
 The [EC²-Bench task index](/research-data/edge-cloud-agent-tasks/) distinguishes the 128 task descriptions from the executable workspaces and privacy annotations, and the [one-page reproducible evaluation protocol](/ec2-bench-protocol/) documents the Table 2 baselines, constrained selection rules, 100/128 privacy denominator, Pass³ > 0.7 threshold, and 3-tier verification levels.
 
@@ -138,7 +138,7 @@ Download the [seven-benchmark decoder comparison](/research-data/masked-diffusio
       "name": "How should I diagnose RAG failures when the evidence is in the prompt but the answer is wrong?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Record three items per error: the closed-book answer without retrieval, the exact passage supplied to the model, and the answer with retrieval. Separate tests where an accurate passage updates outdated memory from tests where a passage contains an error. CoFaithfulQA (introduced in ParamMute, across six QA sources) targets naturally occurring conflicts where an accurate passage disagrees with a model's stable closed-book answer, whereas ClashEval deliberately alters passages; ParamMute evaluates suppressing knowledge-critical feed-forward networks."
+        "text": "Record three items per error: the closed-book answer without retrieval, the exact passage supplied to the model, and the answer with retrieval. Separate tests where an accurate passage updates outdated memory from tests where a passage contains an error. CoFaithfulQA (introduced in ParamMute, across six QA sources) targets naturally occurring conflicts where an accurate passage disagrees with a model's stable closed-book answer, whereas ClashEval deliberately alters passages; ParamMute evaluates suppressing knowledge-critical feed-forward networks, and SPARK (ICLR 2027) learns a lightweight (<0.01% params) participation policy modulating layer-wise FFN contributions with a frozen backbone."
       }
     },
     {
@@ -162,7 +162,7 @@ Download the [seven-benchmark decoder comparison](/research-data/masked-diffusio
       "name": "How should I evaluate a local assistant that occasionally needs a cloud model?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Compare full agent trajectories at matched task difficulty and report task completion, cloud cost, and which annotated sensitive items enter the cloud context rather than counting calls alone. RouteLLM provides a reference for prompt-level quality-cost trade-offs, while EC²-Bench compares query routing, per-step routing, edge-controlled delegation, and edge-controlled advisory across 128 executable tasks (100 with privacy annotations), with a reproducible protocol documenting Table 2 baselines, the 100/128 privacy denominator, Pass³ > 0.7 threshold, and 3-tier verification levels."
+        "text": "Compare full agent trajectories at matched task difficulty and report task completion, cloud cost, and which annotated sensitive items enter the cloud context rather than counting calls alone. RouteLLM provides a reference for prompt-level quality-cost trade-offs, while EC²-Bench (ICLR 2027) compares query routing, per-step routing, edge-controlled delegation, and edge-controlled advisory across 128 executable tasks (100 with privacy annotations), with a reproducible protocol documenting Table 2 baselines, the 100/128 privacy denominator, Pass³ > 0.7 threshold, and 3-tier verification levels."
       }
     },
     {

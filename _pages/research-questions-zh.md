@@ -18,9 +18,9 @@ reading_page: true
 
 *黄鹏程 · [English](/research-questions/)*
 
-同样是模型答错，文档没召回、证据已进提示但被忽略、证据本身有错，需要三种不同的实验。下面按实际遇到的问题列出对照方法和原始论文。我参与了其中 ExpandR、ParamMute、LongMab-PO、MemoryCard、ToolMaster、EC²-Bench、Translate-and-Revise 和 UNCODE 的研究。
+同样是模型答错，文档没召回、证据已进提示但被忽略、证据本身有错，需要三种不同的实验。下面按实际遇到的问题列出对照方法和原始论文。我参与了其中 ExpandR、ParamMute、SPARK、LongMab-PO、MemoryCard、ToolMaster、EC²-Bench、Translate-and-Revise 和 UNCODE 的研究。
 
-[查看这八篇论文的训练数据、评测任务和结果表](/research-data/)。
+[查看这九篇论文的训练数据、评测任务和结果表](/research-data/)。
 
 ## 用户只输入几个词，语义检索漏掉了正确文档
 {: #search }
@@ -42,11 +42,11 @@ reading_page: true
 
 保存模型闭卷时的答案、真正放进提示的段落，以及读完段落后的答案。以博物馆调整闭馆时间为例，旧记忆与新公告冲突时，采用新时间是对的。若时间是公告里的一处笔误，同样的行为就会把正确答案改错。把两类样本分开统计，才能解释「更相信检索」究竟改善了什么。
 
-ParamMute 提出的 CoFaithfulQA 从原始问答数据里找出「真实段落正确、模型稳定地答成另一个答案」的样本。ClashEval 则主动改动段落内容，观察模型会不会跟着犯错。ParamMute 研究了抑制与参数记忆相关的前馈网络对回答的影响。[ParamMute 与 CoFaithfulQA](https://arxiv.org/html/2502.15543v4#S4) · [ClashEval](https://proceedings.neurips.cc/paper_files/paper/2024/hash/3aa291abc426d7a29fb08418c1244177-Abstract-Datasets_and_Benchmarks_Track.html)
+ParamMute 提出的 CoFaithfulQA 从原始问答数据里找出「真实段落正确、模型稳定地答成另一个答案」的样本。ClashEval 则主动改动段落内容，观察模型会不会跟着犯错。ParamMute 研究了抑制与参数记忆相关的前馈网络对回答的影响；SPARK（ICLR 2027）则在冻结骨干模型的前提下，训练不足 0.01% 额外参数的轻量参与策略逐层调节 FFN 参数知识贡献。[ParamMute 与 CoFaithfulQA](https://arxiv.org/html/2502.15543v4#S4) · [SPARK（ICLR 2027）](/papers/spark/) · [ClashEval](https://proceedings.neurips.cc/paper_files/paper/2024/hash/3aa291abc426d7a29fb08418c1244177-Abstract-Datasets_and_Benchmarks_Track.html)
 
-[CoFaithfulQA 数据页](/research-data/cofaithfulqa/)列出了六份原始文件，以及换模型时如何重新判断知识冲突。训练数据另见 [ParamMute 样本](/research-data/rag-adaptation-training/)。
+[CoFaithfulQA 数据页](/research-data/cofaithfulqa/)列出了六份原始文件，以及换模型时如何重新判断知识冲突。训练数据另见 [ParamMute 样本](/research-data/rag-adaptation-training/)与 [SPARK 参与策略数据](/research-data/rag-participation-policy/)。
 
-[下载本节 3 篇参考文献（BibTeX）](/assets/bibliographies/rag-knowledge-conflicts.bib) · [带阅读说明的文献清单](https://huggingface.co/collections/chengpingan/query-expansion-and-faithfulness-in-rag-6b01281f23ae3179f1563119)
+[下载本节 4 篇参考文献（BibTeX）](/assets/bibliographies/rag-knowledge-conflicts.bib) · [带阅读说明的文献清单](https://huggingface.co/collections/chengpingan/query-expansion-and-faithfulness-in-rag-6b01281f23ae3179f1563119)
 
 ## 长文档能放进去，模型却用不上关键段落
 {: #long-documents }
@@ -90,7 +90,7 @@ ToolAlpaca 用模拟的工具交互生成训练样本。比较两种训练数据
 
 把一个请求整段交给大模型，与端侧助手处理表格时只把一个困难步骤交给云端，成本和暴露的数据都可能不同。比较时保留完整任务轨迹，记录完成度、云端开销、哪些敏感信息进入了云端上下文。只数调用次数看不到每次发出了什么。
 
-RouteLLM 可以作为整条请求路由的参照。EC²-Bench 在 128 个可执行任务上比较不同路由、委托和咨询策略，其中 100 个任务带隐私标注。这里的暴露指标衡量云端能看到的信息；要比较手机上的实际等待时间，还需要真机测量。[RouteLLM](https://arxiv.org/abs/2406.18665) · [EC²-Bench 实验](https://arxiv.org/html/2610.17816v2)
+RouteLLM 可以作为整条请求路由的参照。EC²-Bench（ICLR 2027）在 128 个可执行任务上比较不同路由、委托和咨询策略，其中 100 个任务带隐私标注。这里的暴露指标衡量云端能看到的信息；要比较手机上的实际等待时间，还需要真机测量。[RouteLLM](https://arxiv.org/abs/2406.18665) · [EC²-Bench 实验](https://arxiv.org/html/2610.17816v2)
 
 [EC²-Bench 数据页](/research-data/edge-cloud-agent-tasks/)给出了 128 项任务的索引、可执行工作区和隐私标注的覆盖范围，[一页可复现评测协议](/ec2-bench-protocol/)汇总了表 2 基线、约束选型校验题、100/128 隐私分母、Pass³ > 0.7 判据与三档核验口径。
 
@@ -138,7 +138,7 @@ LLaDA 提供掩码扩散语言模型及其采样基线。UNCODE 分析基于置�
       "name": "RAG 已经检索到证据，模型为什么还答错？应该如何评测？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "同时保存模型闭卷答案、实际放入提示的段落以及读完段落后的答案，并将「准确证据更新旧记忆」与「段落含错误导致改错」分开统计。ParamMute 提出的 CoFaithfulQA（六份公开问答数据源）筛出真实段落正确但模型稳定闭卷答错的自然知识冲突，ClashEval 则主动改动段落内容；ParamMute 进一步研究了抑制知识关键前馈网络对上下文忠实度的影响。"
+        "text": "同时保存模型闭卷答案、实际放入提示的段落以及读完段落后的答案，并将「准确证据更新旧记忆」与「段落含错误导致改错」分开统计。ParamMute 提出的 CoFaithfulQA（六份公开问答数据源）筛出真实段落正确但模型稳定闭卷答错的自然知识冲突，ClashEval 则主动改动段落内容；ParamMute 研究了抑制知识关键前馈网络对上下文忠实度的影响，SPARK（ICLR 2027）则在冻结骨干模型的前提下以不足 0.01% 参数的轻量参与策略逐层调节 FFN 贡献。"
       }
     },
     {
@@ -162,7 +162,7 @@ LLaDA 提供掩码扩散语言模型及其采样基线。UNCODE 分析基于置�
       "name": "端侧小模型什么时候该求助云端大模型？如何评测端云协作策略？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "在同等任务难度下记录完整轨迹的完成度、云端开销和进入云端上下文的敏感信息，而非仅统计调用次数。RouteLLM 可作整条请求路由参照；EC²-Bench 在 128 个可执行任务（其中 100 个带隐私标注）上系统比较查询路由、单步路由、端侧委托与端侧咨询策略，并在一页可复现评测协议中汇总表 2 基线、100/128 隐私分母、Pass³ > 0.7 判据与三档核验口径。"
+        "text": "在同等任务难度下记录完整轨迹的完成度、云端开销和进入云端上下文的敏感信息，而非仅统计调用次数。RouteLLM 可作整条请求路由参照；EC²-Bench（ICLR 2027）在 128 个可执行任务（其中 100 个带隐私标注）上系统比较查询路由、单步路由、端侧委托与端侧咨询策略，并在一页可复现评测协议中汇总表 2 基线、100/128 隐私分母、Pass³ > 0.7 判据与三档核验口径。"
       }
     },
     {

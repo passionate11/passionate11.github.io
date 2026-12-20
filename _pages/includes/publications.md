@@ -12,8 +12,42 @@
 > You can also find my articles on my [Google Scholar profile](https://scholar.google.com/citations?user=VA9mUOsAAAAJ). Note: \* indicates equal contribution; † indicates the corresponding author.
 {% else %}
 <p class="publication-note">All papers on <a href="https://scholar.google.com/citations?user=VA9mUOsAAAAJ">Google Scholar</a>. &nbsp; * Equal contribution; † corresponding author.</p>
-<p class="publication-note">Guides &amp; data: <a href="#quickstart">30s Quickstart</a> · <a href="/research-questions/">Research Questions</a> · <a href="/research-data/">Research Data</a> · <a href="/ec2-bench-protocol/">EC²-Bench Protocol</a> · <a href="/unmasking-order/">Unmasking Order</a> · <a href="/rag-knowledge-conflicts/">RAG Conflicts</a> · <a href="https://passionate11.github.io/ExpandR-project-page/">ExpandR Page</a> · <a href="/papers/expandr/">ExpandR Note</a> · <a href="https://passionate11.github.io/LongMab-PO-project-page/">LongMab-PO Page</a> · <a href="/papers/longmab-po/">LongMab-PO Note</a> · <a href="https://neuir.github.io/MemoryCard/">MemoryCard Page</a> · <a href="/papers/memorycard/">MemoryCard Note</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
+<p class="publication-note">Guides &amp; data: <a href="#quickstart">30s Quickstart</a> · <a href="/research-questions/">Research Questions</a> · <a href="/research-data/">Research Data</a> · <a href="/ec2-bench-protocol/">EC²-Bench Protocol</a> · <a href="/unmasking-order/">Unmasking Order</a> · <a href="/rag-knowledge-conflicts/">RAG Conflicts</a> · <a href="/papers/spark/">SPARK</a> · <a href="https://passionate11.github.io/ExpandR-project-page/">ExpandR Page</a> · <a href="/papers/expandr/">ExpandR Note</a> · <a href="https://passionate11.github.io/LongMab-PO-project-page/">LongMab-PO Page</a> · <a href="/papers/longmab-po/">LongMab-PO Note</a> · <a href="https://neuir.github.io/MemoryCard/">MemoryCard Page</a> · <a href="/papers/memorycard/">MemoryCard Note</a> · <a href="/papers/toolmaster/">ToolMaster</a> · <a href="/Translate-and-Revise-project-page/">TAR</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></p>
 {% endif %}
+
+<!-- ec2bench -->
+<div class='paper-box'>
+{% if page.publication_view == 'full' %}
+<div class='paper-box-image'><div><img loading='lazy' src='/images/paper/ec2bench_arxiv26.png' alt="EC²-Bench (EC2-Bench): Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution" width="100%"></div></div>
+{% endif %}
+<div class='paper-box-text' markdown="1">
+<div class="badge">ICLR 2027</div>
+
+## Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution
+
+{% if page.publication_view == 'full' %}
+`Pengcheng Huang`, Zhenghao Liu†, Shixin Ren, Shi Yu, Sijia Yao, Yukun Yan†, Chaojun Xiao†, Maosong Sun
+{% else %}
+`Pengcheng Huang`, Zhenghao Liu†, Shixin Ren, et&nbsp;al.
+{% endif %}
+
+<p class="paper-links"><a href="https://arxiv.org/abs/2610.17816">arXiv</a><a href="https://github.com/OpenBMB/EC2-Bench">Code</a><a href="https://passionate11.github.io/ec2-bench-project-page/">{% if page.publication_view == 'full' %}Project Page{% else %}Project{% endif %}</a><a href="https://huggingface.co/datasets/chengpingan/EC2-Bench">Dataset</a><a href="https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/ec2-bench-protocol/">Evaluation Protocol</a><a href="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html">Lab Announcement</a><a href="https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing">Edge-Cloud Routing Explorer</a><a href="https://arxiv.org/html/2610.17816">Full text (arXiv HTML)</a><a href="https://arxiv.org/bibtex/2610.17816">BibTeX</a>{% endif %}</p>
+
+{% if page.publication_view == 'full' %}
+<p class="paper-takeaway">A systematic study of when and how edge agents should collaborate with the cloud. Ships an OpenClaw-free pure-stdlib <code>simple_agent/</code> backend (<code>ec2-simple-agent --mock</code>) and slim <code>Dockerfile.simple</code>.</p>
+{% endif %}
+
+{% if page.publication_view == 'full' %}
+<details class="paper-abstract" markdown="1">
+<summary>Abstract</summary>
+
+- This work introduces EC²-Bench (EC2-Bench), a benchmark for edge–cloud collaboration in long-horizon LLM agents with 128 executable digital-workspace tasks (100 privacy-annotated), jointly measuring task performance, resource usage and privacy exposure. It shows that collaboration balances the three, that stronger edge models close the performance gap but not the privacy gap, and that the preferred collaboration mode shifts from external routing toward edge-controlled cloud advisory as edge capability grows.
+
+</details>
+{% endif %}
+
+</div>
+</div>
 
 <!-- Uncode_acl -->
 <div class='paper-box'>
@@ -83,33 +117,33 @@
 </div>
 </div>
 
-<!-- ec2bench -->
+<!-- spark_iclr27 -->
 <div class='paper-box'>
 {% if page.publication_view == 'full' %}
-<div class='paper-box-image'><div><img loading='lazy' src='/images/paper/ec2bench_arxiv26.png' alt="EC²-Bench (EC2-Bench): Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution" width="100%"></div></div>
+<div class='paper-box-image'><div><img loading='lazy' src='/images/paper/spark_arxiv26.png' alt="SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation" width="100%"></div></div>
 {% endif %}
 <div class='paper-box-text' markdown="1">
-<div class="badge">ArXiv</div>
+<div class="badge">ICLR 2027</div>
 
-## Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution
+## SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation
 
 {% if page.publication_view == 'full' %}
-`Pengcheng Huang`, Zhenghao Liu†, Shixin Ren, Shi Yu, Sijia Yao, Yukun Yan†, Chaojun Xiao†, Maosong Sun
+Ruochang Li\*, `Pengcheng Huang*`, Zhenghao Liu†, Yukun Yan, Huiyuan Xie, Yu Gu, Ge Yu, Maosong Sun
 {% else %}
-`Pengcheng Huang`, Zhenghao Liu†, Shixin Ren, et&nbsp;al.
+Ruochang Li\*, `Pengcheng Huang*`, Zhenghao Liu†, et&nbsp;al.
 {% endif %}
 
-<p class="paper-links"><a href="https://arxiv.org/abs/2610.17816">arXiv</a><a href="https://github.com/OpenBMB/EC2-Bench">Code</a><a href="https://passionate11.github.io/ec2-bench-project-page/">{% if page.publication_view == 'full' %}Project Page{% else %}Project{% endif %}</a><a href="https://huggingface.co/datasets/chengpingan/EC2-Bench">Dataset</a><a href="https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb">Colab</a>{% if page.publication_view == 'full' %}<a href="/ec2-bench-protocol/">Evaluation Protocol</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing">Edge-Cloud Routing Explorer</a>{% endif %}{% if page.publication_view == "full" %}<a href="https://arxiv.org/html/2610.17816">Full text (arXiv HTML)</a><a href="https://arxiv.org/bibtex/2610.17816">BibTeX</a>{% endif %}</p>
+<p class="paper-links"><a href="https://arxiv.org/abs/2606.27786">arXiv</a><a href="https://github.com/OpenBMB/SPARK">Code</a><a href="/papers/spark/">{% if page.publication_view == 'full' %}Paper Note{% else %}Note{% endif %}</a>{% if page.publication_view == 'full' %}<a href="https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html">Lab Announcement</a><a href="/rag-knowledge-conflicts/">Knowledge Conflict Guide</a><a href="/research-data/rag-participation-policy/">Training Data</a><a href="https://arxiv.org/html/2606.27786">Full text (arXiv HTML)</a><a href="https://arxiv.org/bibtex/2606.27786v3">BibTeX</a>{% endif %}</p>
 
 {% if page.publication_view == 'full' %}
-<p class="paper-takeaway">A systematic study of when and how edge agents should collaborate with the cloud. Ships an OpenClaw-free pure-stdlib <code>simple_agent/</code> backend (<code>ec2-simple-agent --mock</code>) and slim <code>Dockerfile.simple</code>.</p>
+<p class="paper-takeaway">Lightweight latent participation policy (&lt;0.01% trainable parameters, frozen backbone) that modulates layer-wise FFN contributions for faithful RAG (+3.49% MRQA average over strongest baseline, MMLU preserved).</p>
 {% endif %}
 
 {% if page.publication_view == 'full' %}
 <details class="paper-abstract" markdown="1">
 <summary>Abstract</summary>
 
-- This work introduces EC²-Bench (EC2-Bench), a benchmark for edge–cloud collaboration in long-horizon LLM agents with 128 executable digital-workspace tasks (100 privacy-annotated), jointly measuring task performance, resource usage and privacy exposure. It shows that collaboration balances the three, that stronger edge models close the performance gap but not the privacy gap, and that the preferred collaboration mode shifts from external routing toward edge-controlled cloud advisory as edge capability grows.
+- This work presents SPARK (a.k.a. SHIFT, the title of its arXiv v1), which formulates parametric knowledge control in RAG as learning a latent participation policy: a lightweight policy (&lt;0.01% extra trainable parameters) trained with a faithfulness-oriented reward dynamically modulates FFN-mediated parametric knowledge while keeping the backbone LLM completely frozen, outperforming baselines across six MRQA datasets (+3.49% average over the strongest baseline) and out-of-domain ConfiQA while preserving MMLU general capabilities.
 
 </details>
 {% endif %}
@@ -540,5 +574,5 @@ Xin Liu\*, Runsong Zhao\*, Xinyu Liu, Junhao Ruan, `Pengcheng Huang`, Shichao Do
 {% endif %}
 
 {% unless page.publication_view == 'full' %}
-<p class="all-publications-link"><a href="/publications/" target="_self">View all 18 publications →</a></p>
+<p class="all-publications-link"><a href="/publications/" target="_self">View all 19 publications →</a></p>
 {% endunless %}

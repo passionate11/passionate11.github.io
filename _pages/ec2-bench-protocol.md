@@ -18,7 +18,7 @@ reading_page: true
 
 *Pengcheng Huang · December 2026*
 
-This page consolidates the reference numbers, metric denominators, submission metadata fields, and verification tiers for comparing edge–cloud collaboration strategies on **EC²-Bench (EC2-Bench)** (*Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution*, [arXiv:2610.17816v2](https://arxiv.org/html/2610.17816v2)).
+This page consolidates the reference numbers, metric denominators, submission metadata fields, and verification tiers for comparing edge–cloud collaboration strategies on **EC²-Bench (EC2-Bench)** (*Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution*, **ICLR 2027**, [arXiv:2610.17816v2](https://arxiv.org/html/2610.17816v2)).
 
 [Paper (arXiv HTML)](https://arxiv.org/html/2610.17816v2) · [Table 2](https://arxiv.org/html/2610.17816v2#S5.T2) · [Project Page](https://passionate11.github.io/ec2-bench-project-page/) · [Public Runner (GitHub)](https://github.com/OpenBMB/EC2-Bench) · [Open in Colab](https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb) · [Dataset (Hugging Face)](https://huggingface.co/datasets/chengpingan/EC2-Bench) · [Interactive Explorer (HF Space)](https://huggingface.co/spaces/chengpingan/edge-cloud-agent-routing) · [Task Index](/research-data/edge-cloud-agent-tasks/)
 

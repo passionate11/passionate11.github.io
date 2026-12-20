@@ -25,6 +25,20 @@
   url_arXiv = {https://arxiv.org/abs/2502.15543}
 }
 
+@inproceedings{li2027spark,
+  title = {{SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation}},
+  author = {Ruochang Li and Pengcheng Huang and Zhenghao Liu and Yukun Yan and Huiyuan Xie and Yu Gu and Ge Yu and Maosong Sun},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2027},
+  doi = {10.48550/arXiv.2606.27786},
+  url = {https://arxiv.org/abs/2606.27786},
+  url_arXiv = {https://arxiv.org/abs/2606.27786},
+  abstract = {Retrieval-augmented generation (RAG) enhances the faithfulness of large language models (LLMs) by incorporating external knowledge into the generation process. However, conflicts between retrieved context and parametric knowledge can cause LLMs to rely on inconsistent internal knowledge, hindering their ability to faithfully leverage retrieved evidence. Existing approaches mitigate this issue by editing parametric knowledge to resolve such conflicts. However, locating and modifying knowledge encoded in model parameters is challenging and may inadvertently compromise the backbone LLM's capabilities. In this paper, we introduce SPARK, a novel framework that formulates parametric knowledge control as a latent participation policy learning problem, enabling LLMs to adaptively regulate the contribution of parametric knowledge during generation. Specifically, SPARK introduces a lightweight participation policy that dynamically modulates the contribution of FFN-mediated parametric knowledge while keeping the backbone LLM frozen. The participation policy is optimized with a faithfulness-oriented reward, enabling fine-grained control over parametric knowledge participation during generation. Extensive experiments on six datasets validate the effectiveness of SPARK, which introduces and optimizes only 0.01\% additional trainable parameters while keeping the backbone LLM fully frozen, thereby preserving its general capabilities and achieving more faithful generation than competitive baselines. All datasets and code are available at https://github.com/OpenBMB/SPARK.},
+  keywords = {retrieval-augmented generation, contextual faithfulness, parametric knowledge, reinforcement learning},
+  eprint = {2606.27786},
+  archivePrefix = {arXiv}
+}
+
 @inproceedings{yao2025expandr,
   title = {{ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance}},
   author = {Sijia Yao and Pengcheng Huang and Zhenghao Liu and Yu Gu and Yukun Yan and Shi Yu and Ge Yu},
@@ -72,7 +86,7 @@
   year = {2024},
   doi = {10.1007/978-981-97-8367-0_8},
   url = {https://link.springer.com/chapter/10.1007/978-981-97-8367-0_8},
-  abstract = {Imposing constraints on machine translation systems presents a challenging issue because these systems are not trained to make use of constraints in generating adequate, fluent translations. In this paper, we leverage the capabilities of large language models (LLMs) for constrained translation, given that LLMs can easily adapt to this task by taking translation instructions and constraints as prompts. However, LLMs cannot always guarantee the adequacy of translation, and, in some cases, ignore the given constraints. This is in part because LLMs might be overly confident in their predictions, overriding the influence of the constraints. To overcome this overiding behaviour, we propose to add a revision process that encourages LLMs to correct the outputs by prompting them about the constraints that have not yet been met. We evaluate our approach on four constrained translation tasks, encompassing both lexical and structural constraints in multiple constraint domains. Experiments show 15\\% improvement in constraint-based translation accuracy over standard LLMs and the approach also significantly outperforms neural machine translation (NMT) state-of-the-art methods.},
+  abstract = {Imposing constraints on machine translation systems presents a challenging issue because these systems are not trained to make use of constraints in generating adequate, fluent translations. In this paper, we leverage the capabilities of large language models (LLMs) for constrained translation, given that LLMs can easily adapt to this task by taking translation instructions and constraints as prompts. However, LLMs cannot always guarantee the adequacy of translation, and, in some cases, ignore the given constraints. This is in part because LLMs might be overly confident in their predictions, overriding the influence of the constraints. To overcome this overiding behaviour, we propose to add a revision process that encourages LLMs to correct the outputs by prompting them about the constraints that have not yet been met. We evaluate our approach on four constrained translation tasks, encompassing both lexical and structural constraints in multiple constraint domains. Experiments show 15\% improvement in constraint-based translation accuracy over standard LLMs and the approach also significantly outperforms neural machine translation (NMT) state-of-the-art methods.},
   keywords = {machine translation, constrained translation, lexical constraints, translation revision},
   booktitle = {Chinese Computational Linguistics: 23rd China National Conference, CCL 2024, Proceedings},
   publisher = {Springer Nature Singapore},
@@ -80,15 +94,16 @@
   url_arXiv = {https://arxiv.org/abs/2407.13164}
 }
 
-@misc{huang2026ec2bench,
+@inproceedings{huang2027ec2bench,
   title = {{Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution}},
   author = {Pengcheng Huang and Zhenghao Liu and Shixin Ren and Shi Yu and Sijia Yao and Yukun Yan and Chaojun Xiao and Maosong Sun},
-  year = {2026},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2027},
   doi = {10.48550/arXiv.2610.17816},
   url = {https://arxiv.org/abs/2610.17816},
+  url_arXiv = {https://arxiv.org/abs/2610.17816},
   abstract = {Edge-cloud collaboration combines the lower inference overhead and greater data locality of edge-side execution with the stronger capabilities of cloud-hosted models. However, as LLM agents increasingly operate in long-horizon scenarios, cloud participation becomes interleaved throughout execution rather than a one-shot decision for each query. Such interleaved participation introduces trajectory-level effects that remain insufficiently understood. To address this gap, we introduce EC2-Bench, a benchmark for evaluating edge-cloud collaboration in long-horizon agent execution. It provides executable digital-workspace agent tasks and a unified evaluation framework covering task performance, resource usage, and privacy exposure. Using this benchmark, we empirically study diverse forms of edge-cloud collaboration. Our study reveals three findings. First, collaboration achieves a favorable balance among task performance, resource usage, and privacy exposure compared with edge-only and cloud-only execution. Second, as edge models become stronger, collaborative execution approaches cloud-only performance, and performance differences across strategies shrink, while privacy exposure remains strongly strategy-dependent. Third, stronger edge capability shifts preferred collaboration from externally controlled cloud participation and direct cloud execution toward more edge-controlled collaboration. Further analyses identify cloud-invocation decision-making and instruction following as important edge-side abilities for effective collaboration. These findings provide a systematic understanding of edge-cloud collaboration in long-horizon agent execution and insights for designing future edge agents that effectively collaborate with cloud models. Code and resources are available at https://github.com/OpenBMB/EC2-Bench.},
   keywords = {language model agents, edge-cloud collaboration, agent benchmarks, privacy exposure},
-  howpublished = {arXiv preprint},
   eprint = {2610.17816},
   archivePrefix = {arXiv}
 }

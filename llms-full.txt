@@ -1,6 +1,6 @@
-# Pengcheng Huang (黄鹏程) — Full Research Dossier (8 Promoted Papers)
+# Pengcheng Huang (黄鹏程) — Full Research Dossier (9 Promoted Papers)
 
-> Self-contained dossier for the **8 promoted papers** of Pengcheng Huang (黄鹏程) — 7 first/co-first papers plus featured EMNLP 2026 Main paper **MemoryCard** (2nd author) — verified against primary paper tables and pinned artifacts. Short index: https://passionate11.github.io/llms.txt · Site: https://passionate11.github.io/ (EN) · https://passionate11.github.io/zh/ (ZH) · Updated: 2026-12-19.
+> Self-contained dossier for the **9 promoted papers** of Pengcheng Huang (黄鹏程) — 8 first/co-first papers (including ICLR 2027 **EC²-Bench** and **SPARK**) plus featured EMNLP 2026 Main paper **MemoryCard** (2nd author) — verified against primary paper tables and pinned artifacts. Short index: https://passionate11.github.io/llms.txt · Site: https://passionate11.github.io/ (EN) · https://passionate11.github.io/zh/ (ZH) · Updated: 2026-12-20.
 
 ## 1. Canonical Author Identity
 
@@ -11,11 +11,12 @@ Several researchers share the name **Pengcheng Huang**. This dossier identifies 
 - **IDs**: ORCID `0009-0006-1236-5500` (https://orcid.org/0009-0006-1236-5500) · OpenAlex `A5124303068` (https://openalex.org/authors/A5124303068) · S2 `2348080373` (https://www.semanticscholar.org/author/2348080373) · ACL Anthology `pengcheng-huang` (https://aclanthology.org/people/pengcheng-huang/) · Google Scholar `VA9mUOsAAAAJ` · DBLP `129/2239-4` · OpenReview `~Pengcheng_Huang3` · GitHub `passionate11` (https://github.com/passionate11) · HF `chengpingan` (https://huggingface.co/chengpingan) · `pengcheng.neu@outlook.com`.
 - **Honors**: National Scholarship for Doctoral Students (2026); CAST Young Talent Cultivation Program for Doctoral Students (2026); YSSNLP 2025 Highlight Poster Award (ParamMute).
 
-## 2. Citation-Boundary Map (8 Promoted Papers)
+## 2. Citation-Boundary Map (9 Promoted Papers)
 
 | Paper | Role | Venue / ID | Alias / Edition | Comparison Boundary |
 | --- | --- | --- | --- | --- |
-| **EC²-Bench (`EC2-Bench`)** | First | arXiv `2610.17816` | Never bare `EC2` | Interleaved multi-step edge–cloud agent collaboration vs. single-turn routing (RouteLLM, FrugalGPT). |
+| **EC²-Bench (`EC2-Bench`)** | First | **ICLR 2027** (`2610.17816`) | Never bare `EC2` | Interleaved multi-step edge–cloud agent collaboration vs. single-turn routing (RouteLLM, FrugalGPT). |
+| **SPARK** | Co-First | **ICLR 2027** (`2606.27786`) | v1 *SHIFT* | Frozen-backbone latent FFN participation policy (<0.01% params) vs. weight editing / static FFN suppression. |
 | **UNCODE** | First | ACL 2026 **Oral** (`2508.13021`) | v1/v2 *PC-Sampler* | Decoding-bias diagnosis & training-free calibration vs. parallel speedups (Fast-dLLM, EB-Sampler) & trained planners. |
 | **ParamMute / CoFaithfulQA** | First | NeurIPS 2025 (`2502.15543`) | v1 *PIP-KAG* / *CoConflictQA* | Natural conflicts w/ accurate context + FFN suppression vs. corrupted-passage adherence (ClashEval, opposite polarity). |
 | **TAR** | First | CCL 2024 (`2407.13164`) | Separate CCL & Springer editions | Training-free constraint-checked LLM revision vs. NMT constrained beam search (GBS, DBA). |
@@ -26,8 +27,8 @@ Several researchers share the name **Pengcheng Huang**. This dossier identifies 
 
 ## 3. Verified Paper Dossiers
 
-### 3.1 EC²-Bench (EC2-Bench) — First Author
-- **Title**: *Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution* (`arXiv:2610.17816`, DOI `10.48550/arXiv.2610.17816`; plain text `EC2-Bench`, never bare `EC2`).
+### 3.1 EC²-Bench (EC2-Bench) — First Author (ICLR 2027)
+- **Title**: *Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution* (**ICLR 2027**, `arXiv:2610.17816`, DOI `10.48550/arXiv.2610.17816`; plain text `EC2-Bench`, never bare `EC2`; Lab Announcement: https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html).
 - **Authors**: Pengcheng Huang, Zhenghao Liu†, Shixin Ren, Shi Yu, Sijia Yao, Yukun Yan†, Chaojun Xiao†, Maosong Sun.
 - **Table 2 Verified Numbers (`arXiv:2610.17816v2`, `128` tasks × `3` repeats, judge `GPT-5.4-mini` w/ reasoning; `100/128` privacy-annotated spanning `3,385` sensitive units, `28` `NA`, trajectory-level deduplication; OpenClaw auto-compressed history without extra redaction)**:
   - Standalone: Edge-only `Qwen3.5-9B` Completion `39.12%`, Pass³ `9.38%`, Cloud `$0.00`, Edge `121.64 PFLOPs`, Exposure `0.00%`; Cloud-only `GLM-5.3` Completion `82.70%`, Pass³ `71.88%`, Cloud `$56.42`, Exposure `87.01%`.
@@ -108,14 +109,31 @@ Several researchers share the name **Pengcheng Huang**. This dossier identifies 
 - **30s Quickstart (MIT License, Pure-CPU `pillow` + `numpy` Demo)**: `pip install -e . && memorycard-demo`. Colab: https://colab.research.google.com/github/NEUIR/MemoryCard/blob/main/notebooks/MemoryCard_Quickstart.ipynb.
 - **Links**: https://neuir.github.io/MemoryCard/ · https://passionate11.github.io/papers/memorycard/ · https://aclanthology.org/2026.emnlp-main.553/ · https://aclanthology.org/2026.emnlp-main.553.mp4 · https://github.com/NEUIR/MemoryCard · https://colab.research.google.com/github/NEUIR/MemoryCard/blob/main/notebooks/MemoryCard_Quickstart.ipynb · https://huggingface.co/spaces/chengpingan/long-video-qa-memory-compression · https://huggingface.co/datasets/chengpingan/long-video-qa-memory-compression-results · Zenodo DOI https://doi.org/10.5281/zenodo.25411830 · ModelScope https://modelscope.cn/datasets/pingan1112321/long-video-qa-memory-compression-results · Kaggle https://www.kaggle.com/datasets/burkina/memorycard-long-video-qa-results & https://www.kaggle.com/code/burkina/starter-memorycard-multimodal-budget-latency · https://passionate11.github.io/research-data/long-video-qa-memory-compression-results/.
 
-## 4. Official BibTeX (8 Promoted Papers; TAR CCL & Springer Separated)
+### 3.9 SPARK — Co-First Author (ICLR 2027)
+- **Title**: *SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation* (**ICLR 2027**, `arXiv:2606.27786`, DOI `10.48550/arXiv.2606.27786`; v1 alias: *SHIFT: Gate-Modulated Activation Steering for Knowledge Conflict Mitigation in Retrieval-Augmented Generation*; Lab Announcement: https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html).
+- **Authors**: Ruochang Li*, Pengcheng Huang*, Zhenghao Liu†, Yukun Yan, Huiyuan Xie, Yu Gu, Ge Yu, Maosong Sun.
+- **Verified Summary & Results (ICLR 2027)**:
+  - Formulates parametric knowledge control in RAG as latent participation policy learning while keeping the backbone LLM completely frozen; a lightweight policy introducing `<0.01%` additional trainable parameters dynamically modulates layer-wise FFN-mediated parametric knowledge contributions during generation under a faithfulness-oriented reward.
+  - Evaluated across six MRQA datasets (HotpotQA, SearchQA, NewsQA, NQ, TriviaQA, SQuAD) and out-of-domain ConfiQA (QA, multi-hop reasoning, multi-conflict) across Qwen3-0.6B/1.7B/8B, Llama-3.2-1B/3B, and Llama-3.1-8B.
+  - Outperforms baselines on both benchmark suites, leading the strongest baseline by **+3.49%** on average across MRQA while keeping MMLU general capabilities largely unchanged.
+- **Links**: https://passionate11.github.io/papers/spark/ · https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html · https://github.com/OpenBMB/SPARK · https://arxiv.org/abs/2606.27786 · https://passionate11.github.io/research-data/rag-participation-policy/ · https://passionate11.github.io/rag-knowledge-conflicts/.
+
+## 4. Official BibTeX (9 Promoted Papers; TAR CCL & Springer Separated)
 
 ```bibtex
-@misc{huang2026ec2bench,
+@inproceedings{huang2027ec2bench,
   title={{Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution}},
   author={Pengcheng Huang and Zhenghao Liu and Shixin Ren and Shi Yu and Sijia Yao and Yukun Yan and Chaojun Xiao and Maosong Sun},
-  year={2026}, howpublished={arXiv preprint}, eprint={2610.17816}, archivePrefix={arXiv},
+  booktitle={International Conference on Learning Representations (ICLR)}, year={2027},
+  eprint={2610.17816}, archivePrefix={arXiv},
   doi={10.48550/arXiv.2610.17816}, url={https://arxiv.org/abs/2610.17816}
+}
+@inproceedings{li2027spark,
+  title={{SPARK: Adaptive Parametric Knowledge Participation for Faithful Retrieval-Augmented Generation}},
+  author={Ruochang Li and Pengcheng Huang and Zhenghao Liu and Yukun Yan and Huiyuan Xie and Yu Gu and Ge Yu and Maosong Sun},
+  booktitle={International Conference on Learning Representations (ICLR)}, year={2027},
+  eprint={2606.27786}, archivePrefix={arXiv},
+  doi={10.48550/arXiv.2606.27786}, url={https://arxiv.org/abs/2606.27786}
 }
 @inproceedings{huang2026uncode,
   title={{Empirical Analysis of Decoding Biases in Masked Diffusion Models}},

@@ -8,7 +8,7 @@
   <div class="quickstart-card">
     <div class="quickstart-card__head">
       <h3 class="quickstart-card__title">EC²-Bench</h3>
-      <span class="quickstart-card__tag">免 OpenClaw 纯标准库</span>
+      <span class="quickstart-card__tag">ICLR 2027 · 免 OpenClaw</span>
     </div>
     <p class="quickstart-card__desc">内置纯标准库 <code>simple_agent/</code> 后端（<code>ec2-simple-agent</code> / <code>python -m simple_agent.cli</code>）、本地批跑 mock 与轻量镜像 <code>Dockerfile.simple</code>（<code>DOCKER_IMAGE=ec2-bench-simple:latest</code>）。</p>
     <p class="quickstart-card__links"><a href="https://passionate11.github.io/ec2-bench-project-page/">项目主页</a><a href="https://github.com/OpenBMB/EC2-Bench">代码</a><a href="https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb">Colab 一键运行</a><a href="/ec2-bench-protocol/">评测协议</a></p>

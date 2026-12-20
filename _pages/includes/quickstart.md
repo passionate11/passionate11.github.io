@@ -8,7 +8,7 @@
   <div class="quickstart-card">
     <div class="quickstart-card__head">
       <h3 class="quickstart-card__title">EC²-Bench</h3>
-      <span class="quickstart-card__tag">No-OpenClaw stdlib</span>
+      <span class="quickstart-card__tag">ICLR 2027 · No-OpenClaw</span>
     </div>
     <p class="quickstart-card__desc">Pure-stdlib <code>simple_agent/</code> backend (<code>ec2-simple-agent</code> / <code>python -m simple_agent.cli</code>), local batch runner mock, and slim <code>Dockerfile.simple</code> (<code>DOCKER_IMAGE=ec2-bench-simple:latest</code>).</p>
     <p class="quickstart-card__links"><a href="https://passionate11.github.io/ec2-bench-project-page/">Project Page</a><a href="https://github.com/OpenBMB/EC2-Bench">Code</a><a href="https://colab.research.google.com/github/OpenBMB/EC2-Bench/blob/main/notebooks/EC2_Bench_Pareto_Quickstart.ipynb">Open in Colab</a><a href="/ec2-bench-protocol/">Protocol</a></p>

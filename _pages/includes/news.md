@@ -2,6 +2,7 @@
 
 ## 🔥 News
 
+- `2026-12`: &nbsp;🎉 Two papers (**EC²-Bench** and **SPARK**) accepted to *ICLR 2027* ([Lab Announcement](https://neuir.github.io/2026/12/19/iclr2027-ec2-spark.html))
 - `2026-11`: &nbsp;🏅 Awarded the **National Scholarship for Doctoral Students**
 - `2026-10`: &nbsp;🏅 Selected for the **CAST Young Talent Cultivation Program for Doctoral Students** (中国科协青年科技人才培育工程博士生专项计划) by the China Association for Science and Technology (CAST)
 - `2026-08`: &nbsp;🎉 Two papers accepted to *EMNLP 2026 (Main)*
