@@ -1,27 +1,13 @@
 {% assign languages = site.data.languages.main %}
 {% assign current_language = languages | where: 'key', page.lang_key | first %}
-{% assign directory = site.data.navigation.directory %}
-{% assign nav_label = 'Main navigation' %}
-{% assign brand = site.author.name %}
-{% if page.lang_key == 'zh' %}
-  {% assign directory = site.data.navigation_zh.directory %}
-  {% assign nav_label = '主导航' %}
-  {% assign brand = site.author.alternate_name | default: site.author.name %}
-{% endif %}
-{% assign home_url = current_language.path | relative_url %}
-{% assign all_url = current_language.path | append: 'publications/' | relative_url %}
-{% assign is_home_profile = false %}
-{% if page.local_fragments and page.author_profile %}{% assign is_home_profile = true %}{% endif %}
+{% assign nav_links = site.data.navigation.main %}
+{% if page.lang_key == 'zh' %}{% assign nav_links = site.data.navigation_zh.main %}{% endif %}
 <header class="masthead research-header">
   <div class="research-header__inner">
-    <a class="research-header__brand" href="{{ home_url }}" target="_self">{{ brand }}</a>
-    <nav class="research-header__nav" aria-label="{{ nav_label }}">
-      {% for item in directory %}
-        {% if item.kind == 'all' %}
-          <a data-all href="{{ all_url }}" target="_self"{% if page.publication_view == 'full' %} aria-current="page"{% endif %}>{{ item.title }}</a>
-        {% else %}
-          <a data-section="{{ item.id }}" target="_self" href="{% unless is_home_profile %}{{ home_url }}{% endunless %}#{{ item.id }}">{{ item.title }}</a>
-        {% endif %}
+    <a class="research-header__brand" href="{{ current_language.path | relative_url }}" target="_self">Pengcheng Huang</a>
+    <nav class="research-header__nav" aria-label="{% if page.lang_key == 'zh' %}主导航{% else %}Main navigation{% endif %}">
+      {% for link in nav_links %}
+      <a href="{{ link.url | relative_url }}" target="_self"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
       {% endfor %}
     </nav>
     <div class="masthead__lang-menu" data-lang-menu>
@@ -36,19 +22,10 @@
         {% if language.key == page.lang_key %}
         <span class="lang-menu__option is-current" lang="{{ language.lang }}" aria-current="page">{{ language.label }}</span>
         {% else %}
-        <a class="lang-menu__option" href="{{ language_path | relative_url }}" lang="{{ language.lang }}" target="_self">{% if page.reading_page and page.translation_slug == nil and language.key == 'zh' %}中文首页{% else %}{{ language.label }}{% endif %}</a>
+        <a class="lang-menu__option" href="{{ language_path | relative_url }}" lang="{{ language.lang }}" target="_self">{{ language.label }}</a>
         {% endif %}
         {% endfor %}
       </div>
-      <noscript>
-        {% for language in languages %}
-          {% unless language.key == page.lang_key %}
-            {% assign ns_path = language.path | append: page.translation_slug %}
-            {% if page.publication_view == 'full' %}{% assign ns_path = ns_path | append: 'publications/' %}{% endif %}
-            <a class="lang-noscript-link" href="{{ ns_path | relative_url }}" lang="{{ language.lang }}" target="_self">{{ language.button_label }}</a>
-          {% endunless %}
-        {% endfor %}
-      </noscript>
     </div>
   </div>
 </header>

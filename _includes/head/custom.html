@@ -644,9 +644,9 @@
   }
 
   /* =========================================================
-     PAPER-BOX — publications (legacy non-research pages only)
+     PAPER-BOX — publications
      ========================================================= */
-  body:not(.research-home) .paper-box {
+  .paper-box {
     border: 1px solid #E5E9EF;
     padding: 1.4em 1em !important;
     border-radius: 8px !important;
@@ -654,19 +654,19 @@
     content-visibility: auto;
     contain-intrinsic-size: 320px;
   }
-  body:not(.research-home) .paper-box:not(:last-child) {
+  .paper-box:not(:last-child) {
     border-bottom: 1px solid #E5E9EF !important;
     margin-bottom: 0.6em;
   }
-  body:not(.research-home) .paper-box:hover {
+  .paper-box:hover {
     background-color: #F5F7FA !important;
     box-shadow: 0 2px 8px rgba(74, 110, 139, 0.08) !important;
     border-color: #B8C8D6 !important;
   }
-  body:not(.research-home) .paper-box .paper-box-image > div {
+  .paper-box .paper-box-image > div {
     position: relative;
   }
-  body:not(.research-home) .paper-box .badge {
+  .paper-box .badge {
     background: #3A5A73 !important;
     box-shadow: 0 1px 4px rgba(58, 90, 115, 0.25);
     font-size: 0.72em;
@@ -675,13 +675,13 @@
     letter-spacing: 0.04em;
     z-index: 2;
   }
-  body:not(.research-home) .paper-box-image img {
+  .paper-box-image img {
     position: relative;
     z-index: 1;
     border-radius: 6px !important;
     transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease) !important;
   }
-  body:not(.research-home) .paper-box:hover .paper-box-image img {
+  .paper-box:hover .paper-box-image img {
     transform: scale(1.01);
     box-shadow: 0 4px 12px rgba(74, 110, 139, 0.12) !important;
   }
@@ -747,7 +747,7 @@
     .page__content > ul > li:hover {
       transform: translateX(2px);
     }
-    body:not(.research-home) .paper-box {
+    .paper-box {
       padding: 0.8em 0.6em !important;
     }
     .page-info-bar {

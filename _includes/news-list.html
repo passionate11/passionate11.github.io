@@ -1,8 +1,0 @@
-<ul class="timeline timeline--month">
-{% for row in include.rows %}
-  <li{% if include.highlight_first and forloop.first %} class="is-latest"{% endif %}>
-    <time class="when" datetime="{{ row.date }}">{{ row.date }}</time>
-    <span class="timeline__body">{{ row[page.lang_key] | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</span>
-  </li>
-{% endfor %}
-</ul>

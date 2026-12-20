@@ -8,7 +8,6 @@ lang: "en"
 locale: "en_US"
 lang_key: "en"
 nav_locale: "en"
-local_fragments: true
 publication_view: "full"
 author_profile: false
 ---
