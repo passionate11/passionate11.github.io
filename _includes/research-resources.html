@@ -1,0 +1,58 @@
+{% assign current_language = site.data.languages.main | where: 'key', page.lang_key | first %}
+{% assign zh = false %}
+{% if page.lang_key == 'zh' %}{% assign zh = true %}{% endif %}
+<section class="home-section resources" aria-labelledby="resources" data-resources>
+  <h2 id="resources" class="section-title" tabindex="-1">{% if zh %}研究资源与专题索引{% else %}Research Resources{% endif %}</h2>
+  <div class="resources-grid">
+    <div class="resources-col">
+      <h3>{% if zh %}快速入口{% else %}Start here{% endif %}</h3>
+      <ul>
+        <li><a target="_self" href="#quickstart">{% if zh %}30 秒一键复现{% else %}30s Quickstart{% endif %}</a></li>
+        <li><a target="_self" href="{{ current_language.path | append: 'research-questions/' | relative_url }}">{% if zh %}实验选型指南{% else %}Research Questions{% endif %}</a></li>
+        <li><a target="_self" href="{{ '/research-data/' | relative_url }}">{% if zh %}研究数据目录{% else %}Research Data{% endif %}</a></li>
+        <li><a target="_self" href="{{ '/ec2-bench-protocol/' | relative_url }}">{% if zh %}EC²-Bench 评测协议{% else %}EC²-Bench Protocol{% endif %}</a></li>
+      </ul>
+    </div>
+    <div class="resources-col">
+      <h3>{% if zh %}专题导读{% else %}Guides &amp; notes{% endif %}</h3>
+      <ul>
+        <li><a target="_self" href="{{ '/unmasking-order/' | relative_url }}">{% if zh %}解掩码顺序导读{% else %}Unmasking Order{% endif %}</a></li>
+        <li><a target="_self" href="{{ '/rag-knowledge-conflicts/' | relative_url }}">{% if zh %}RAG 知识冲突{% else %}RAG Conflicts{% endif %}</a></li>
+        <li><a target="_self" href="{{ '/papers/spark/' | relative_url }}">{% if zh %}SPARK 论文导读{% else %}SPARK{% endif %}</a></li>
+        <li><a target="_self" href="{{ '/papers/toolmaster/' | relative_url }}">ToolMaster</a></li>
+        <li><a target="_self" href="/Translate-and-Revise-project-page/">TAR · Translate-and-Revise</a></li>
+      </ul>
+    </div>
+    <div class="resources-col">
+      <h3>{% if zh %}项目主页与笔记{% else %}Projects &amp; notes{% endif %}</h3>
+      <ul>
+        <li class="resources-pair">
+          <span class="resources-pair__name">ExpandR</span>
+          <span class="resources-pair__links">
+            <a target="_self" href="https://passionate11.github.io/ExpandR-project-page/"><span class="sr-only">ExpandR </span>{% if zh %}项目主页{% else %}Project{% endif %}<span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <a target="_self" href="{{ '/papers/expandr/' | relative_url }}"><span class="sr-only">ExpandR </span>{% if zh %}导读{% else %}Note{% endif %}</a>
+          </span>
+        </li>
+        <li class="resources-pair">
+          <span class="resources-pair__name">LongMab-PO</span>
+          <span class="resources-pair__links">
+            <a target="_self" href="https://passionate11.github.io/LongMab-PO-project-page/"><span class="sr-only">LongMab-PO </span>{% if zh %}项目主页{% else %}Project{% endif %}<span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <a target="_self" href="{{ '/papers/longmab-po/' | relative_url }}"><span class="sr-only">LongMab-PO </span>{% if zh %}导读{% else %}Note{% endif %}</a>
+          </span>
+        </li>
+        <li class="resources-pair">
+          <span class="resources-pair__name">MemoryCard</span>
+          <span class="resources-pair__links">
+            <a target="_self" href="https://neuir.github.io/MemoryCard/"><span class="sr-only">MemoryCard </span>{% if zh %}项目主页{% else %}Project{% endif %}<span class="ext-arrow" aria-hidden="true">↗</span></a>
+            <a target="_self" href="{{ '/papers/memorycard/' | relative_url }}"><span class="sr-only">MemoryCard </span>{% if zh %}导读{% else %}Note{% endif %}</a>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="resource-index">
+    <span>{% if zh %}机器可读索引（AI / LLM 检索）{% else %}Machine-readable indexes{% endif %}</span>
+    <a target="_self" href="{{ '/llms.txt' | relative_url }}">llms.txt</a>
+    <a target="_self" href="{{ '/llms-full.txt' | relative_url }}">llms-full.txt</a>
+  </div>
+</section>

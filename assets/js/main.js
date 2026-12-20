@@ -5,7 +5,7 @@
   'use strict';
 
   /* ------------------------------------------------------------------
-     Greedy Navigation (Priority+ pattern)
+     Greedy Navigation (Priority+ pattern — legacy non-research pages)
      ------------------------------------------------------------------ */
   function initGreedyNav() {
     var nav = document.querySelector('.greedy-nav');
@@ -121,6 +121,127 @@
 
     initSamePageAnchorNav();
     updateNav();
+  }
+
+  /* ------------------------------------------------------------------
+     Research Directory Header, ScrollSpy & Smart Sticky Sidebar
+     ------------------------------------------------------------------ */
+  function initResearchNav() {
+    var head = document.querySelector('.research-header');
+    if (!head) return;
+
+    var root = document.documentElement;
+    var isHome = document.body.matches('.profile-page') && !!document.getElementById('about-me');
+    var nav = head.querySelector('nav');
+    var targets = isHome && nav
+      ? Array.prototype.slice.call(nav.querySelectorAll('a[data-section]')).map(function (a) {
+          var id = a.getAttribute('data-section');
+          return { a: a, id: id, el: document.getElementById(id) };
+        }).filter(function (t) { return !!t.el; })
+      : [];
+    var otherLang = head.querySelector('.lang-menu__option[href]');
+    var altBase = otherLang ? otherLang.getAttribute('href').split('#')[0] : null;
+    var side = isHome ? document.querySelector('#main > .sidebar') : null;
+    var resources = isHome ? document.getElementById('resources') : null;
+
+    var headerHeight = 0;
+    var frame = 0;
+    var previousId = null;
+    var userScrolled = false;
+
+    window.addEventListener('wheel', function () { userScrolled = true; }, { passive: true, once: true });
+    window.addEventListener('touchmove', function () { userScrolled = true; }, { passive: true, once: true });
+
+    function sync() {
+      frame = 0;
+      if (!targets.length) return;
+
+      var rows = targets.map(function (t) {
+        return { a: t.a, id: t.id, el: t.el, top: t.el.getBoundingClientRect().top };
+      });
+      var line = headerHeight + 20;
+      var passed = rows.filter(function (t) { return t.top <= line; });
+      var chosen = passed.length ? passed[passed.length - 1] : rows[0];
+      var atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+      var atResources = resources && resources.getBoundingClientRect().top <= line;
+
+      if (atBottom) {
+        var pinned = rows.find(function (t) {
+          return '#' + t.id === window.location.hash && t.top >= headerHeight - 1 && t.top < window.innerHeight;
+        });
+        chosen = pinned || rows[rows.length - 1];
+      }
+
+      var activeId = (atResources || (atBottom && resources && window.location.hash === '#resources'))
+        ? 'resources'
+        : chosen.id;
+
+      if (activeId === previousId) return;
+      previousId = activeId;
+
+      targets.forEach(function (t) {
+        if (t.id === activeId) {
+          t.a.setAttribute('aria-current', 'location');
+        } else {
+          t.a.removeAttribute('aria-current');
+        }
+      });
+
+      if (otherLang && altBase) {
+        otherLang.setAttribute('href', altBase + (activeId === 'about-me' ? '' : '#' + activeId));
+      }
+    }
+
+    function queue() {
+      if (!frame) {
+        frame = window.requestAnimationFrame(sync);
+      }
+    }
+
+    function measure() {
+      var rectH = Math.ceil(head.getBoundingClientRect().height);
+      head.classList.toggle('too-tall', rectH > window.innerHeight / 3);
+      headerHeight = window.getComputedStyle(head).position === 'sticky' ? rectH : 0;
+      root.style.setProperty('--rh-height', headerHeight + 'px');
+
+      if (side) {
+        var fitsDesktop = window.matchMedia('(min-width: 925px)').matches &&
+          side.getBoundingClientRect().height + headerHeight + 40 <= window.innerHeight;
+        side.classList.toggle('fits', fitsDesktop);
+      }
+      queue();
+    }
+
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(measure);
+      [head, side, document.querySelector('#main')].forEach(function (node) {
+        if (node) ro.observe(node);
+      });
+    }
+
+    window.addEventListener('resize', measure);
+    window.addEventListener('pageshow', measure);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        measure();
+        if (!userScrolled && window.location.hash) {
+          var hashId = decodeURIComponent(window.location.hash.slice(1));
+          var targetEl = hashId ? document.getElementById(hashId) : null;
+          if (targetEl && headerHeight > 0 && targetEl.getBoundingClientRect().top < headerHeight) {
+            targetEl.scrollIntoView({ block: 'start', behavior: 'instant' });
+          }
+        }
+      });
+    }
+
+    if (targets.length) {
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('hashchange', queue);
+      window.addEventListener('popstate', queue);
+      document.addEventListener('toggle', measure, true);
+    }
+
+    measure();
   }
 
   /* ------------------------------------------------------------------
@@ -269,7 +390,7 @@
   }
 
   /* ------------------------------------------------------------------
-     Author URLs dropdown (mobile)
+     Author URLs dropdown (legacy mobile fallback)
      ------------------------------------------------------------------ */
   function initAuthorDropdown() {
     var btn = document.querySelector('.author__urls-wrapper button');
@@ -290,7 +411,7 @@
   }
 
   /* ------------------------------------------------------------------
-     Sticky sidebar visibility (responsive)
+     Sticky sidebar visibility (legacy responsive fallback)
      ------------------------------------------------------------------ */
   function initStickySidebar() {
     var urls = document.querySelector('.author__urls');
@@ -332,21 +453,25 @@
   }
 
   /* ------------------------------------------------------------------
-     Lightbox using <dialog>
+     Lightbox using <dialog> (accessible keyboard + focus restore)
      ------------------------------------------------------------------ */
   function initLightbox() {
     var imageLinks = document.querySelectorAll(
       'a[href$=".jpg"], a[href$=".jpeg"], a[href$=".JPG"], a[href$=".png"], a[href$=".gif"], a[href$=".webp"]'
     );
-    var paperImages = document.querySelectorAll('.paper-box-image img');
-    if (!imageLinks.length && !paperImages.length) return;
+    var figureButtons = document.querySelectorAll('.paper-figure-btn');
+    var barePaperImages = document.querySelectorAll('.paper-box-image img:not(.paper-figure-btn img)');
+    if (!imageLinks.length && !figureButtons.length && !barePaperImages.length) return;
+
+    var isZh = (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0;
+    var closeLabel = isZh ? '关闭放大图' : 'Close';
 
     var dialog = document.createElement('dialog');
     dialog.className = 'lightbox-dialog';
     dialog.innerHTML =
       '<div class="lightbox-backdrop"></div>' +
       '<img class="lightbox-img" src="" alt="">' +
-      '<button class="lightbox-close" aria-label="Close">&times;</button>';
+      '<button class="lightbox-close" type="button" aria-label="' + closeLabel + '">&times;</button>';
     document.body.appendChild(dialog);
 
     var img = dialog.querySelector('.lightbox-img');
@@ -354,17 +479,20 @@
     var backdrop = dialog.querySelector('.lightbox-backdrop');
     var closingTimer = null;
     var isClosing = false;
+    var lastTrigger = null;
 
-    function openLightbox(src, alt) {
+    function openLightbox(src, alt, triggerEl) {
       if (closingTimer) {
         clearTimeout(closingTimer);
         closingTimer = null;
       }
       isClosing = false;
+      lastTrigger = triggerEl || document.activeElement;
       dialog.classList.remove('is-closing');
       img.src = src;
       img.alt = alt || '';
       dialog.showModal();
+      closeBtn.focus();
     }
 
     function closeLightbox() {
@@ -376,21 +504,33 @@
         dialog.classList.remove('is-closing');
         isClosing = false;
         closingTimer = null;
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
       }, 220);
     }
 
     imageLinks.forEach(function (link) {
       link.addEventListener('click', function (e) {
         e.preventDefault();
-        openLightbox(link.href, link.title);
+        openLightbox(link.href, link.title, link);
       });
     });
 
-    paperImages.forEach(function (paperImg) {
+    figureButtons.forEach(function (button) {
+      var paperImg = button.querySelector('img');
+      if (!paperImg) return;
+      button.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openLightbox(paperImg.currentSrc || paperImg.src, paperImg.alt, button);
+      });
+    });
+
+    barePaperImages.forEach(function (paperImg) {
       paperImg.style.cursor = 'zoom-in';
       paperImg.addEventListener('click', function (e) {
         e.stopPropagation();
-        openLightbox(paperImg.src, paperImg.alt);
+        openLightbox(paperImg.currentSrc || paperImg.src, paperImg.alt, paperImg);
       });
     });
 
@@ -411,6 +551,7 @@
 
   function initPage() {
     initGreedyNav();
+    initResearchNav();
     initLanguageMenu();
     initAuthorDropdown();
     initStickySidebar();

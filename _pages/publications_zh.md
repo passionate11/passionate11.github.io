@@ -8,6 +8,7 @@ lang: "zh-CN"
 locale: "zh_CN"
 lang_key: "zh"
 nav_locale: "zh_cn"
+local_fragments: true
 publication_view: "full"
 author_profile: false
 ---

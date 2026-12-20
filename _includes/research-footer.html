@@ -1,5 +1,12 @@
+{% assign is_zh = false %}
+{% if page.lang_key == 'zh' %}{% assign is_zh = true %}{% endif %}
 <footer class="research-footer">
-  <span>© {{ site.time | date: "%Y" }} Pengcheng Huang</span>
-  <span>{% if page.lang_key == 'zh' %}更新于{% else %}Updated{% endif %} {{ site.time | date: "%Y-%m-%d" }}</span>
+  <span>© {{ site.time | date: "%Y" }} {% if is_zh %}{{ site.author.alternate_name | default: site.author.name }}{% else %}{{ site.author.name }}{% endif %}</span>
+  <span class="footer-sep" aria-hidden="true">·</span>
+  <span>{% if is_zh %}微信{% else %}WeChat{% endif %}: PcHuang_1031</span>
+  <span class="footer-sep" aria-hidden="true">·</span>
   <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+  <span class="footer-sep" aria-hidden="true">·</span>
+  <span>{% if is_zh %}站点构建于{% else %}Site built{% endif %} {{ site.time | date: "%Y-%m-%d" }}</span>
+  <a class="footer-top-link" href="{{ page.url | replace: 'index.html', '' | relative_url }}#{% if page.local_fragments and page.author_profile %}about-me{% else %}main{% endif %}" target="_self">{% if is_zh %}返回顶部 ↑{% else %}Top ↑{% endif %}</a>
 </footer>

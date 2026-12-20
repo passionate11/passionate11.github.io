@@ -10,14 +10,13 @@ lang: "en"
 locale: "en_US"
 lang_key: "en"
 nav_locale: "en"
+local_fragments: true
 excerpt: ""
 author_profile: true
-redirect_from: 
+redirect_from:
   - /about/
   - /about.html
 ---
-
-<span class='anchor' id='about-me'></span>
 
 {% include_relative includes/intro.md %}
 
@@ -32,3 +31,7 @@ redirect_from:
 {% include_relative includes/awards.md %}
 
 {% include_relative includes/educations.md %}
+
+{% include research-resources.html %}
+
+{% include research-footer.html %}

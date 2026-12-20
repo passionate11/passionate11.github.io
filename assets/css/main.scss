@@ -41,7 +41,7 @@ html {
     scroll-behavior: smooth;
 }
 
-.paper-box {
+body:not(.research-home) .paper-box {
     display: flex;
     justify-content: left;
     align-items: center;

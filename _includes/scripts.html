@@ -1,7 +1,7 @@
 <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ include.asset_version }}" defer></script>
 
 <!-- Back to top button -->
-<button id="back-to-top" title="Back to top" aria-label="Back to top">&#8679;</button>
+<button id="back-to-top" type="button" title="{% if page.lang_key == 'zh' %}返回顶部{% else %}Back to top{% endif %}" aria-label="{% if page.lang_key == 'zh' %}返回顶部{% else %}Back to top{% endif %}">&#8679;</button>
 
 <!-- Lightbox dialog styles -->
 <style>
@@ -49,7 +49,7 @@
     animation: lightboxDialogOut 0.22s ease both;
   }
   .lightbox-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.85);
+    background: rgba(15, 23, 42, 0.86);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     opacity: 0;
@@ -72,6 +72,7 @@
     max-height: 85vh;
     object-fit: contain;
     border-radius: 6px;
+    background: #fff;
   }
   .lightbox-dialog[open] .lightbox-img {
     animation: lightboxImageIn 0.22s ease both;
@@ -89,7 +90,7 @@
     font-size: 2rem;
     cursor: pointer;
     line-height: 1;
-    opacity: 0.8;
+    opacity: 0.85;
     transition: opacity 0.2s, transform 0.2s ease;
     z-index: 10;
   }
@@ -108,12 +109,13 @@
       if (ticking) return;
       ticking = true;
       window.requestAnimationFrame(function() {
-        btn.classList.toggle('visible', window.scrollY > 300);
+        btn.classList.toggle('visible', window.scrollY > 360);
         ticking = false;
       });
     }, { passive: true });
     btn.addEventListener('click', function() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     });
   }
 
@@ -130,7 +132,6 @@
       });
     }, {
       threshold: 0.01,
-      // Include the full viewport so the last section can reveal at page bottom.
       rootMargin: '0px'
     });
 
@@ -149,24 +150,41 @@
     if (!codeEl) return;
     var text = codeEl.textContent || '';
     var doneLabel = copyBtn.getAttribute('data-copied') || 'Copied';
+    var failLabel = copyBtn.getAttribute('data-failed') || 'Select and copy';
     var origLabel = copyBtn.getAttribute('data-label') || copyBtn.textContent;
     if (!copyBtn.getAttribute('data-label')) copyBtn.setAttribute('data-label', origLabel);
-    function markDone() {
-      copyBtn.textContent = doneLabel;
-      window.setTimeout(function() { copyBtn.textContent = origLabel; }, 1600);
+    var status = wrap.querySelector('[role="status"]');
+
+    function report(ok) {
+      window.clearTimeout(copyBtn._resetTimer);
+      var msg = ok ? doneLabel : failLabel;
+      copyBtn.textContent = msg;
+      copyBtn.classList.toggle('is-copied', ok);
+      if (status) status.textContent = msg;
+      copyBtn._resetTimer = window.setTimeout(function() {
+        copyBtn.textContent = origLabel;
+        copyBtn.classList.remove('is-copied');
+        if (status) status.textContent = '';
+      }, ok ? 1600 : 4000);
     }
+
+    function fallbackCopy() {
+      var selection = window.getSelection();
+      if (!selection) return report(false);
+      var range = document.createRange();
+      range.selectNodeContents(codeEl);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      var ok = false;
+      try { ok = document.execCommand('copy') === true; } catch (e) {}
+      if (ok) selection.removeAllRanges();
+      report(ok);
+    }
+
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(markDone).catch(function() {});
+      navigator.clipboard.writeText(text).then(function() { report(true); }, fallbackCopy);
     } else {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); markDone(); } catch (e) {}
-      document.body.removeChild(ta);
+      fallbackCopy();
     }
   });
 })();
